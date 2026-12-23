@@ -458,6 +458,31 @@ const DIAGRAMS = {
     nodes: [[62, 66, "source", "Windows Forms UI", "presentation layer"], [62, 170, "step", "C# application logic", "rentals, inventory, CRUD"], [62, 274, "store", "SQL database", "keys, joins, aggregations"], [62, 378, "step", "Business reports", "sales, rentals, customers"]],
     edges: [[0, 1, 6], [1, 2, 7, "warm"], [2, 3, 6], [2, 0, 10, null, "loop"]],
   },
+  safesite: {
+    caption: "Finding to verified closure",
+    nodes: [[50, 56, "source", "React app", "worker, supervisor, HSE"], [50, 122, "step", "FastAPI", "session, site scope"], [50, 188, "step", "Services", "rules, permissions"], [18, 258, "step", "Risk matrix", "5×5"], [128, 258, "step", "Actions", "own, then verify"], [50, 330, "step", "Closure gate"], [50, 402, "store", "PostgreSQL", "append-only audit"]],
+    edges: [[0, 1, 6], [1, 2, 7], [2, 3], [2, 4, 8], [3, 5, 7], [4, 5], [5, 6, 6, "warm"]],
+  },
+  safetypulse: {
+    caption: "Program workspace flow",
+    nodes: [[50, 56, "source", "React app", "private workspace"], [50, 122, "step", "FastAPI", "roles, CSRF"], [50, 188, "step", "Services", "independence, versions"], [18, 262, "step", "Reviews", "exact text"], [128, 262, "step", "Actions", "verifier"], [50, 332, "store", "PostgreSQL", "fixed revisions"], [18, 406, "step", "Scheduler"], [128, 406, "step", "Office files"]],
+    edges: [[0, 1, 6], [1, 2, 7], [2, 3, 8], [2, 4], [3, 5], [4, 5, 7, "warm"], [6, 5, 8], [5, 7, 6]],
+  },
+  siteroof: {
+    caption: "Approval to ERP",
+    nodes: [[50, 56, "source", "Angular app", "manager, supervisor, crew"], [50, 122, "step", "ASP.NET Core API", "project membership"], [18, 192, "step", "Work orders"], [128, 192, "step", "Approvals"], [50, 260, "store", "SQL Server", "T-SQL views"], [50, 332, "step", "Outbox worker", "retry, no duplicates"], [50, 404, "store", "Mock ERP"]],
+    edges: [[0, 1, 6], [1, 2], [1, 3, 7], [2, 4, 8], [3, 4], [4, 5, 6], [5, 6, 7, "warm"], [6, 5, 10, null, "loop"]],
+  },
+  docroof: {
+    caption: "Document control flow",
+    nodes: [[50, 56, "source", "Angular app", "five personas"], [50, 122, "step", "ASP.NET Core API", "project roles"], [18, 192, "step", "Revisions", "SHA-256"], [128, 192, "step", "Extraction", "rules, cited"], [50, 262, "step", "RFIs, submittals", "exact revision, page"], [50, 332, "step", "Audit trail", "append-only"], [50, 404, "store", "SQL Server"]],
+    edges: [[0, 1, 6], [1, 2, 7], [1, 3], [2, 4], [3, 4, 8], [4, 5, 7, "warm"], [5, 6, 6]],
+  },
+  ghoat: {
+    caption: "Heist loop",
+    nodes: [[50, 56, "source", "Farm", "family, shop"], [50, 122, "step", "Job board"], [50, 182, "step", "Break in", "through the skylight"], [50, 250, "step", "Wolf guards", "sneak, dash, hide"], [50, 318, "step", "Vault"], [50, 384, "store", "Escape", "loot counts, upgrade"]],
+    edges: [[0, 1, 6], [1, 2], [2, 3, 7], [3, 4], [4, 5, 6, "warm"], [5, 0, 12, null, "loop"]],
+  },
   tower: {
     caption: "Gameplay loop",
     nodes: [[50, 56, "source", "Wave spawns"], [50, 106, "step", "Move, shoot"], [50, 156, "step", "Enemy AI, health"], [50, 206, "step", "Finance points"], [50, 256, "step", "Quizzes"], [50, 306, "step", "Upgrades"], [50, 356, "step", "Wave results"], [50, 410, "store", "Victory or game over"]],
