@@ -157,8 +157,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .skip-link:focus { top: 8px; }
 
 /* Text links must look like links everywhere: blue, underlined, and a different colour on hover */
-.side-links a, .note a, .email-link, .contact-links a, .detail-links a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.side-links a:hover, .note a:hover, .email-link:hover, .contact-links a:hover, .detail-links a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+.side-links a, .note a, .email-link, .contact-links a, .detail-links a, .demo-box a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.side-links a:hover, .note a:hover, .email-link:hover, .contact-links a:hover, .detail-links a:hover, .demo-box a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 /* Sidebar */
 .sidebar { position: sticky; z-index: 20; top: 0; height: 100vh; height: 100svh; overflow-y: auto; display: flex; flex-direction: column; background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-line); }
@@ -292,7 +292,7 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .project-group-head h3 { font-size: 1.06rem; }
 .project-count { color: var(--muted); font-size: .84rem; }
 .project-bar { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
-.bar-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title tags links chevron" "pitch tags links chevron"; align-content: center; align-items: center; column-gap: 14px; row-gap: 2px; min-height: 74px; padding: 10px 20px; }
+.bar-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title tags links chevron" "pitch tags links chevron"; align-content: center; align-items: center; column-gap: 12px; row-gap: 2px; min-height: 74px; padding: 10px 20px; }
 .bar-title { grid-area: title; display: flex; align-items: center; gap: 4px 12px; min-width: 0; }
 .bar-title h4 { min-width: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
 .award-badge { flex: none; padding: 2px 11px; border: 1px solid var(--warm-line); border-radius: 999px; background: var(--warm-soft); color: var(--warm-text); font-size: .76rem; font-weight: 500; line-height: 1.6; }
@@ -303,7 +303,7 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .tech li { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-family: var(--mono); font-size: .74rem; line-height: 1.7; }
 .bar-tech { grid-area: tags; flex-wrap: nowrap; margin-top: 0; white-space: nowrap; }
-.bar-links { grid-area: links; position: relative; z-index: 1; display: flex; gap: 2px; margin-inline: -4px; }
+.bar-links { grid-area: links; position: relative; z-index: 1; display: flex; gap: 2px; margin-inline: -6px; }
 .bar-link { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 50%; color: var(--accent-strong); text-decoration: none; }
 .bar-link:hover { border-color: var(--accent); background: var(--accent-soft); }
 .bar-link svg { width: 19px; height: 19px; }

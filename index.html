@@ -765,11 +765,529 @@
                 </div>
               </article>
             </section>
+            <section class="project-group" aria-labelledby="group-hse">
+              <header class="project-group-head reveal">
+                <h3 id="group-hse">Health, Safety &amp; Environment (HSE)</h3>
+                <p class="project-count">2 projects</p>
+              </header>
+              <article class="project-bar reveal" data-diagram="safesite">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>SafeSite</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: SafeSite" hidden></button>
+                  <p class="bar-pitch">Safety findings tracked to verified closure</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://safesite-nxsc.onrender.com" target="_blank" rel="noreferrer" aria-label="SafeSite live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/SafeSite" target="_blank" rel="noreferrer" aria-label="SafeSite on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">Construction safety findings, followed from report to independently verified closure.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the product specification, designed the architecture, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Neon).</dd></div>
+                    <div><dt>Dates</dt><dd>Dec 2026</dd></div>
+                    <div><dt>Status</dt><dd>Live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://safesite-nxsc.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/SafeSite" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/SafeSite/blob/main/docs/qa.md" target="_blank" rel="noreferrer">QA report ↗</a><a href="https://github.com/ved-cmpt/SafeSite/tree/main/portfolio/SafeSite" target="_blank" rel="noreferrer">Example files ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <ul class="demo-notes">
+                      <li>Press <strong>Try the demo</strong> to start as the HSE coordinator. The profile button switches between worker, supervisor, coordinator, and admin.</li>
+                      <li>No sign-up is needed. Each visitor gets a private workspace with fictional data.</li>
+                      <li>It runs on free hosting, so the first load after idle can take about a minute.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>On many construction sites, hazards live on paper cards, inspections in one spreadsheet, and incidents in another. Findings get written down, then lost between shifts, and nobody can say which fixes were actually checked. SafeSite gives every finding an owner, a due date, an independent check, and a history that cannot be quietly rewritten.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>One register per record type:</strong> hazards, incidents and near misses, inspections, and corrective actions, scoped to the sites each person works on.</li>
+                    <li><strong>5×5 risk matrix rated on the server,</strong> with every rating kept and never overwritten.</li>
+                    <li><strong>Independent verification:</strong> a corrective action is verified by an HSE coordinator who neither owns nor completed the work.</li>
+                    <li><strong>Gated closure:</strong> a hazard, incident, or inspection cannot close while a required action is unverified.</li>
+                    <li><strong>Append-only audit history</strong> for every change, protected by database triggers.</li>
+                    <li><strong>Public Alberta statistics,</strong> kept apart from the demo data, with Excel, Word, and PDF exports.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li><strong>0</strong> serious or critical accessibility violations on <strong>33</strong> page states (axe, WCAG A and AA).</li>
+                    <li>Every chart segment opens the list it counts, and tests check that the two numbers match.</li>
+                    <li>Exported workbooks were recalculated in LibreOffice in <strong>5</strong> variants with <strong>0</strong> formula errors.</li>
+                    <li>The research page answers its question from published Alberta data: occupational disease or illness made up <strong>93 of 137</strong> accepted construction fatality claims (67.9%) in 2022–2024.</li>
+                  </ul>
+                  <p class="detail-note">All demo records are fictional. The Alberta figures are counts of accepted claims, not rates or risk levels.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/safesite/overview.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safesite/overview.webp" alt="SafeSite overview for an HSE coordinator: open hazards, overdue actions, verified closure rate, inspection pass rate, and charts." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>The overview, where every chart opens the records behind it.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/safesite/hazard-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safesite/hazard-detail.webp" alt="SafeSite hazard page: a High 16 risk rating, two corrective actions, evidence, and an audit history." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>A hazard with its risk rating, corrective actions, and history.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/safesite/inspection-trail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safesite/inspection-trail.webp" alt="SafeSite inspection page: a failed electrical item whose corrective action was returned once by the verifier and then independently verified." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>A failed inspection item, returned once, then independently verified.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A worker, supervisor, coordinator, or admin uses the React and TypeScript app.</li>
+                        <li>The FastAPI API checks the session, the CSRF header, and which sites the person can see.</li>
+                        <li>Services apply the lifecycle rules, closure gates, and permissions, and write the audit event in the same transaction.</li>
+                        <li>PostgreSQL keeps each workspace separate with composite foreign keys, and triggers stop audit events and risk ratings from being edited.</li>
+                        <li>Reminders and clean-up run inside the same container.</li>
+                      </ol>
+                      <p>One container serves both the app and the API.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li><strong>176</strong> backend tests against a real PostgreSQL database, <strong>42</strong> frontend tests, and <strong>28</strong> browser tests on the production image.</li>
+                    <li>Tests cover workspace isolation, permissions for each role, the full hazard-to-closure flow, and exports.</li>
+                    <li>GitHub Actions CI runs linting, strict types, migrations, browser tests, Office file checks, and dependency audits.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>Python 3.14</li><li>TypeScript</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>React 19</li><li>Vite</li><li>React Router</li><li>TanStack Query</li><li>Tailwind CSS</li><li>Radix</li><li>Recharts</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic 2</li><li>SQLAlchemy 2</li><li>Alembic</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL 17</li><li>Neon</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>pytest</li><li>Vitest</li><li>Playwright</li><li>axe</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Render</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="project-bar reveal" data-diagram="safetypulse">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>SafetyPulse</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: SafetyPulse" hidden></button>
+                  <p class="bar-pitch">HSE programs, procedures and actions with evidence</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://safetypulse-bk82.onrender.com" target="_blank" rel="noreferrer" aria-label="SafetyPulse live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/SafetyPulse" target="_blank" rel="noreferrer" aria-label="SafetyPulse on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">An HSE program workspace that links procedures, committee decisions and actions to the evidence behind them.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the product specification, designed the architecture, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Neon).</dd></div>
+                    <div><dt>Dates</dt><dd>Dec 2026</dd></div>
+                    <div><dt>Status</dt><dd>Live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://safetypulse-bk82.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/SafetyPulse" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/SafetyPulse/blob/main/docs/qa.md" target="_blank" rel="noreferrer">QA report ↗</a><a href="https://github.com/ved-cmpt/SafetyPulse/tree/main/portfolio/SafetyPulse" target="_blank" rel="noreferrer">Example documents ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <ul class="demo-notes">
+                      <li>Choose <strong>Open case study</strong> for a guided example, and switch person at the bottom left of the app.</li>
+                      <li>No sign-up is needed. Each visitor gets a private workspace with fictional data.</li>
+                      <li>It runs on free hosting, so the first load after idle can take about a minute.</li>
+                      <li>SafetyPulse does not assess legal or regulatory compliance, and all records are fictional.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>An HSE program spreads across procedures, committee minutes, action lists, and spreadsheets, so it is hard to show which decision led to which change and whether the work was checked. SafetyPulse keeps programs, reviews, decisions, and actions in one workspace, each linked to its evidence.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Programs and recurring obligations</strong> with evidence that someone other than the owner accepts or returns.</li>
+                    <li><strong>Controlled procedures:</strong> published revisions cannot be edited, and any two can be compared line by line.</li>
+                    <li><strong>Reviews tied to the exact text:</strong> an approval is rejected if the content has changed since it was reviewed.</li>
+                    <li><strong>Committees and minutes,</strong> with decisions that create actions and amendments that need a reason.</li>
+                    <li><strong>Actions with an independent verifier,</strong> and change management from proposal to effectiveness review.</li>
+                    <li><strong>Generated files</strong> in Excel, Word, PDF, and PowerPoint, built from the records on screen.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li>The dashboard, reports, and workbook share one calculation for every figure, and a test confirms the completed case agrees across the app and every format.</li>
+                    <li>The example workbook recalculated with <strong>53</strong> formulas and no errors, and every server check agrees.</li>
+                    <li>Two people publishing the same revision at once gives exactly <strong>one</strong> success and one clear conflict.</li>
+                    <li>Peak memory stayed at <strong>185 MB</strong> of a 512 MB limit in a local test of document exports.</li>
+                  </ul>
+                  <p class="detail-note">SafetyPulse demonstrates workflow software. It does not provide legal advice or assess compliance, and every organization, person, and record is fictional.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/safetypulse/case-study.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safetypulse/case-study.webp" alt="SafetyPulse case study page: one finding followed through its timeline, with the next steps and what blocks them." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>The case study follows one finding from an incomplete note to a verified action.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/safetypulse/revision-comparison.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safetypulse/revision-comparison.webp" alt="SafetyPulse comparison of two procedure revisions, with added and removed lines marked." width="763" height="1187" loading="lazy" decoding="async"></a>
+                      <figcaption>Two procedure revisions compared line by line.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/safetypulse/dashboard.webp" target="_blank" rel="noreferrer"><img src="assets/projects/safetypulse/dashboard.webp" alt="SafetyPulse dashboard with HSE program figures and charts for the fictional workspace." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>The dashboard, with a definition behind each figure.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A visitor opens the React app and gets a private, freshly seeded workspace.</li>
+                        <li>The FastAPI API checks the session and CSRF token, and limits what each role can see and do.</li>
+                        <li>Services check independence and versions, then save the change, audit event, and notifications in one transaction.</li>
+                        <li>PostgreSQL triggers keep published revisions and finalized minutes unchanged.</li>
+                        <li>A scheduler handles recurring obligations, reminders, and clean-up, and export builders create the Office and PDF files.</li>
+                      </ol>
+                      <p>The app and the API share one origin.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li><strong>131</strong> backend tests against PostgreSQL, <strong>41</strong> frontend tests, and <strong>24</strong> browser tests on the production image.</li>
+                    <li>Tests cover workspace isolation, independent approval and verification, recurrence across month ends and leap years, and every export.</li>
+                    <li>GitHub Actions CI runs linting, types, migrations, a seed check, the Docker build, and dependency audits.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>Python 3.12</li><li>TypeScript</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>React 19</li><li>React Router</li><li>TanStack Query</li><li>Recharts</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic 2</li><li>SQLAlchemy 2</li><li>Alembic</li></ul></dd></div>
+                    <div><dt>Documents</dt><dd><ul class="tech"><li>openpyxl</li><li>python-docx</li><li>python-pptx</li><li>ReportLab</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL 17</li><li>Neon</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>pytest</li><li>Vitest</li><li>Playwright</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Render</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
+            </section>
+            <section class="project-group" aria-labelledby="group-construction">
+              <header class="project-group-head reveal">
+                <h3 id="group-construction">Construction</h3>
+                <p class="project-count">2 projects</p>
+              </header>
+              <article class="project-bar reveal" data-diagram="siteroof">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>SiteRoof</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: SiteRoof" hidden></button>
+                  <p class="bar-pitch">Work orders, site progress and material approvals</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>Angular</li><li>ASP.NET Core</li><li>SQL Server</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://siteroof.onrender.com" target="_blank" rel="noreferrer" aria-label="SiteRoof live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/SiteRoof" target="_blank" rel="noreferrer" aria-label="SiteRoof on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">Construction operations in one place: projects, work orders, site progress and material approvals.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the project specification, designed the architecture and data model, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Azure SQL).</dd></div>
+                    <div><dt>Dates</dt><dd>Nov – Dec 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://siteroof.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/SiteRoof" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/SiteRoof/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://siteroof.onrender.com/case-study" target="_blank" rel="noreferrer">Case study ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <ul class="demo-notes">
+                      <li>Click <strong>Try the demo</strong>, then switch between manager, supervisor, and crew from the profile menu.</li>
+                      <li>No sign-up is needed. Each visitor gets a private workspace with fictional data.</li>
+                      <li>It runs on free hosting, so the first load after idle can take about a minute.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>Office and field teams often track work orders, site progress, and material approvals in separate places, so delays and blockers surface late. SiteRoof keeps projects, crew updates, and approvals together, with a record of who reported, checked, and decided each step.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Work-order lifecycle</strong> from open to closed, with dependencies checked for cycles and closed work locked.</li>
+                    <li><strong>Crew progress reports</strong> verified by a supervisor other than the person who reported them.</li>
+                    <li><strong>Material approvals</strong> decided once by the project manager and fully audited.</li>
+                    <li><strong>Transactional outbox to a mock ERP:</strong> the first delivery fails on purpose, then retries without creating duplicates.</li>
+                    <li><strong>Dashboards from T-SQL views:</strong> overdue work, open blockers, completion by work package, and the approval backlog.</li>
+                    <li><strong>Private demo workspaces</strong> that can be reset at any time and expire on their own.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li>The guided scenario passed end to end on the live site, including the failed ERP delivery and its successful retry.</li>
+                    <li>An idle app opens <strong>zero</strong> database connections over <strong>6</strong> simulated hours, so the free database can sleep.</li>
+                    <li>Conflicting edits get a clear <strong>409</strong> conflict message instead of a silent overwrite.</li>
+                  </ul>
+                  <p class="detail-note">A personal project, not affiliated with any construction company. Every project, person, and record is fictional, and the ERP is a mock.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/siteroof/home.webp" target="_blank" rel="noreferrer"><img src="assets/projects/siteroof/home.webp" alt="SiteRoof home page: overdue work, open blockers, pending approvals, and ERP issues for a project manager." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>Home: overdue work, blockers, and approvals that need attention.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/siteroof/project-board.webp" target="_blank" rel="noreferrer"><img src="assets/projects/siteroof/project-board.webp" alt="SiteRoof project board with work orders in columns by status." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>A project board, with work orders by status.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/siteroof/approvals.webp" target="_blank" rel="noreferrer"><img src="assets/projects/siteroof/approvals.webp" alt="SiteRoof approvals page listing material requests with their decision and ERP delivery status." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>Material approvals with their ERP delivery status.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A manager, supervisor, or crew member uses the Angular app.</li>
+                        <li>The ASP.NET Core API checks the session, the CSRF token, and project membership on every request.</li>
+                        <li>Services run the work-order state machine and write the audit trail with each change.</li>
+                        <li>An approval saves an outbox event in the same transaction. A background worker sends it to the mock ERP and retries on failure.</li>
+                        <li>SQL Server stores the data, and T-SQL views feed the dashboards.</li>
+                      </ol>
+                      <p>One container serves the Angular build, the API, and the mock ERP.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li><strong>67</strong> xUnit tests, with SQL Server running in Testcontainers, plus <strong>17</strong> Vitest and <strong>16</strong> Playwright tests.</li>
+                    <li>Key rules are tested at the API and in the browser: crew URL tampering, one-time approvals, ERP retries, and conflicting edits.</li>
+                    <li>GitHub Actions CI runs every suite and starts the production image, and the main branch requires it to pass.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>C#</li><li>TypeScript</li><li>T-SQL</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>Angular 22</li><li>Angular Material</li><li>SCSS</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>ASP.NET Core</li><li>.NET 10</li><li>EF Core 10</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>SQL Server 2022</li><li>Azure SQL Database</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>xUnit</li><li>Testcontainers</li><li>Vitest</li><li>Playwright</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>GitHub Actions</li><li>Dependabot</li><li>Render</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="project-bar reveal" data-diagram="docroof">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>DocRoof</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: DocRoof" hidden></button>
+                  <p class="bar-pitch">Traceable drawings, RFIs and revisions</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>Angular</li><li>ASP.NET Core</li><li>SQL Server</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://docroof.onrender.com" target="_blank" rel="noreferrer" aria-label="DocRoof live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/DocRoof" target="_blank" rel="noreferrer" aria-label="DocRoof on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">Construction document control where every drawing, RFI and revision stays traceable.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the project specification, designed the architecture and data model, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Azure SQL).</dd></div>
+                    <div><dt>Dates</dt><dd>Nov – Dec 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://docroof.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/DocRoof" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/DocRoof/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://docroof.onrender.com/case-study" target="_blank" rel="noreferrer">Case study ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <ul class="demo-notes">
+                      <li>Choose <strong>Try the live demo</strong>, then switch between five personas from the profile menu. <strong>Take the tour</strong> there gives a guided path.</li>
+                      <li>No sign-up is needed. Each visitor gets a private workspace with fictional data.</li>
+                      <li>It runs on free hosting, so the first load after idle can take about a minute.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>On a construction project, building from a superseded drawing or losing track of who approved a change is costly. DocRoof keeps every revision, question, and decision linked, so anyone can see which version applied and why.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Immutable revisions,</strong> each with a SHA-256 checksum and a clear chain from old to new.</li>
+                    <li><strong>RFIs that cite an exact revision and page,</strong> and show when a newer revision exists.</li>
+                    <li><strong>Submittal reviews</strong> with one decision per cycle by the assigned reviewer, and Revise and Resubmit with a newer revision.</li>
+                    <li><strong>Append-only audit trail</strong> of every step, with who and when.</li>
+                    <li><strong>Rules-based metadata extraction:</strong> each suggestion cites its page, and a person accepts or rejects it.</li>
+                    <li><strong>Private guest workspaces</strong> with five personas, reset on request and deleted after 24 hours.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li>The live site passed its smoke test: health, landing page, demo start, and documents.</li>
+                    <li>Automated accessibility tests found <strong>0</strong> violations on the pages they cover (axe, WCAG 2.1 AA).</li>
+                    <li>A document containing hidden instructions changed no approvals, roles, or records in testing.</li>
+                    <li>Dependency audits report <strong>0</strong> known vulnerabilities.</li>
+                  </ul>
+                  <p class="detail-note">An independent project, not affiliated with any company. All people, projects, and documents are fictional. Scanned drawings without a text layer cannot be read, because there is no OCR.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/docroof/register.webp" target="_blank" rel="noreferrer"><img src="assets/projects/docroof/register.webp" alt="DocRoof document register: drawings and specifications with discipline, status, and revision, plus filters." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>The document register, with filters and revisions.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/docroof/document-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/docroof/document-detail.webp" alt="DocRoof document page with a PDF preview, properties, and version history." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>A document with its preview and version history.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/docroof/rfi-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/docroof/rfi-detail.webp" alt="DocRoof RFI page: the question, a citation to an exact revision and page, and a details panel." width="1400" height="875" loading="lazy" decoding="async"></a>
+                      <figcaption>An RFI that cites the exact revision and page.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A requester, reviewer, project manager, or document controller uses the Angular app.</li>
+                        <li>The ASP.NET Core API checks the session, the antiforgery token, and the project role.</li>
+                        <li>Services run the RFI and submittal workflows, check uploads, and write the audit trail in one transaction.</li>
+                        <li>The rules engine reads page text and suggests metadata with page citations for a person to decide.</li>
+                        <li>SQL Server triggers keep revisions and audit events unchanged.</li>
+                      </ol>
+                      <p>One container serves both the Angular build and the API.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li><strong>121</strong> unit tests and <strong>57</strong> integration tests against SQL Server, plus <strong>37</strong> Angular and <strong>15</strong> Playwright tests.</li>
+                    <li>Browser tests cover the full RFI scenario, keyboard-only use, and a 390 px phone width.</li>
+                    <li>GitHub Actions CI runs on every push and pull request, and builds and smoke-tests the Docker image.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>C#</li><li>TypeScript</li><li>SQL</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>Angular 22</li><li>Angular Material</li><li>PDF.js</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>ASP.NET Core</li><li>.NET 10</li><li>EF Core</li><li>PdfPig</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>SQL Server 2022</li><li>Azure SQL Database</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>xUnit</li><li>Testcontainers</li><li>Vitest</li><li>Playwright</li><li>axe</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>GitHub Actions</li><li>Dependabot</li><li>Render</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
+            </section>
             <section class="project-group" aria-labelledby="group-games">
               <header class="project-group-head reveal">
                 <h3 id="group-games">Game Development</h3>
-                <p class="project-count">1 project</p>
+                <p class="project-count">2 projects</p>
               </header>
+              <article class="project-bar reveal" data-diagram="ghoat">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>GHOAT</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: GHOAT" hidden></button>
+                  <p class="bar-pitch">2D stealth heist platformer starring a goat</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>GameMaker</li><li>GML</li><li>HTML5</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://ved-cmpt.github.io/GHOAT/" target="_blank" rel="noreferrer" aria-label="Play GHOAT in the browser (opens in a new tab)" title="Play in browser"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/GHOAT" target="_blank" rel="noreferrer" aria-label="GHOAT on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">A 2D stealth-action heist platformer about a goat robbing banks to save the family farm.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Built the dialogue system, guard AI, redesigned interface, audio, gamepad support, art, and game feel.</dd></div>
+                    <div><dt>Dates</dt><dd>Dec 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0) for Windows and the browser, with 1 of 5 planned heists playable</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://ved-cmpt.github.io/GHOAT/" target="_blank" rel="noreferrer">Play in browser ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/GHOAT" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/GHOAT/releases/latest" target="_blank" rel="noreferrer">Download for Windows ↗</a><a href="https://github.com/ved-cmpt/GHOAT/blob/main/docs/DECISIONS.md" target="_blank" rel="noreferrer">Design decisions ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Play it</h5>
+                    <p><a href="https://ved-cmpt.github.io/GHOAT/" target="_blank" rel="noreferrer">Play in the browser ↗</a> or <a href="https://github.com/ved-cmpt/GHOAT/releases/latest" target="_blank" rel="noreferrer">download it for Windows ↗</a>.</p>
+                    <table class="demo-logins">
+                      <thead><tr><th scope="col">Action</th><th scope="col">Keyboard and mouse</th></tr></thead>
+                      <tbody>
+                        <tr><td>Move</td><td>A and D, or the arrow keys</td></tr>
+                        <tr><td>Jump</td><td>Space (hold to jump higher)</td></tr>
+                        <tr><td>Dash</td><td>Shift</td></tr>
+                        <tr><td>Talk or interact</td><td>E</td></tr>
+                        <tr><td>Pause</td><td>Esc</td></tr>
+                      </tbody>
+                    </table>
+                    <ul class="demo-notes">
+                      <li>Xbox and PlayStation controllers also work.</li>
+                      <li>It needs a keyboard or a controller, so it is best on a computer.</li>
+                    </ul>
+                  </div>
+                  <h5>Overview</h5>
+                  <p>A goat from a struggling farm family robs the banks of Mr. Bearington, the greedy bear who owns the town. The player sneaks in, grabs the cash, slips past or flattens the wolf guards, cracks the vault, and gets out before the clock runs out. Then the loot pays for new abilities and repairs to the farm.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Heist platforming</strong> with variable-height jumps, coyote time, jump buffering, and a dash that smashes doors.</li>
+                    <li><strong>Stealth and guards</strong> with vision cones, suspicion, searching, chasing, and radio calls for backup.</li>
+                    <li><strong>Risk and reward:</strong> loot only counts if you escape, and the first heist has a <strong>2:30</strong> timer.</li>
+                    <li><strong>Farm hub</strong> with an upgrade shop, a job board, and a family whose dialogue reacts to each job.</li>
+                    <li><strong>Keyboard, mouse, and gamepad</strong> support, with on-screen prompts that follow the last device used.</li>
+                  </ul>
+                  <h5>What I built</h5>
+                  <ul class="impact">
+                    <li><strong>Dialogue system:</strong> data-driven conversations with expressions, emotes, typewriter text, and a voice for every character.</li>
+                    <li><strong>Guard AI:</strong> a state machine with line of sight, a suspicion meter, and memory of where the goat was last seen.</li>
+                    <li><strong>Interface redesign:</strong> the title screen, job board, shop, HUD, pause menu, and results screens in one visual style.</li>
+                    <li><strong>Audio:</strong> music that crossfades between rooms, varied sound effects, and synthesised character voices.</li>
+                    <li><strong>Art:</strong> the farm at dusk, the barn, character portraits, and icons, generated with Python tools.</li>
+                  </ul>
+                  <p class="detail-note">Third-party fonts, music, and sound packs are credited in the repository.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/ghoat/title.webp" target="_blank" rel="noreferrer"><img src="assets/projects/ghoat/title.webp" alt="GHOAT title screen: a masked goat with a red bandana on a rooftop at night, a bank tower and full moon behind it, and the main menu." width="1280" height="720" loading="lazy" decoding="async"></a>
+                      <figcaption>The title screen.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/ghoat/farm.webp" target="_blank" rel="noreferrer"><img src="assets/projects/ghoat/farm.webp" alt="GHOAT farm at dusk: the goat stands beside Mama Goat outside the farmhouse, with the barn on the right and the bank balance at $0." width="1280" height="720" loading="lazy" decoding="async"></a>
+                      <figcaption>The family farm, where each heist is planned.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/ghoat/bank-heist.webp" target="_blank" rel="noreferrer"><img src="assets/projects/ghoat/bank-heist.webp" alt="GHOAT bank heist: the goat runs down the stairs with $300 of loot after grabbing cash and gold, leaving a wolf guard behind by the front desk, with 2:24 on the timer." width="1280" height="720" loading="lazy" decoding="async"></a>
+                      <figcaption>Inside the bank, with the loot in hand and the guard left behind.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Game loop</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>Prepare on the farm: talk to the family and visit the shop.</li>
+                        <li>Take a job from the board in the barn.</li>
+                        <li>Break in through the skylight and work down past the guards.</li>
+                        <li>Smash the vault, grab the loot, and race to the sewer hatch.</li>
+                        <li>Spend the loot on abilities and the farm. The bank hires more wolves after each success.</li>
+                      </ol>
+                      <p>Getting caught or running out of time loses the whole haul.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Design and systems</h5>
+                  <ul class="impact">
+                    <li>Guards move between patrol, suspicious, search, chase, attack, and stunned states, and a chasing guard can radio others nearby.</li>
+                    <li>One input layer maps named actions to the keyboard, mouse, Xbox, and PlayStation controllers.</li>
+                    <li>Each bank is a configuration entry (timer, guards, objectives, and headlines), so adding a heist means a new room and a new entry.</li>
+                    <li>Progress, upgrades, and settings are saved, and design decisions are recorded in the repository.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Engine</dt><dd><ul class="tech"><li>GameMaker 2026</li></ul></dd></div>
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>GML</li><li>Python</li></ul></dd></div>
+                    <div><dt>Platforms</dt><dd><ul class="tech"><li>Windows</li><li>HTML5</li></ul></dd></div>
+                    <div><dt>Asset tools</dt><dd><ul class="tech"><li>Pillow</li><li>NumPy</li><li>SciPy</li></ul></dd></div>
+                    <div><dt>Workflow</dt><dd><ul class="tech"><li>Git/GitHub</li><li>GitHub Pages</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
               <article class="project-bar reveal" data-diagram="tower">
                 <div class="bar-row">
                   <div class="bar-title">
