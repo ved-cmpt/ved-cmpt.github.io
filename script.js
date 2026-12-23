@@ -367,7 +367,7 @@ document.fonts?.ready.then(moveIndicator);
    A simple flow lists its "steps" as [label, note]. Use "|" in a note for a second line.
    A custom diagram lists "nodes" as [x, y, type, label, note, side] and "edges" as [from, to, seconds, tone, shape].
    Add seconds to an edge to send a data dot along it, and "warm" to make that dot amber.
-   "chain" is the short version used on narrow screens.
+   "chain" is the short version used on narrow screens. Projects do not need one.
    Coordinates are in a 240 by 440 box. CSS runs the animation, shows it static for reduced motion,
    and pauses it when the tab is hidden or the diagram is off screen. */
 const DIAGRAMS = {
@@ -438,36 +438,30 @@ const DIAGRAMS = {
     caption: "Offshoot modernization flow",
     nodes: [[50, 56, "source", "Angular UI"], [50, 116, "step", "FastAPI orchestrator"], [18, 182, "step", "COBOL analysis", "no AI"], [134, 182, "step", "AI agent", "Gemini or mock"], [50, 256, "step", "Sandboxed runners", "GnuCOBOL, .NET"], [50, 324, "step", "Equivalence harness", "500 cases, gates"], [18, 404, "store", "PostgreSQL"], [128, 404, "store", "YARP facade"]],
     edges: [[0, 1, 6], [1, 2], [1, 3, 7], [2, 4, 8], [3, 4], [4, 5, 6], [5, 6, 7], [5, 7, 8, "warm"]],
-    chain: ["COBOL", "AI agent", "Sandbox", "Equivalence"],
   },
   iknow: {
     caption: "IknowServiceAI request flow",
     steps: [["React UI"], ["FastAPI backend"], ["Redaction"], ["Full-text search", "published articles"], ["AI agent", "Gemini or mock"], ["Policy gate", "staff review if flagged"], ["PostgreSQL", "append-only audit"]],
-    chain: ["React", "FastAPI", "AI agent", "Review"],
   },
   claimwillow: {
     caption: "ClaimWillow claim flow",
     nodes: [[50, 56, "source", "React + TypeScript UI", "policyholder, adjuster, admin"], [50, 128, "step", "Spring Boot REST API", "session + CSRF"], [50, 196, "step", "Claim services"], [18, 260, "step", "State machine"], [128, 260, "step", "Rules R1–R6"], [50, 326, "step", "Audit events", "append-only"], [50, 404, "store", "PostgreSQL", "JPA, Flyway"]],
     edges: [[0, 1, 6], [1, 2, 7], [2, 3], [2, 4, 8], [3, 5, 7], [4, 5], [5, 6, 6, "warm"]],
-    chain: ["React", "Spring Boot", "Rules", "PostgreSQL"],
   },
   duck: {
     caption: "MVVM and DuckBot pipeline",
     nodes: [[18, 56, "source", "Compose UI", "View"], [18, 124, "step", "ViewModel"], [18, 192, "step", "Repository", "Model"], [128, 56, "source", "DuckBot chat"], [128, 112, "step", "Gemini API"], [128, 168, "step", "Action registry"], [128, 224, "step", "Secure actions"], [18, 290, "step", "Firestore"], [128, 290, "step", "Cloud Functions", "role checks"], [73, 360, "step", "Real-time state"], [73, 414, "store", "Updated UI"]],
     edges: [[0, 1, 6], [1, 2], [2, 7, 8], [3, 4, 7], [4, 5], [5, 6, 6], [6, 8, 7, "warm"], [7, 9], [8, 9, 8], [9, 10, 6]],
-    chain: ["Compose UI", "ViewModel", "DuckBot", "Firebase"],
   },
   movie: {
     caption: "Three-layer architecture",
     nodes: [[62, 66, "source", "Windows Forms UI", "presentation layer"], [62, 170, "step", "C# application logic", "rentals, inventory, CRUD"], [62, 274, "store", "SQL database", "keys, joins, aggregations"], [62, 378, "step", "Business reports", "sales, rentals, customers"]],
     edges: [[0, 1, 6], [1, 2, 7, "warm"], [2, 3, 6], [2, 0, 10, null, "loop"]],
-    chain: ["Windows Forms", "C# logic", "SQL database"],
   },
   tower: {
     caption: "Gameplay loop",
     nodes: [[50, 56, "source", "Wave spawns"], [50, 106, "step", "Move, shoot"], [50, 156, "step", "Enemy AI, health"], [50, 206, "step", "Finance points"], [50, 256, "step", "Quizzes"], [50, 306, "step", "Upgrades"], [50, 356, "step", "Wave results"], [50, 410, "store", "Victory or game over"]],
     edges: [[0, 1, 6], [1, 2], [2, 3, 7], [3, 4], [4, 5, 6], [5, 6], [6, 7, 7, "warm"], [6, 0, 12, null, "loop"]],
-    chain: ["Waves", "Combat", "Quizzes", "Upgrades"],
   },
 
   /* Organizations */
@@ -586,8 +580,9 @@ const showDiagram = (id) => {
   swapDiagram(bandDiagram, viewIds.includes(id) ? drawChainDiagram(DIAGRAMS[id]) : "");
 };
 
-/* Narrow screens have no room on the right, so each card carries its own short diagram */
-document.querySelectorAll(CARD).forEach((card) => {
+/* Narrow screens have no room on the right, so each card carries its own short diagram. Project bars
+   are too slim for one: theirs shows in the dialog. */
+document.querySelectorAll(`${CARD}:not(.project-bar)`).forEach((card) => {
   card.insertAdjacentHTML("afterbegin", `<div class="diagram diagram--card" aria-hidden="true">${drawChainDiagram(DIAGRAMS[card.dataset.diagram], "xMinYMin")}</div>`);
 });
 
@@ -596,8 +591,26 @@ document.querySelectorAll(CARD).forEach((card) => {
 let activeCard = null;
 let lastScrollY = 0;
 let lastScrollAt = 0;
+let lastFocusAt = -Infinity;
+
+/* Scrolling and hovering can pass several slim project bars in a moment, so a card must stay the
+   nearest one briefly before the diagram changes. Clicks and keyboard focus change it at once. */
+const SETTLE_MS = 110;
+let settlingCard = null;
+let settleTimer;
+
+const settleOnCard = (card) => {
+  if (card === settlingCard) return;
+  clearTimeout(settleTimer);
+  settlingCard = card === activeCard ? null : card;
+  if (!settlingCard) return;
+  /* After a scroll the mouse may be resting on a bar. That bar looks hovered, so the diagram matches it. */
+  settleTimer = setTimeout(() => setActiveCard(document.querySelector(".project-bar:hover") || settlingCard), SETTLE_MS);
+};
 
 const setActiveCard = (card) => {
+  clearTimeout(settleTimer);
+  settlingCard = null;
   if (card === activeCard) return;
   activeCard?.classList.remove("is-active");
   activeCard = card;
@@ -631,19 +644,23 @@ const followScroll = () => {
   if (window.scrollY === lastScrollY) return;
   lastScrollY = window.scrollY;
   lastScrollAt = performance.now();
-  setActiveCard(cardAtScrollPosition());
+  /* Tabbing to a card can scroll the page. The focused card stays active. */
+  if (lastScrollAt - lastFocusAt < 150) return;
+  settleOnCard(cardAtScrollPosition());
 };
 
 document.addEventListener("pointermove", (event) => {
   /* Browsers also report the pointer after a scroll, so only real movement counts as hovering */
   if (event.pointerType !== "mouse" || performance.now() - lastScrollAt < 150) return;
   const card = event.target.closest?.(CARD);
-  if (card) setActiveCard(card);
+  if (card) settleOnCard(card);
 }, { passive: true });
 ["click", "focusin"].forEach((type) => {
   document.addEventListener(type, (event) => {
     const card = event.target.closest?.(CARD);
-    if (card) setActiveCard(card);
+    if (!card) return;
+    if (type === "focusin") lastFocusAt = performance.now();
+    setActiveCard(card);
   });
 });
 
@@ -653,7 +670,7 @@ const diagramObserver = new IntersectionObserver((entries) => {
 });
 document.querySelectorAll(".diagram").forEach((host) => diagramObserver.observe(host));
 
-/* Project details: "View more" copies a tile's hidden details into one shared dialog. The browser's
+/* Project details: clicking a bar copies its hidden details into one shared dialog. The browser's
    modal dialog makes the rest of the page inert, and Tab is kept inside it. The X button, Esc, or a
    click outside closes it, and focus returns to the button that opened it. */
 const modal = document.querySelector("#project-modal");
@@ -677,14 +694,14 @@ const holdLayout = () => {
   root.style.setProperty("--scrollbar-offset", `${window.innerWidth - document.body.getBoundingClientRect().width}px`);
 };
 
-const openProject = (tile, opener) => {
+const openProject = (bar, opener) => {
   modalOpener = opener;
-  modal.querySelector("#project-modal-title").textContent = tile.querySelector("h3").textContent;
-  modal.querySelector(".modal-pitch").textContent = tile.querySelector(".tile-pitch").textContent;
-  modalBadge.hidden = !tile.querySelector(".award-badge");
-  modalContent.replaceChildren(tile.querySelector(".project-detail").cloneNode(true));
+  modal.querySelector("#project-modal-title").textContent = bar.querySelector("h4").textContent;
+  modal.querySelector(".modal-pitch").textContent = bar.querySelector(".bar-pitch").textContent;
+  modalBadge.hidden = !bar.querySelector(".award-badge");
+  modalContent.replaceChildren(bar.querySelector(".project-detail").cloneNode(true));
   const host = modalContent.querySelector(".diagram--modal");
-  host.innerHTML = drawFullDiagram(DIAGRAMS[tile.dataset.diagram]);
+  host.innerHTML = drawFullDiagram(DIAGRAMS[bar.dataset.diagram]);
   host.firstElementChild.classList.add("is-entering");
   diagramObserver.observe(host);
   holdLayout();
@@ -703,9 +720,9 @@ const closeProject = () => {
   modalCloseTimer = setTimeout(() => modal.close(), MODAL_CLOSE_MS);
 };
 
-document.querySelectorAll(".tile-open").forEach((button) => {
+document.querySelectorAll(".bar-open").forEach((button) => {
   button.hidden = false;
-  button.addEventListener("click", () => openProject(button.closest(".project-tile"), button));
+  button.addEventListener("click", () => openProject(button.closest(".project-bar"), button));
 });
 modal.querySelector(".modal-close").addEventListener("click", closeProject);
 /* Esc: play the closing fade first. A second Esc closes it straight away. */
