@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Vedsai Vangapandu, a Computer Science student at MacEwan University in Edmonton who builds software for research and education. Research experience, projects, and skills.">
+  <meta name="description" content="Vedsai Vangapandu, a fourth-year Computer Science student at MacEwan University, builds working software and turns messy data into usable research. See live projects and current research.">
   <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
   <title>Vedsai Vangapandu</title>
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vedsai Vangapandu">
   <meta property="og:title" content="Vedsai Vangapandu — AI &amp; Software Development">
-  <meta property="og:description" content="Portfolio of Vedsai Vangapandu, a Computer Science student at MacEwan University in Edmonton who builds software for research and education. Research experience, projects, and skills.">
+  <meta property="og:description" content="Vedsai Vangapandu, a fourth-year Computer Science student at MacEwan University, builds working software and turns messy data into usable research. See live projects and current research.">
   <meta property="og:url" content="https://ved-cmpt.github.io/">
   <meta property="og:image" content="https://ved-cmpt.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -92,28 +92,44 @@
     <main id="main">
       <!-- HOME / INTRODUCTION -->
       <section class="hero" id="home" aria-labelledby="home-title">
-        <div class="column reveal">
-          <ul class="status-badges">
-            <li class="status-badge"><span class="status-dot" aria-hidden="true"></span>Open to internships</li>
-            <li class="status-badge"><span class="status-dot" aria-hidden="true"></span>Open to co-ops</li>
-            <li class="status-badge"><span class="status-dot" aria-hidden="true"></span>Open to new grad roles</li>
-          </ul>
-          <h1 id="home-title">Vedsai Vangapandu</h1>
-          <p class="statement">AI &amp; Software Development</p>
-          <p class="intro">Computer Science student in Edmonton with hands-on experience in AI integration, full-stack development, and Python automation through software projects and research.</p>
-          <div class="actions">
-            <a class="button" href="#experience">Explore my work</a>
-            <a class="button button--quiet" href="#contact">Get in touch</a>
+        <div class="column">
+          <div class="home-intro reveal">
+            <p class="home-status">Open to internships, co-ops and new grad roles</p>
+            <h1 id="home-title"><span class="home-name">Vedsai Vangapandu</span> <span class="home-headline">I build working software and turn messy data into usable research.</span></h1>
+            <p class="intro">I'm a fourth-year Computer Science student at MacEwan University in Edmonton. I've put seven web apps and a game online, and I hold six current research roles, on topics from World Bank data to safe medication disposal.</p>
+            <div class="actions">
+              <a class="button" href="#projects">See my projects</a>
+              <a class="button button--quiet" href="#experience">View my experience</a>
+            </div>
           </div>
-
-          <div class="stats-block">
-            <p class="stats-label">Research data at a glance</p>
-            <dl class="stats">
-              <div class="stat"><dt>raw World Bank records, turned into 5,350 validated observations</dt><dd>7,700+</dd></div>
-              <div class="stat"><dt>economies covered</dt><dd>161</dd></div>
-              <div class="stat"><dt>product recall records</dt><dd>9,793</dd></div>
-              <div class="stat"><dt>academic studies reviewed</dt><dd>170+</dd></div>
-            </dl>
+          <ul class="proof reveal" aria-label="Proof points">
+            <li><a href="#projects" data-branch="software"><strong>8</strong> <span>live projects: seven web apps and a game</span></a></li>
+            <li><a href="#experience" data-branch="research"><strong>6</strong> <span>current research roles</span></a></li>
+            <li><a href="#experience" data-branch="research"><strong>792,651</strong> <span>survey records combined into one dataset</span></a></li>
+            <li><a href="#experience" data-branch="research"><strong>1st author</strong> <span>paper accepted for SeGAH 2026</span></a></li>
+          </ul>
+          <div class="start reveal">
+            <h2>Start with these</h2>
+            <ul class="start-list">
+              <li class="start-row" data-branch="software">
+                <h3>Offshoot</h3>
+                <p>The first C# rewrite passed its own tests. My 500-case check still caught 16 results that were off by one cent.</p>
+                <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                <button class="bar-open" type="button" data-project="offshoot" aria-label="View details: Offshoot" hidden></button>
+              </li>
+              <li class="start-row" data-branch="software">
+                <h3>IknowServiceAI</h3>
+                <p>Held all 22 sensitive cases for human review and produced zero invented citations on a 43-case evaluation set.</p>
+                <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                <button class="bar-open" type="button" data-project="iknow" aria-label="View details: IknowServiceAI" hidden></button>
+              </li>
+              <li class="start-row" data-branch="software">
+                <h3>SafeSite</h3>
+                <p>A safety finding can't close until someone who didn't do the work verifies the fix.</p>
+                <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                <button class="bar-open" type="button" data-project="safesite" aria-label="View details: SafeSite" hidden></button>
+              </li>
+            </ul>
           </div>
           <nav class="view-pager" aria-label="Previous and next section">
             <a class="pager-link pager-next" href="#about">Next: About →</a>
@@ -128,8 +144,28 @@
             <h2 id="about-title">About</h2>
           </header>
           <div class="about-body reveal">
-            <p class="about-statement">I'm a fourth-year Computer Science student at MacEwan University. I build software for research and education, from Python tools that bring years of survey data together to Unity games that let players practise what they've learned.</p>
-            <p class="lead">My current work explores medication disposal in Edmonton, drone detection and classification, and interactive music education.</p>
+            <p class="about-headline">I work where software and research meet.</p>
+            <p class="lead">In research, I turn large public datasets and hundreds of papers into evidence a team can use. In software, I take projects from requirements to a live, tested product. The same habit runs through both: check the result before anyone relies on it.</p>
+          </div>
+          <div class="about-row reveal">
+            <h3>Working on now</h3>
+            <ul class="now-list">
+              <li>Safe medication disposal in Edmonton</li>
+              <li>Drone detection and classification</li>
+              <li>A 2.5D game for practising music</li>
+            </ul>
+          </div>
+          <div class="about-how reveal">
+            <h3>How I work</h3>
+            <dl class="how-list">
+              <div><dt>Check first</dt><dd>Offshoot tests every rewrite on 500 cases before a person can approve it.</dd></div>
+              <div><dt>Keep people in charge</dt><dd>In IknowServiceAI, AI drafts the replies and staff approve the sensitive ones.</dd></div>
+              <div><dt>Finish it</dt><dd>Seven web apps and a game are online for anyone to try.</dd></div>
+            </dl>
+          </div>
+          <div class="about-row reveal">
+            <h3>With people</h3>
+            <p>I tutor at the kihêw waciston Indigenous Centre, serve as Vice President of the MacEwan AI Alliance, and organize events for the MacEwan Data Analytics Club.</p>
           </div>
           <nav class="view-pager" aria-label="Previous and next section">
             <a class="pager-link pager-prev" href="#home" aria-label="Previous: Home">← Previous</a>
