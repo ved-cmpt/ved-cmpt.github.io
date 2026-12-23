@@ -42,6 +42,10 @@
   --org-logo: url("assets/macewan-mark.svg");
   --org-logo-plate: #ffffff;
   --org-logo-size: 76%;
+
+  /* Cursor: a static arrow, navy with a light outline, and amber on links and buttons */
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%231b365d' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%23b45309' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
 }
 
 /* Dark theme: used for the visitor's system setting unless they chose light */
@@ -80,6 +84,8 @@
     --org-logo: url("assets/macewan-mark-white.png");
     --org-logo-plate: transparent;
     --org-logo-size: 100%;
+    --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%23e8ecf3' stroke='%230d1a30' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+    --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%23f2b24c' stroke='%230d1a30' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
   }
 }
 /* Dark theme: used when the visitor chose it with the toggle (keep in sync with the block above) */
@@ -117,6 +123,8 @@
   --org-logo: url("assets/macewan-mark-white.png");
   --org-logo-plate: transparent;
   --org-logo-size: 100%;
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%23e8ecf3' stroke='%230d1a30' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2V18.6L6.3 14.7L9.1 21L12 19.7L9.3 13.6H15.2Z' fill='%23f2b24c' stroke='%230d1a30' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
 }
 
 :root {
@@ -221,31 +229,55 @@ h2 { font-size: clamp(1.9rem, calc(3.4 * var(--vw)), 2.35rem); line-height: 1.2;
 .section-sub { margin-top: 12px; color: var(--muted); font-size: 1.05rem; }
 h3 { font-size: 1.15rem; line-height: 1.4; }
 
-/* Hero */
-.hero { position: relative; padding-block: var(--section-pad); }
-.status-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
-.status-badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 15px 5px 12px; border: 1px solid var(--warm-line); border-radius: 999px; background: var(--warm-soft); color: var(--warm-text); font-size: .84rem; font-weight: 500; line-height: 1.5; }
-.status-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
-h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; letter-spacing: -.025em; }
-.statement { margin-top: 20px; color: var(--accent); font-size: clamp(1.2rem, calc(2.4 * var(--vw)), 1.55rem); font-weight: 500; line-height: 1.4; letter-spacing: -.008em; text-wrap: balance; }
-.intro { max-width: 62ch; margin-top: 24px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+/* Home: the headline is the largest text on the site */
+.hero { position: relative; padding-block: clamp(44px, 8vh, 96px) var(--section-pad); }
+.home-status { position: relative; padding-left: 18px; color: var(--warm-text); font-size: .88rem; font-weight: 500; line-height: 1.5; }
+.home-status::before { content: ""; position: absolute; top: .45em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+h1 { font-size: clamp(2rem, calc(3.35 * var(--vw)), 3.2rem); font-weight: 600; line-height: 1.14; letter-spacing: -.028em; }
+.home-name { display: block; margin-top: 22px; color: var(--accent); font-size: 1.15rem; font-weight: 500; line-height: 1.4; letter-spacing: -.005em; }
+.home-headline { display: block; margin-top: 8px; text-wrap: balance; }
+.intro { max-width: 68ch; margin-top: 18px; color: var(--muted); font-size: 1.03rem; line-height: 1.7; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; }
 .button:hover { border-color: var(--accent-strong); background: var(--accent-strong); }
 .button--quiet { background: transparent; color: var(--accent-strong); }
 .button--quiet:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
 
-.stats-block { margin-top: clamp(52px, 8vh, 80px); padding-top: 28px; border-top: 1px solid var(--line); }
-.stats-label { color: var(--muted); font-family: var(--mono); font-size: .76rem; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 28px; margin-top: 20px; }
-.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.stat dd { font-size: clamp(1.55rem, calc(2.6 * var(--vw)), 1.95rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.stat dt { margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+/* Proof points: plain figures between thin rules, each a link to its section */
+.proof { display: grid; grid-template-columns: 1.15fr .8fr 1.25fr 1.2fr; margin-top: 34px; border-top: 1px solid var(--line); }
+.proof li { display: grid; }
+.proof li + li { border-left: 1px solid var(--line); }
+.proof a { display: block; padding: 18px 16px 6px 20px; text-decoration: none; }
+.proof li:first-child a { padding-left: 0; }
+.proof strong { display: block; color: var(--accent-strong); font-size: clamp(1.45rem, calc(2.1 * var(--vw)), 1.9rem); line-height: 1.2; letter-spacing: -.025em; white-space: nowrap; }
+.proof span { display: block; margin-top: 6px; color: var(--muted); font-size: .86rem; line-height: 1.45; text-wrap: balance; }
+.proof a:hover strong { color: var(--link-hover); }
+.proof a:hover span { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-/* About and Contact statement */
+/* "Start with these": each row opens that project's dialog */
+.start { margin-top: clamp(64px, 11vh, 104px); }
+.start h2 { font-size: 1.5rem; }
+.start-list { margin-top: 18px; border-bottom: 1px solid var(--line); }
+.start-row { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr) 18px; align-items: baseline; gap: 6px 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.start-row h3 { font-size: 1.15rem; }
+.start-row p { max-width: 58ch; color: var(--muted); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+.start-row .bar-chevron { grid-area: 1 / 3; align-self: center; }
+.start-row:hover h3, .start-row:hover .bar-chevron { color: var(--link-hover); }
+.start-row:hover p { color: var(--text); }
+
+/* About */
+.about-headline { font-size: clamp(1.8rem, calc(3.6 * var(--vw)), 2.7rem); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; text-wrap: balance; }
+.about-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.about-row p { max-width: 58ch; }
+.now-list { display: grid; gap: 8px; font-size: 1.12rem; font-weight: 500; line-height: 1.5; }
+.about-how { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.how-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; margin-top: 20px; }
+.how-list dt { color: var(--accent); font-size: 1.2rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.how-list dd { margin-top: 8px; color: var(--muted); font-size: .96rem; line-height: 1.65; text-wrap: balance; }
+
+/* Contact statement */
 .about-statement { font-size: clamp(1.4rem, calc(2.6 * var(--vw)), 1.75rem); font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
 .lead { max-width: 62ch; margin-top: 24px; font-size: 1.08rem; line-height: 1.8; }
-.copy { max-width: 62ch; margin-top: 18px; color: var(--muted); line-height: 1.8; }
 
 /* Official MacEwan logo as a small rounded-square tile. The theme variables choose the file. */
 .org-logo { flex: none; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--org-logo-plate) var(--org-logo) center / var(--org-logo-size) no-repeat; }
@@ -482,6 +514,17 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 .diagram-label { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; }
 .diagram-note { fill: var(--muted); font-family: var(--mono); font-size: 9.5px; }
 .diagram-caption { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
+/* Home only: two branches that meet. Pointing at a proof point or row lights up its branch and quiets
+   the other one's lines. Labels never fade, so they stay readable. */
+.diagram-label--head { fill: var(--text); font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
+.diagram[data-lit] [data-branch] .diagram-line { stroke-opacity: .22; }
+.diagram[data-lit] [data-branch] .diagram-node { stroke-opacity: .4; }
+.diagram[data-lit] [data-branch] .diagram-dot { fill-opacity: 0; }
+.diagram[data-lit="research"] [data-branch="research"] .diagram-line, .diagram[data-lit="software"] [data-branch="software"] .diagram-line { stroke: var(--warm); stroke-opacity: 1; stroke-width: 2.4; }
+.diagram[data-lit="research"] [data-branch="research"] .diagram-node, .diagram[data-lit="software"] [data-branch="software"] .diagram-node { fill: var(--warm); stroke: var(--warm); stroke-opacity: 1; }
+.diagram[data-lit="research"] [data-branch="research"] .diagram-dot, .diagram[data-lit="software"] [data-branch="software"] .diagram-dot { fill: var(--warm); fill-opacity: 1; }
+.diagram[data-lit="research"] [data-branch="research"] .diagram-label, .diagram[data-lit="software"] [data-branch="software"] .diagram-label { fill: var(--text); }
+.diagram[data-lit] .diagram-node--store { fill: var(--warm); stroke: var(--warm); }
 .diagram--band { position: absolute; z-index: 1; top: 16px; right: 72px; display: block; width: min(calc(100% - 140px), 400px); height: 46px; }
 @media (min-width: 1240px) {
   :root { --diagram-space: 270px; }
@@ -490,25 +533,15 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
   .diagram--side { position: fixed; z-index: 5; top: 76px; right: calc(18px + var(--scrollbar-offset)); display: block; width: 240px; height: min(calc(100vh - 110px), 440px); }
 }
 
-/* Custom cursor: a small accent dot with a soft ring that trails it.
-   The dot is a real browser cursor image drawn by script.js, so the operating system moves it with
-   no lag and it is always on top. The ring is a decorative element that eases after it, grows over
-   links and buttons, shrinks while the mouse is pressed, and fades out over text and form fields,
-   where the normal text cursor shows. It never takes clicks (pointer-events: none). */
-html.has-custom-cursor { cursor: var(--cursor-default), auto; }
-html.has-custom-cursor :is(a, button, summary, label) { cursor: var(--cursor-link), pointer; }
-html.has-custom-cursor.over-text { cursor: text; }
-html.has-custom-cursor .detail-modal::backdrop { cursor: var(--cursor-default), auto; }
-html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto; }
-.cursor-ring { position: fixed; z-index: 999; top: 0; left: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none; opacity: 0; }
-.cursor-ring.is-visible { opacity: 1; }
-.cursor-ring span { display: block; width: 100%; height: 100%; border: 1.5px solid var(--accent); border-radius: 50%; opacity: .5; }
-.cursor-ring.is-link span { opacity: 1; scale: 1.4; background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.cursor-ring.is-pressed span { scale: .7; }
-.cursor-ring.is-link.is-pressed span { scale: 1.1; }
-.cursor-ring.is-text span { opacity: 0; scale: .4; }
-/* A modal dialog sits in the browser's top layer, above any element, so only the dot shows there */
-html.modal-open .cursor-ring { visibility: hidden; }
+/* Cursor: one small static arrow, amber on links and buttons. The images are the --cursor variables at
+   the top. script.js only adds .over-text, so the normal text cursor still shows over actual text. */
+@media (hover: hover) and (pointer: fine) {
+  html.js { cursor: var(--cursor-default), auto; }
+  html.js :is(a, button, summary, label) { cursor: var(--cursor-link), pointer; }
+  html.js.over-text { cursor: text; }
+  html.js .detail-modal::backdrop { cursor: var(--cursor-default), auto; }
+  html.js :is(input, textarea, select, [contenteditable]) { cursor: auto; }
+}
 
 /* Motion. Everything here is off for reduced-motion visitors. */
 @media (prefers-reduced-motion: no-preference) {
@@ -536,10 +569,6 @@ html.modal-open .cursor-ring { visibility: hidden; }
   /* The site notice fades up into the corner, and fades out when closed */
   .js .site-notice { transition: opacity 280ms ease, translate 280ms ease, visibility 280ms ease; }
 
-  /* Cursor ring: the position comes from script.js; only its size and fill animate here */
-  .cursor-ring { transition: opacity 200ms ease; }
-  .cursor-ring span { transition: scale 220ms cubic-bezier(.3, .7, .3, 1), opacity 200ms ease, background-color 200ms ease; }
-
   /* The details dialog opens and closes with a quick fade-up */
   .detail-modal[open] { animation: modal-in 220ms cubic-bezier(.2, .7, .3, 1); }
   .detail-modal[open]::backdrop { animation: scrim-in 220ms ease; }
@@ -556,6 +585,10 @@ html.modal-open .cursor-ring { visibility: hidden; }
   .diagram svg.is-entering .diagram-fade { animation: diagram-fade 480ms ease var(--appear) both; }
   @keyframes diagram-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes diagram-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Home: the lit branch eases in */
+  .diagram [data-branch] :is(.diagram-line, .diagram-node, .diagram-dot, .diagram-label) { transition: stroke 220ms ease, stroke-opacity 220ms ease, stroke-width 220ms ease, fill 220ms ease, fill-opacity 220ms ease; }
+  .proof strong, .proof span, .start-row h3, .start-row p { transition: color 150ms ease; }
 
   /* Data dots travelling along the lines */
   .diagram-dot { animation: diagram-travel var(--travel) linear var(--start) infinite; }
@@ -579,7 +612,7 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
 }
 @media print {
   .js .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .job-cue, .detail-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
+  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .job-cue, .detail-modal, .site-notice, .skills-bar { display: none !important; }
   .js .bar-detail { display: block; margin: 6px 20px 28px; }
   html[data-view] main > section { display: block !important; padding-right: 0; }
 }
@@ -655,7 +688,16 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
   .side-links { gap: 3px; padding: 10px 24px; }
 }
 @media (max-width: 560px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .proof li + li { border-top: 1px solid var(--line); border-left: 0; }
+  .proof a, .proof li:first-child a { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; }
+  .proof strong { font-size: 1.3rem; }
+  .proof span { margin-top: 0; }
+  .start-row { grid-template-columns: minmax(0, 1fr) 18px; }
+  .start-row p { grid-column: 1 / -1; }
+  .start-row .bar-chevron { grid-area: 1 / 2; }
+  .about-row, .how-list { grid-template-columns: minmax(0, 1fr); }
+  .about-row, .about-how { margin-top: 44px; }
   .modal-bar { padding-left: 22px; padding-right: 14px; }
   .modal-body { padding: 20px 22px 32px; }
   .course-rows > div { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }

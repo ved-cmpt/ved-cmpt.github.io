@@ -4,7 +4,7 @@ The site uses only three code files:
 
 - `index.html` — all visible text and sections
 - `styles.css` — layout, spacing, colour, and typography
-- `script.js` — section views, theme toggle, mobile menu, sliding navigation bar, fade-up, custom cursor, site notice, section diagrams, details dialog, skills expand-all, and copy email button
+- `script.js` — section views, theme toggle, mobile menu, sliding navigation bar, fade-up, site notice, section diagrams, details dialog, skills expand-all, and copy email button
 
 Local images are in `assets/`. The site deliberately has no résumé download, so do not add a résumé file: anything in the repository can be opened by its URL. Fonts load from Google Fonts through a link in the `<head>` of `index.html`.
 
@@ -65,13 +65,17 @@ Copy an `<img class="chip-icon" ...>` from another chip and change the logo in i
 
 Find `<aside class="site-notice"` near the top of `index.html` and edit the text in `<p class="notice-text">`. To remove the notice, delete the whole `<aside>` and the notice block in `script.js` (it starts with the comment about "This site may be outdated"). Once a visitor closes it, it stays closed for that browser tab (sessionStorage key `site-notice-closed`).
 
-## Change the status badges
+## Change the status line
 
-Find `<ul class="status-badges">` and edit, add, or remove a `<li class="status-badge">`. Each one is its own pill.
+Find `<p class="home-status">` near the top of the Home section and edit the text.
 
-## Change a stat
+## Change a proof point
 
-Find `<dl class="stats">` and edit the text in the `<dd>`. Stats should match the Experience section and your résumé. The 7,700+ World Bank records became 5,350 validated observations, and 161 is the number of economies covered.
+Find `<ul class="proof"`. Each item has a figure in `<strong>` and a short label. The numbers must match the Projects and Experience sections, so update them (and the intro) when a project goes live or a research role starts or ends. `data-branch` is `software` or `research` and decides which side of the route map lights up.
+
+## Change "Start with these"
+
+Find `<ul class="start-list">`. Each row has a project name and one sentence. The button's `data-project` is the project's `data-diagram` name, and it decides which dialog opens. Update its `aria-label` too.
 
 ## Change the MacEwan logo
 
@@ -116,7 +120,7 @@ html[data-view]:not([data-view="certifications"]) #certifications,
 
 ## Animations
 
-Add the `reveal` class to any element that should fade up when its view opens or as it scrolls into view. All animations and the custom cursor (the dot and its trailing ring) turn off automatically for visitors who ask for reduced motion, and the custom cursor is never used on touch screens.
+Add the `reveal` class to any element that should fade up when its view opens or as it scrolls into view. All animations turn off automatically for visitors who ask for reduced motion. The cursor is a static image set by `--cursor-default` and `--cursor-link` in `styles.css`.
 
 ## Change the link preview
 

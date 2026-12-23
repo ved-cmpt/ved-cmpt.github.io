@@ -5,7 +5,7 @@ A personal, readability-first portfolio for job applications. Each section is it
 ## Files
 - `index.html` — content and sections
 - `styles.css` — design and animations
-- `script.js` — section views, theme toggle, menu, sliding navigation bar, fade-up, custom cursor, site notice, section diagrams, details dialog, skills expand-all, and copy email button
+- `script.js` — section views, theme toggle, menu, sliding navigation bar, fade-up, site notice, section diagrams, details dialog, skills expand-all, and copy email button
 - `assets/` — official MacEwan University logo files, unmodified from macewan.ca, and project screenshots in `assets/projects/`
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icon (a code mark)
 - `og-image.png` — preview image for links shared on LinkedIn and elsewhere
