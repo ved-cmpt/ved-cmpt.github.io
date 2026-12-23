@@ -10,7 +10,7 @@ A personal, readability-first portfolio for job applications. Each section is it
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — "VV" site icons
 - `og-image.png` — preview image for links shared on LinkedIn and elsewhere
 - `EDITING.md` — manual editing instructions
-- `PROMPTS.md` — ready-to-use Cursor/Codex prompts
+- `PROMPTS.md` — ready-to-use prompts
 - `AGENTS.md` — rules for coding agents
 - `.nojekyll` — GitHub Pages compatibility
 
