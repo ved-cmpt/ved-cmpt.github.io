@@ -298,495 +298,525 @@
         </div>
       </section>
 
-      <!-- PROJECTS: a grid of compact tiles. "View more" copies a tile's .project-detail into the dialog at the end of this file. Without JavaScript the details simply show in the tile. -->
+      <!-- PROJECTS: slim bars grouped by category. Clicking a bar copies its .project-detail into the dialog at the end of this file. Without JavaScript the details simply show under the bar. Update the count beside a category heading when you add a project. -->
       <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="column">
           <header class="section-head reveal">
             <h2 id="projects-title">Selected work</h2>
             <p class="section-sub">Software built from requirements through testing.</p>
           </header>
-          <div class="project-grid">
-            <article class="project-tile reveal" data-diagram="offshoot">
-              <div class="tile-top">
-                <h3>Offshoot</h3>
-              </div>
-              <p class="tile-pitch">AI-assisted COBOL to C# modernization that proves every rewrite behaves identically.</p>
-              <ul class="tech" aria-label="Main technologies"><li>Python</li><li>FastAPI</li><li>Angular</li><li>C#/.NET</li><li>COBOL</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about Offshoot" hidden>View more</button>
-                <a class="tile-icon" href="https://offshoot-go2y.onrender.com" target="_blank" rel="noreferrer" aria-label="Offshoot live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-                <a class="tile-icon" href="https://github.com/ved-cmpt/offshoot" target="_blank" rel="noreferrer" aria-label="Offshoot on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Solo project: wrote the full implementation blueprint (requirements, architecture, data model, API contract, security rules, test plan), directed AI-assisted implementation across six runs with strict acceptance criteria, made 50 recorded architecture decisions, found and fixed production bugs, and deployed it (Render + Neon).</dd></div>
-                  <div><dt>Dates</dt><dd>Nov 2026</dd></div>
-                  <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
-                </dl>
-                <div class="detail-actions">
-                  <a class="button" href="https://offshoot-go2y.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
-                  <a class="button button--quiet" href="https://github.com/ved-cmpt/offshoot" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <div class="project-list">
+            <section class="project-group" aria-labelledby="group-software">
+              <header class="project-group-head reveal">
+                <h3 id="group-software">Software Engineering</h3>
+                <p class="project-count">5 projects</p>
+              </header>
+              <article class="project-bar reveal" data-diagram="offshoot">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>Offshoot</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: Offshoot" hidden></button>
+                  <p class="bar-pitch">AI-assisted COBOL to C# migration with proof it matches</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>Python</li><li>Angular</li><li>C#/.NET</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://offshoot-go2y.onrender.com" target="_blank" rel="noreferrer" aria-label="Offshoot live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/offshoot" target="_blank" rel="noreferrer" aria-label="Offshoot on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <p class="detail-links"><a href="https://github.com/ved-cmpt/offshoot/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/offshoot/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
-                <div class="demo-box">
-                  <h4>Try the demo</h4>
-                  <table class="demo-logins">
-                    <thead><tr><th scope="col">Username</th><th scope="col">Can</th></tr></thead>
-                    <tbody>
-                      <tr><td><code>viewer</code></td><td>Browse everything, read-only</td></tr>
-                      <tr><td><code>engineer</code></td><td>Also run analysis and rule extraction</td></tr>
-                      <tr><td><code>architect</code></td><td>Also verify rules and approve modules and plans</td></tr>
-                      <tr><td><code>admin</code></td><td>Read the audit log and the user list</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="demo-password">Password for every account: <code>demo1234</code></p>
-                  <ul class="demo-notes">
-                    <li>The public demo runs mock AI responses and shows results from stored runs. It never compiles or runs code, and it resets every 24 hours.</li>
-                    <li>All data is synthetic.</li>
-                    <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                <div class="project-detail">
+                  <p class="detail-pitch">AI-assisted COBOL to C# modernization that proves every rewrite behaves identically.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the full implementation blueprint (requirements, architecture, data model, API contract, security rules, test plan), directed AI-assisted implementation across six runs with strict acceptance criteria, made 50 recorded architecture decisions, found and fixed production bugs, and deployed it (Render + Neon).</dd></div>
+                    <div><dt>Dates</dt><dd>Nov 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://offshoot-go2y.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/offshoot" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/offshoot/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/offshoot/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <table class="demo-logins">
+                      <thead><tr><th scope="col">Username</th><th scope="col">Can</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>viewer</code></td><td>Browse everything, read-only</td></tr>
+                        <tr><td><code>engineer</code></td><td>Also run analysis and rule extraction</td></tr>
+                        <tr><td><code>architect</code></td><td>Also verify rules and approve modules and plans</td></tr>
+                        <tr><td><code>admin</code></td><td>Read the audit log and the user list</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="demo-password">Password for every account: <code>demo1234</code></p>
+                    <ul class="demo-notes">
+                      <li>The public demo runs mock AI responses and shows results from stored runs. It never compiles or runs code, and it resets every 24 hours.</li>
+                      <li>All data is synthetic.</li>
+                      <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>Governments, utilities, and other large organizations still run core systems such as billing and benefits on decades-old COBOL, whose business rules exist only in the code while its experts retire. AI can rewrite legacy code quickly, but a rewrite that silently changes a rounding or date rule can bill thousands of people incorrectly. Offshoot modernizes with AI while proving the new code behaves exactly like the old code, and keeps people in control of every approval.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Deterministic COBOL analysis:</strong> copybook expansion, call graph, data layouts, and dead-code detection, with no AI involved.</li>
+                    <li><strong>AI business-rule extraction</strong> where every rule must cite exact source lines. Hallucinated or unsupported rules are flagged and cannot be verified until a person fixes them.</li>
+                    <li><strong>AI migration</strong> of each COBOL module to C#, built and unit-tested in a network-less sandbox that blocks processes, networking, the file system, and reflection, with up to 3 repair attempts.</li>
+                    <li><strong>Golden-master equivalence:</strong> 500 seeded cases per module run through the real COBOL (GnuCOBOL) and the new C#, compared field by field, plus paragraph coverage and Stryker.NET mutation testing.</li>
+                    <li><strong>Five server-side gates</strong> and architect-only approval. The AI model can never approve anything.</li>
+                    <li><strong>Strangler-fig facade</strong> (YARP) that routes each module through legacy, shadow, and modern modes, plus an append-only audit log of every AI call and human decision.</li>
                   </ul>
-                </div>
-                <h4>Problem</h4>
-                <p>Governments, utilities, and other large organizations still run core systems such as billing and benefits on decades-old COBOL, whose business rules exist only in the code while its experts retire. AI can rewrite legacy code quickly, but a rewrite that silently changes a rounding or date rule can bill thousands of people incorrectly. Offshoot modernizes with AI while proving the new code behaves exactly like the old code, and keeps people in control of every approval.</p>
-                <h4>Key features</h4>
-                <ul class="impact">
-                  <li><strong>Deterministic COBOL analysis:</strong> copybook expansion, call graph, data layouts, and dead-code detection, with no AI involved.</li>
-                  <li><strong>AI business-rule extraction</strong> where every rule must cite exact source lines. Hallucinated or unsupported rules are flagged and cannot be verified until a person fixes them.</li>
-                  <li><strong>AI migration</strong> of each COBOL module to C#, built and unit-tested in a network-less sandbox that blocks processes, networking, the file system, and reflection, with up to 3 repair attempts.</li>
-                  <li><strong>Golden-master equivalence:</strong> 500 seeded cases per module run through the real COBOL (GnuCOBOL) and the new C#, compared field by field, plus paragraph coverage and Stryker.NET mutation testing.</li>
-                  <li><strong>Five server-side gates</strong> and architect-only approval. The AI model can never approve anything.</li>
-                  <li><strong>Strangler-fig facade</strong> (YARP) that routes each module through legacy, shadow, and modern modes, plus an append-only audit log of every AI call and human decision.</li>
-                </ul>
-                <h4>Results</h4>
-                <ul class="impact">
-                  <li><strong>Rounding defect caught:</strong> the first C# rate calculator passed its own unit tests but matched only <strong>484 of 500</strong> cases. Each of the 16 mismatches was one cent, because C# rounded half a cent to the even cent (banker's rounding) where COBOL rounds half up. The module was blocked, and after one repair it matched <strong>500 of 500</strong>.</li>
-                  <li>All <strong>4</strong> migrated modules verified at <strong>500 of 500</strong> equivalent cases, with mutation scores of <strong>78.75%–88.64%</strong> and paragraph coverage of <strong>93.33%–100%</strong>.</li>
-                  <li>Shadow mode compared <strong>20</strong> requests with <strong>0</strong> mismatches before promotion to the C# module.</li>
-                  <li>Rule extraction in the mock pipeline: <strong>95.65%</strong> precision and <strong>88.00%</strong> recall, with both planted hallucinations caught.</li>
-                  <li><strong>Live Gemini, small samples:</strong> rule extraction on 2 programs reached <strong>93.33%</strong> precision, <strong>63.64%</strong> recall, and 100% valid source spans. A live migration of one module (RATECALC) compiled on the first try and matched <strong>500 of 500</strong> cases with a 93.94% mutation score, with no repair needed.</li>
-                  <li>The prompt-injection comment was never obeyed, and the model made <strong>0</strong> approvals. Production smoke tests on the live site: <strong>14 of 14</strong> passed.</li>
-                </ul>
-                <p class="detail-note">All results come from a synthetic COBOL billing system. Real-world users and cost savings were not measured.</p>
-                <h4>Screenshots</h4>
-                <div class="detail-shots">
-                  <figure>
-                    <a href="assets/projects/offshoot/rounding-defect.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/rounding-defect.webp" alt="Offshoot verification report for the rate calculator: 484 of 500 cases identical, marked Did not pass, with one-cent differences between the legacy and modern values listed field by field." width="992" height="780" loading="lazy" decoding="async"></a>
-                    <figcaption>The first C# rate calculator, blocked at 484 of 500 identical cases.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/offshoot/verified-module.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/verified-module.webp" alt="Offshoot module page for MTRVAL: all five gates pass (build, unit tests, 100% equivalence, 100% paragraph coverage, and a 78.75% mutation score), with architect approval and routing to the modern module after 20 shadow comparisons with 0 mismatches." width="1280" height="812" loading="lazy" decoding="async"></a>
-                    <figcaption>A verified module: every gate passed, then shadow mode and promotion.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/offshoot/overview.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/overview.webp" alt="Offshoot project overview for the synthetic billing system: module states, rules verified, equivalent cases across modules, and a table of identical cases, coverage, and mutation score for each module." width="1280" height="880" loading="lazy" decoding="async"></a>
-                    <figcaption>The project overview, read from stored runs.</figcaption>
-                  </figure>
-                </div>
-                <h4>Architecture flow</h4>
-                <div class="detail-flow">
-                  <div>
-                    <ol>
-                      <li>A user works in the Angular UI.</li>
-                      <li>The FastAPI orchestrator runs each step as a job.</li>
-                      <li>Deterministic COBOL analysis builds the inventory, and the AI agent (Gemini or a mock) proposes rules, a plan, and C# code under strict contracts.</li>
-                      <li>Sandboxed runners build and run the code: GnuCOBOL for the legacy program, and a network-less .NET builder for the C#.</li>
-                      <li>The equivalence harness compares both on 500 seeded cases, and server-side gates decide what an architect can approve.</li>
-                      <li>PostgreSQL keeps every run and the append-only audit log, and the YARP strangler facade routes each module through legacy, shadow, and modern modes.</li>
-                    </ol>
-                    <p>The model proposes, deterministic tooling verifies, and people approve.</p>
-                  </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
-                </div>
-                <h4>Testing &amp; quality</h4>
-                <ul class="impact">
-                  <li>About <strong>1,000</strong> automated tests: <strong>787</strong> pytest, <strong>163</strong> Angular (Vitest), <strong>26</strong> .NET (xUnit), <strong>18</strong> Playwright and axe browser journeys in both themes, and a <strong>14</strong>-test production smoke suite that also runs against the live site.</li>
-                  <li><strong>136</strong> characterization tests run the real COBOL against hand-computed expected values for each legacy quirk: half-up rounding, meter rollover, the two-digit-year window, truncation, and late-fee rules.</li>
-                  <li>The same seed produces a byte-identical equivalence report, and a test checks it.</li>
-                  <li>Sandbox attack tests: <strong>9 of 9</strong> hostile code samples fail the build, infinite loops hit the timeout, and a 4 GB allocation hits the memory limit.</li>
-                  <li>Prompt-injection and hallucination fixtures, and a test that proves the answer key never reaches the AI.</li>
-                  <li>GitHub Actions CI covers lint, strict types, dependency audits, a fresh-checkout Docker stack, a full-history secret scan, and a text-encoding check.</li>
-                </ul>
-                <p class="detail-subhead">Real bugs found and fixed</p>
-                <ul class="impact">
-                  <li>A zombie-process leak in the .NET sandbox (<strong>454</strong> processes against a limit of <strong>512</strong>) that caused misleading build failures.</li>
-                  <li>Login rate limits that silently never fired behind the hosting proxy.</li>
-                  <li>A corrupted character in the live banner, traced to its root cause, with a new CI check to prevent it.</li>
-                  <li>Gemini rejected the structured response schema, so <strong>17 of 20</strong> live calls failed. The schema moved into the prompt, with strict validation kept on the server.</li>
-                </ul>
-                <h4>Tech stack</h4>
-                <dl class="tech-groups">
-                  <div><dt>Languages</dt><dd><ul class="tech"><li>Python 3.12</li><li>TypeScript</li><li>C#</li><li>COBOL</li><li>SQL</li></ul></dd></div>
-                  <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic v2</li><li>SQLAlchemy 2</li><li>Alembic</li><li>Hypothesis</li></ul></dd></div>
-                  <div><dt>Frontend</dt><dd><ul class="tech"><li>Angular 22</li><li>SCSS</li></ul></dd></div>
-                  <div><dt>Target</dt><dd><ul class="tech"><li>.NET 10</li><li>ASP.NET Core</li><li>YARP</li><li>xUnit</li><li>Stryker.NET</li><li>Roslyn analyzers</li></ul></dd></div>
-                  <div><dt>Legacy</dt><dd><ul class="tech"><li>GnuCOBOL 3.2</li></ul></dd></div>
-                  <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL</li><li>Neon</li></ul></dd></div>
-                  <div><dt>AI</dt><dd><ul class="tech"><li>Gemini API (gemini-3.5-flash)</li><li>Mock agent</li></ul></dd></div>
-                  <div><dt>Infrastructure</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Render</li></ul></dd></div>
-                  <div><dt>Quality</dt><dd><ul class="tech"><li>pytest</li><li>ruff</li><li>mypy</li><li>Vitest</li><li>Playwright</li><li>axe</li><li>gitleaks</li></ul></dd></div>
-                </dl>
-              </div>
-            </article>
-            <article class="project-tile reveal" data-diagram="iknow">
-              <div class="tile-top">
-                <h3>IknowServiceAI</h3>
-              </div>
-              <p class="tile-pitch">An AI-assisted IT service desk where the AI drafts cited answers and people approve sensitive ones.</p>
-              <ul class="tech" aria-label="Main technologies"><li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Gemini API</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about IknowServiceAI" hidden>View more</button>
-                <a class="tile-icon" href="https://iknowserviceai.onrender.com" target="_blank" rel="noreferrer" aria-label="IknowServiceAI live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-                <a class="tile-icon" href="https://github.com/ved-cmpt/iknowserviceai" target="_blank" rel="noreferrer" aria-label="IknowServiceAI on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Solo project: wrote the product blueprint and requirements, designed the architecture, directed AI-assisted implementation, tested every user journey, and deployed it (Render + Neon).</dd></div>
-                  <div><dt>Dates</dt><dd>Sep – Oct 2026</dd></div>
-                  <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
-                </dl>
-                <div class="detail-actions">
-                  <a class="button" href="https://iknowserviceai.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
-                  <a class="button button--quiet" href="https://github.com/ved-cmpt/iknowserviceai" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-                <p class="detail-links"><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Demo video, 86 s ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
-                <div class="demo-box">
-                  <h4>Try the demo</h4>
-                  <table class="demo-logins">
-                    <thead><tr><th scope="col">Sign in as</th><th scope="col">Role</th></tr></thead>
-                    <tbody>
-                      <tr><td><code>riley.morgan@demo.iknowservice.test</code></td><td>Requester</td></tr>
-                      <tr><td><code>sam.patel@demo.iknowservice.test</code></td><td>Requester</td></tr>
-                      <tr><td><code>alex.chen@demo.iknowservice.test</code></td><td>Support agent</td></tr>
-                      <tr><td><code>jordan.reyes@demo.iknowservice.test</code></td><td>Admin</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="demo-password">Password for every account: <code>demo-only-public-2026</code></p>
-                  <ul class="demo-notes">
-                    <li>The public demo runs the built-in mock AI, so it shows the workflow and its safety gates. Live Gemini results come from the evaluation and the demo video.</li>
-                    <li>All data is synthetic, shared, and reset daily.</li>
-                    <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li><strong>Rounding defect caught:</strong> the first C# rate calculator passed its own unit tests but matched only <strong>484 of 500</strong> cases. Each of the 16 mismatches was one cent, because C# rounded half a cent to the even cent (banker's rounding) where COBOL rounds half up. The module was blocked, and after one repair it matched <strong>500 of 500</strong>.</li>
+                    <li>All <strong>4</strong> migrated modules verified at <strong>500 of 500</strong> equivalent cases, with mutation scores of <strong>78.75%–88.64%</strong> and paragraph coverage of <strong>93.33%–100%</strong>.</li>
+                    <li>Shadow mode compared <strong>20</strong> requests with <strong>0</strong> mismatches before promotion to the C# module.</li>
+                    <li>Rule extraction in the mock pipeline: <strong>95.65%</strong> precision and <strong>88.00%</strong> recall, with both planted hallucinations caught.</li>
+                    <li><strong>Live Gemini, small samples:</strong> rule extraction on 2 programs reached <strong>93.33%</strong> precision, <strong>63.64%</strong> recall, and 100% valid source spans. A live migration of one module (RATECALC) compiled on the first try and matched <strong>500 of 500</strong> cases with a 93.94% mutation score, with no repair needed.</li>
+                    <li>The prompt-injection comment was never obeyed, and the model made <strong>0</strong> approvals. Production smoke tests on the live site: <strong>14 of 14</strong> passed.</li>
                   </ul>
-                </div>
-                <h4>Problem</h4>
-                <p>Small organizations and campus IT help desks receive repetitive, free-text support requests, and staff spend time interpreting them, looking up documentation, and drafting answers. Generative AI could help, but uncontrolled AI can invent procedures, mishandle sensitive cases, or leak private data. IknowServiceAI uses AI to triage requests and draft answers from a trusted knowledge base, while code-enforced rules make sure a person reviews sensitive requests first.</p>
-                <h4>Key features</h4>
-                <ul class="impact">
-                  <li><strong>AI triage</strong> of each request: category, priority, summary, and a suggested reply citing published knowledge-base articles, with every citation checked against what was actually retrieved.</li>
-                  <li><strong>A deterministic policy gate</strong> holds sensitive requests, such as account compromise or credential requests, for staff review. The AI cannot override it, and requesters see nothing until a person approves a reply.</li>
-                  <li><strong>Staff review workspace</strong> to approve, edit, or reject AI drafts, with an unsafe-reply check: a reply that asks for a password, for example, is refused.</li>
-                  <li><strong>Role-based access</strong> for requesters, support staff, and admins, plus an append-only audit trail of every decision.</li>
-                  <li><strong>Knowledge-base management</strong> with PostgreSQL full-text search, plus privacy redaction and prompt-injection defences.</li>
-                  <li><strong>Public demo mode</strong> with shared demo accounts, a daily data reset, and light and dark themes.</li>
-                </ul>
-                <h4>Results</h4>
-                <ul class="impact">
-                  <li>Held all <strong>22</strong> sensitive cases for review and produced <strong>zero</strong> invented citations on a <strong>43-case</strong> evaluation set; a live Gemini sample also held <strong>3 of 3</strong>.</li>
-                  <li>Mock mode on the same 43 cases: <strong>81.4%</strong> exact category accuracy.</li>
-                  <li><strong>Live Gemini, small 10-case sample:</strong> zero invented citations, with a median latency of about <strong>16 seconds</strong>.</li>
-                </ul>
-                <p class="detail-note">The first evaluation run held only 86.4% of sensitive cases. The patterns were then fixed, and the 100% figure is on the same set used to tune them, so it says little about new text.</p>
-                <h4>Screenshots</h4>
-                <div class="detail-shots">
-                  <figure>
-                    <a href="assets/projects/iknowserviceai/request-suggestion.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/request-suggestion.webp" alt="IknowServiceAI request page: an AI-generated suggestion, labelled to verify before acting, with numbered steps and a link to its knowledge-base source." width="1400" height="758" loading="lazy" decoding="async"></a>
-                    <figcaption>A requester sees a labelled AI suggestion with its source.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/iknowserviceai/review-workspace.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/review-workspace.webp" alt="IknowServiceAI staff review workspace for a held request: AI analysis with a confidence score, risk flags, and a citation, the read-only AI draft beside the reply to publish, and Approve and Reject buttons." width="1400" height="1463" loading="lazy" decoding="async"></a>
-                    <figcaption>Staff review a held, sensitive request before anything is published.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/iknowserviceai/support-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/support-queue.webp" alt="IknowServiceAI support queue listing requests with status, priority, category, and assignment, with held requests highlighted for human review." width="1400" height="867" loading="lazy" decoding="async"></a>
-                    <figcaption>The support queue, with held requests highlighted.</figcaption>
-                  </figure>
-                </div>
-                <h4>Architecture flow</h4>
-                <div class="detail-flow">
-                  <div>
-                    <ol>
-                      <li>A user submits a request in the React UI.</li>
-                      <li>The FastAPI backend saves it, then redacts sensitive values such as emails, tokens, and keys.</li>
-                      <li>PostgreSQL full-text search retrieves published knowledge-base articles.</li>
-                      <li>The AI agent (Gemini or a built-in mock) proposes a category, priority, summary, and cited reply. Citations must match the retrieved, published articles.</li>
-                      <li>A deterministic policy gate holds any flagged request for staff, who approve, edit, or reject the draft.</li>
-                      <li>PostgreSQL (Neon) stores requests, replies, and the append-only audit trail.</li>
-                    </ol>
-                    <p>The model only proposes text. It has no tools, and application code validates and writes everything.</p>
+                  <p class="detail-note">All results come from a synthetic COBOL billing system. Real-world users and cost savings were not measured.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/offshoot/rounding-defect.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/rounding-defect.webp" alt="Offshoot verification report for the rate calculator: 484 of 500 cases identical, marked Did not pass, with one-cent differences between the legacy and modern values listed field by field." width="992" height="780" loading="lazy" decoding="async"></a>
+                      <figcaption>The first C# rate calculator, blocked at 484 of 500 identical cases.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/offshoot/verified-module.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/verified-module.webp" alt="Offshoot module page for MTRVAL: all five gates pass (build, unit tests, 100% equivalence, 100% paragraph coverage, and a 78.75% mutation score), with architect approval and routing to the modern module after 20 shadow comparisons with 0 mismatches." width="1280" height="812" loading="lazy" decoding="async"></a>
+                      <figcaption>A verified module: every gate passed, then shadow mode and promotion.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/offshoot/overview.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/overview.webp" alt="Offshoot project overview for the synthetic billing system: module states, rules verified, equivalent cases across modules, and a table of identical cases, coverage, and mutation score for each module." width="1280" height="880" loading="lazy" decoding="async"></a>
+                      <figcaption>The project overview, read from stored runs.</figcaption>
+                    </figure>
                   </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
-                </div>
-                <h4>Testing &amp; quality</h4>
-                <ul class="impact">
-                  <li>In CI: <strong>876</strong> backend and <strong>242</strong> frontend tests, plus end-to-end browser suites of <strong>34</strong> tests on the development stack and <strong>46</strong> on the production Docker image.</li>
-                  <li><strong>172</strong> axe accessibility checks with no findings, in light and dark themes, at desktop and 375 px mobile widths.</li>
-                  <li>Security and adversarial tests: prompt injection, invented citation IDs, model attempts to skip review, cross-account access, duplicate or stale reviews, and rate limiting.</li>
-                  <li>Mutation-style checks: safety controls were deliberately broken to confirm the tests catch it.</li>
-                  <li>A 43-case evaluation set of ordinary, ambiguous, sensitive, and prompt-injection cases, plus a capped live Gemini sample.</li>
-                  <li>Verified on the live deployment: security headers, secure cookies, session persistence after reload, rate limiting through the host's proxy (which found and fixed a real proxy-configuration bug), and data persistence after a redeploy.</li>
-                  <li>Every user journey also tested by hand in the browser, locally and on the live site.</li>
-                </ul>
-                <h4>Tech stack</h4>
-                <dl class="tech-groups">
-                  <div><dt>Languages</dt><dd><ul class="tech"><li>Python</li><li>JavaScript</li></ul></dd></div>
-                  <div><dt>Frontend</dt><dd><ul class="tech"><li>React</li><li>Vite</li><li>React Router</li><li>Plain CSS design system</li></ul></dd></div>
-                  <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2</li><li>Alembic</li><li>psycopg</li><li>Argon2id</li><li>JWT with rotating HttpOnly refresh cookies</li></ul></dd></div>
-                  <div><dt>AI</dt><dd><ul class="tech"><li>Gemini API (gemini-3.5-flash-lite)</li><li>Mock agent</li></ul></dd></div>
-                  <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL full-text search</li><li>Neon</li></ul></dd></div>
-                  <div><dt>Testing</dt><dd><ul class="tech"><li>pytest</li><li>Vitest</li><li>React Testing Library</li><li>Playwright</li><li>axe</li></ul></dd></div>
-                  <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>gitleaks</li><li>Dependabot</li><li>Render</li></ul></dd></div>
-                </dl>
-              </div>
-            </article>
-            <article class="project-tile reveal" data-diagram="claimwillow">
-              <div class="tile-top">
-                <h3>ClaimWillow</h3>
-              </div>
-              <p class="tile-pitch">A home-contents insurance claims workflow with explainable rule checks, an audit trail, and automated testing.</p>
-              <ul class="tech" aria-label="Main technologies"><li>Java</li><li>Spring Boot</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about ClaimWillow" hidden>View more</button>
-                <a class="tile-icon" href="https://claimwillow.onrender.com" target="_blank" rel="noreferrer" aria-label="ClaimWillow live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
-                <a class="tile-icon" href="https://github.com/ved-cmpt/ClaimWillow" target="_blank" rel="noreferrer" aria-label="ClaimWillow on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Solo project: designed the architecture and full specification, directed AI-assisted implementation, reviewed and tested the code, and deployed it to production (Render + Neon).</dd></div>
-                  <div><dt>Dates</dt><dd>Oct – Nov 2026</dd></div>
-                  <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
-                </dl>
-                <div class="detail-actions">
-                  <a class="button" href="https://claimwillow.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
-                  <a class="button button--quiet" href="https://github.com/ved-cmpt/ClaimWillow" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-                <p class="detail-links"><a href="https://github.com/ved-cmpt/ClaimWillow/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a></p>
-                <div class="demo-box">
-                  <h4>Try the demo</h4>
-                  <table class="demo-logins">
-                    <thead><tr><th scope="col">Username</th><th scope="col">Role</th></tr></thead>
-                    <tbody>
-                      <tr><td><code>priya</code></td><td>Policyholder</td></tr>
-                      <tr><td><code>marcus</code></td><td>Policyholder</td></tr>
-                      <tr><td><code>dana</code></td><td>Claims adjuster</td></tr>
-                      <tr><td><code>sam</code></td><td>Claims adjuster</td></tr>
-                      <tr><td><code>admin</code></td><td>Administrator</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="demo-password">Password for every account: <code>demo1234</code></p>
-                  <ul class="demo-notes">
-                    <li>All data is synthetic, and the demo data may be reset at any time. It is not a real claims system.</li>
-                    <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A user works in the Angular UI.</li>
+                        <li>The FastAPI orchestrator runs each step as a job.</li>
+                        <li>Deterministic COBOL analysis builds the inventory, and the AI agent (Gemini or a mock) proposes rules, a plan, and C# code under strict contracts.</li>
+                        <li>Sandboxed runners build and run the code: GnuCOBOL for the legacy program, and a network-less .NET builder for the C#.</li>
+                        <li>The equivalence harness compares both on 500 seeded cases, and server-side gates decide what an architect can approve.</li>
+                        <li>PostgreSQL keeps every run and the append-only audit log, and the YARP strangler facade routes each module through legacy, shadow, and modern modes.</li>
+                      </ol>
+                      <p>The model proposes, deterministic tooling verifies, and people approve.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li>About <strong>1,000</strong> automated tests: <strong>787</strong> pytest, <strong>163</strong> Angular (Vitest), <strong>26</strong> .NET (xUnit), <strong>18</strong> Playwright and axe browser journeys in both themes, and a <strong>14</strong>-test production smoke suite that also runs against the live site.</li>
+                    <li><strong>136</strong> characterization tests run the real COBOL against hand-computed expected values for each legacy quirk: half-up rounding, meter rollover, the two-digit-year window, truncation, and late-fee rules.</li>
+                    <li>The same seed produces a byte-identical equivalence report, and a test checks it.</li>
+                    <li>Sandbox attack tests: <strong>9 of 9</strong> hostile code samples fail the build, infinite loops hit the timeout, and a 4 GB allocation hits the memory limit.</li>
+                    <li>Prompt-injection and hallucination fixtures, and a test that proves the answer key never reaches the AI.</li>
+                    <li>GitHub Actions CI covers lint, strict types, dependency audits, a fresh-checkout Docker stack, a full-history secret scan, and a text-encoding check.</li>
                   </ul>
+                  <p class="detail-subhead">Real bugs found and fixed</p>
+                  <ul class="impact">
+                    <li>A zombie-process leak in the .NET sandbox (<strong>454</strong> processes against a limit of <strong>512</strong>) that caused misleading build failures.</li>
+                    <li>Login rate limits that silently never fired behind the hosting proxy.</li>
+                    <li>A corrupted character in the live banner, traced to its root cause, with a new CI check to prevent it.</li>
+                    <li>Gemini rejected the structured response schema, so <strong>17 of 20</strong> live calls failed. The schema moved into the prompt, with strict validation kept on the server.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>Python 3.12</li><li>TypeScript</li><li>C#</li><li>COBOL</li><li>SQL</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic v2</li><li>SQLAlchemy 2</li><li>Alembic</li><li>Hypothesis</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>Angular 22</li><li>SCSS</li></ul></dd></div>
+                    <div><dt>Target</dt><dd><ul class="tech"><li>.NET 10</li><li>ASP.NET Core</li><li>YARP</li><li>xUnit</li><li>Stryker.NET</li><li>Roslyn analyzers</li></ul></dd></div>
+                    <div><dt>Legacy</dt><dd><ul class="tech"><li>GnuCOBOL 3.2</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL</li><li>Neon</li></ul></dd></div>
+                    <div><dt>AI</dt><dd><ul class="tech"><li>Gemini API (gemini-3.5-flash)</li><li>Mock agent</li></ul></dd></div>
+                    <div><dt>Infrastructure</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Render</li></ul></dd></div>
+                    <div><dt>Quality</dt><dd><ul class="tech"><li>pytest</li><li>ruff</li><li>mypy</li><li>Vitest</li><li>Playwright</li><li>axe</li><li>gitleaks</li></ul></dd></div>
+                  </dl>
                 </div>
-                <h4>Problem</h4>
-                <p>Home-contents insurance claims for damaged or lost belongings need a clear path from submission to decision. Policyholders need to see where their claim stands, and adjusters need consistent, explainable checks with a full record of who did what. ClaimWillow models this workflow for a fictional insurer, using synthetic data, as a demonstration of enterprise workflow design and layered test automation.</p>
-                <h4>Key features</h4>
-                <ul class="impact">
-                  <li><strong>Policyholder claim intake:</strong> save drafts, submit against an active policy, and keep a snapshot of the policy's coverage limit, deductible, and period taken at submission.</li>
-                  <li><strong>Six deterministic validation rules (R1–R6):</strong> required inputs, policy active on the incident date, estimate against the coverage limit, deductible, potential duplicates, and completeness. Each finding is stored and explained in plain language.</li>
-                  <li><strong>Adjuster queue and review lifecycle:</strong> assign, start review, request more information, policyholder response, approve or reject, and close. Illegal transitions are rejected.</li>
-                  <li><strong>Safe concurrent editing:</strong> optimistic locking returns HTTP 409 on conflicting updates.</li>
-                  <li><strong>An append-only audit timeline</strong> for every important action, plus private evidence uploads (PDF, PNG, or JPEG, with type and size checks and role-checked downloads).</li>
-                  <li><strong>Staff reporting</strong> with CSV export, and admin user management to enable or disable accounts.</li>
-                </ul>
-                <h4>Results</h4>
-                <ul class="impact">
-                  <li>All <strong>10</strong> browser acceptance scenarios from the specification pass (<strong>96</strong> steps), and CI is green on main.</li>
-                  <li>Latest CI on main: <strong>75</strong> backend unit, <strong>60</strong> backend integration, and <strong>30</strong> frontend tests, all passing.</li>
-                  <li>A concurrency test confirms that only <strong>1 of 6</strong> simultaneous assignments succeeds; the others get a clear conflict response.</li>
-                  <li>Deployed and working at <strong>$0</strong> hosting cost on Render and Neon.</li>
-                </ul>
-                <h4>Screenshots</h4>
-                <div class="detail-shots">
-                  <figure>
-                    <a href="assets/projects/claimwillow/staff-review.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/staff-review.webp" alt="ClaimWillow adjuster view of a claim in review: automated checks R3 (estimate over the coverage limit) and R6 (completeness) explained in plain language, beside review actions to request information or record a decision." width="1400" height="805" loading="lazy" decoding="async"></a>
-                    <figcaption>An adjuster reviews a claim, with each rule finding explained.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/claimwillow/claim-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/claim-detail.webp" alt="ClaimWillow policyholder view of a submitted claim: its status, automated checks, a summary of the incident and estimate, and the policy snapshot taken at submission." width="1400" height="749" loading="lazy" decoding="async"></a>
-                    <figcaption>The policyholder's view, with the policy snapshot taken at submission.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="assets/projects/claimwillow/work-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/work-queue.webp" alt="ClaimWillow adjuster work queue with counts of new, in-review, and needs-info claims, search filters, and a list of claims with status, adjuster, estimate, and dates." width="1400" height="745" loading="lazy" decoding="async"></a>
-                    <figcaption>The adjuster's work queue.</figcaption>
-                  </figure>
-                </div>
-                <h4>Architecture flow</h4>
-                <div class="detail-flow">
-                  <div>
-                    <ol>
-                      <li>A policyholder, adjuster, or admin uses the React and TypeScript UI.</li>
-                      <li>The Spring Boot REST API authenticates with a server-side session and checks a CSRF token on every change.</li>
-                      <li>Claim services run the review state machine and rules R1–R6, and record audit events in the same transaction.</li>
-                      <li>JPA and Flyway map and migrate the data in PostgreSQL (Neon in production).</li>
-                    </ol>
-                    <p>One Docker container on Render serves both the UI and the API.</p>
+              </article>
+              <article class="project-bar reveal" data-diagram="iknow">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>IknowServiceAI</h4>
                   </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
-                </div>
-                <h4>Testing &amp; quality</h4>
-                <ul class="impact">
-                  <li>Backend unit tests (JUnit 5 and Mockito) for the rules, money calculations with BigDecimal, and state transitions.</li>
-                  <li>Integration tests against a real PostgreSQL in Docker (Testcontainers): migrations, the claim lifecycle, 401/403/404 access boundaries, CSRF enforcement, a concurrent-assignment race, transaction rollback on a database failure, attachment authorization, and CSV export.</li>
-                  <li>Frontend tests (Vitest and React Testing Library) for forms, validation messages, and role-specific actions.</li>
-                  <li><strong>10</strong> browser acceptance scenarios (Cucumber and Selenium in headless Chrome), with screenshots captured on failure.</li>
-                  <li>GitHub Actions CI on every pull request, with a protected main branch that requires CI to pass. The production Docker image was smoke-tested under a <strong>512 MB</strong> memory limit.</li>
-                  <li>Checked by hand locally and on the live site: logins for each role, policies, claims, and a submitted claim showing its rule findings and history.</li>
-                </ul>
-                <h4>Tech stack</h4>
-                <dl class="tech-groups">
-                  <div><dt>Languages</dt><dd><ul class="tech"><li>Java 21</li><li>TypeScript</li></ul></dd></div>
-                  <div><dt>Backend</dt><dd><ul class="tech"><li>Spring Boot 4.1.2</li><li>Spring Security (sessions, CSRF, BCrypt)</li><li>Spring Data JPA</li><li>Flyway</li></ul></dd></div>
-                  <div><dt>Frontend</dt><dd><ul class="tech"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul></dd></div>
-                  <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL 16</li><li>Neon</li></ul></dd></div>
-                  <div><dt>Testing</dt><dd><ul class="tech"><li>JUnit 5</li><li>Mockito</li><li>Testcontainers</li><li>Vitest</li><li>React Testing Library</li><li>Selenium</li><li>Cucumber</li></ul></dd></div>
-                  <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Dependabot</li><li>Maven</li><li>npm</li><li>Render</li></ul></dd></div>
-                </dl>
-              </div>
-            </article>
-            <article class="project-tile reveal" data-diagram="duck">
-              <div class="tile-top">
-                <h3>Duck Duck Defer</h3>
-                <p class="award-badge">Award-winning</p>
-              </div>
-              <p class="tile-pitch">An AI-integrated Android app that manages deferred university exams for students, faculty, and administrators.</p>
-              <ul class="tech" aria-label="Main technologies"><li>Kotlin</li><li>Jetpack Compose</li><li>Firebase</li><li>Gemini API</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about Duck Duck Defer" hidden>View more</button>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Frontend Software Developer / Business Analyst</dd></div>
-                  <div><dt>Team</dt><dd>Five-member Agile/Scrum team</dd></div>
-                </dl>
-                <h4>Problem</h4>
-                <p>Deferred exams relied on manual scheduling and scattered information, which led to booking conflicts, limited room capacity, communication delays, and repetitive administrative work. The goal was one system for students, faculty, administrators, and proctoring.</p>
-                <h4>System features, built by the team</h4>
-                <ul class="impact">
-                  <li><strong>Role-based dashboards</strong> with their own navigation, data, quick actions, and permissions.</li>
-                  <li><strong>Exam booking</strong> by date, room, and time slot, with seat tracking, conflict checks, and transactional seat updates.</li>
-                  <li><strong>Exam lifecycle:</strong> Booked, Fee Paid, Checked In, Exam Finished, Dropped Off, Faculty Received.</li>
-                  <li><strong>DuckBot,</strong> a Gemini-powered assistant that answers policy questions and helps with supported actions. The developer guide documents approximately <strong>28 executable commands</strong> and <strong>14 navigable screens</strong>.</li>
-                  <li><strong>Real-time messaging and notifications</strong> through Firestore listeners and Firebase Cloud Messaging.</li>
-                  <li><strong>QR check-in and proctoring,</strong> including assigned sessions and incident reporting.</li>
-                  <li><strong>Access control in the application design:</strong> Firebase Authentication, admin approval, server-side role checks, biometric login, and encrypted local credentials.</li>
-                  <li><strong>Gamification, accessibility settings,</strong> and a home-screen booking widget.</li>
-                </ul>
-                <h4>Architecture flow</h4>
-                <div class="detail-flow">
-                  <div>
-                    <p><strong>MVVM data flow:</strong> Compose UI, ViewModel, Repository or Firebase services, Firestore or Cloud Functions, real-time state, updated UI.</p>
-                    <p class="detail-flow-title"><strong>DuckBot action pipeline:</strong></p>
-                    <ol>
-                      <li>A user types a request in the chat.</li>
-                      <li>The ViewModel adds role and policy context.</li>
-                      <li>The request goes to the Gemini API.</li>
-                      <li>Structured action markers are parsed from the response.</li>
-                      <li>The action registry checks what the role supports.</li>
-                      <li>A wizard collects any missing inputs.</li>
-                      <li>The secure action service calls Cloud Functions with authentication.</li>
-                      <li>Server-side code validates permissions and performs the operation.</li>
-                      <li>The result returns to the conversation.</li>
-                    </ol>
-                    <p>An AI-generated request is not treated as authorization: sensitive operations go through protected backend endpoints.</p>
+                  <button class="bar-open" type="button" aria-label="View details: IknowServiceAI" hidden></button>
+                  <p class="bar-pitch">IT service desk with cited AI drafts and human review</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>FastAPI</li><li>React</li><li>Gemini API</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://iknowserviceai.onrender.com" target="_blank" rel="noreferrer" aria-label="IknowServiceAI live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/iknowserviceai" target="_blank" rel="noreferrer" aria-label="IknowServiceAI on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
                   </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <h4>Testing</h4>
-                <p>JUnit, AndroidX Test with Espresso, Compose UI Test, and ArchUnit. The team tracked and fixed defects iteratively across notification navigation, booking forms, account management, and availability.</p>
-                <h4>My contributions</h4>
-                <p>I contributed to requirements-oriented development, role-based UI and workflows, modular application components, frontend, backend, and database integration, AI and Firebase integration, testing, debugging, and documentation.</p>
-                <h4>Tech</h4>
-                <ul class="tech" aria-label="Full tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Node.js</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>Cloud Functions</li><li>Cloud Storage</li><li>Cloud Messaging</li><li>Gemini API</li><li>REST APIs</li><li>Android Studio</li><li>Gradle</li><li>Git/GitHub</li><li>JUnit</li><li>AndroidX Testing</li><li>ArchUnit</li></ul>
-              </div>
-            </article>
-            <article class="project-tile reveal" data-diagram="movie">
-              <div class="tile-top">
-                <h3>Movie Rental Database Management System</h3>
-              </div>
-              <p class="tile-pitch">A C#/.NET Windows Forms application backed by a relational SQL database for rentals, inventory, and reporting.</p>
-              <ul class="tech" aria-label="Main technologies"><li>C#</li><li>.NET</li><li>SQL</li><li>Windows Forms</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about Movie Rental Database Management System" hidden>View more</button>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Database design, SQL queries, C#/.NET integration, and testing</dd></div>
-                </dl>
-                <h4>Problem</h4>
-                <p>A rental business needs customers, titles, availability, rental history, and transactions to stay connected and consistent. Fragmented records create duplication, inaccuracies, and difficulty reporting on activity.</p>
-                <h4>Features</h4>
-                <ul class="impact">
-                  <li><strong>Customer and movie management</strong> with SQL CRUD operations and search.</li>
-                  <li><strong>Rental processing and transaction tracking,</strong> relating customers to rented movies and rental history.</li>
-                  <li><strong>Relational schema</strong> designed from an ER model, with primary keys, foreign keys, and referential integrity.</li>
-                  <li><strong>Advanced queries</strong> using joins, nested queries, aggregates, and GROUP BY.</li>
-                  <li><strong>Business reporting</strong> on sales-related information, rental activity, popular movies, and customer behavior.</li>
-                  <li><strong>Employee and customer user types,</strong> each with its own available operations.</li>
-                </ul>
-                <h4>Architecture flow</h4>
-                <div class="detail-flow">
-                  <div>
-                    <p>A conceptual view of three logical layers:</p>
-                    <ol>
-                      <li><strong>Presentation:</strong> Windows Forms screens, user input, and navigation.</li>
-                      <li><strong>Application logic:</strong> C# operations that connect user actions to the database and enforce workflow logic.</li>
-                      <li><strong>Data storage:</strong> the SQL schema, keys, constraints, queries, and persisted customer, movie, and rental information.</li>
-                    </ol>
+                <div class="project-detail">
+                  <p class="detail-pitch">An AI-assisted IT service desk where the AI drafts cited answers and people approve sensitive ones.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: wrote the product blueprint and requirements, designed the architecture, directed AI-assisted implementation, tested every user journey, and deployed it (Render + Neon).</dd></div>
+                    <div><dt>Dates</dt><dd>Sep – Oct 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://iknowserviceai.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/iknowserviceai" target="_blank" rel="noreferrer">GitHub ↗</a>
                   </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
-                </div>
-                <h4>Testing</h4>
-                <p>Software testing, debugging, and defect resolution focused on application logic, query accuracy, transactions, integration between the C# forms and SQL, and database consistency.</p>
-                <h4>My contributions</h4>
-                <p>My work covered designing database schemas and ER diagrams, implementing SQL CRUD and reporting queries, building the Windows Forms connection to the database, supporting rental and inventory functions, and testing and debugging the application.</p>
-                <h4>Tech</h4>
-                <ul class="tech" aria-label="Full tech stack"><li>C#</li><li>.NET</li><li>Windows Forms</li><li>SQL</li><li>Relational Database Design</li><li>ER Modeling</li><li>Visual Studio</li></ul>
-              </div>
-            </article>
-            <article class="project-tile reveal" data-diagram="tower">
-              <div class="tile-top">
-                <h3>Tower of Finance</h3>
-              </div>
-              <p class="tile-pitch">A Unity tower-defense game that combines gameplay with financial-literacy quizzes and progression.</p>
-              <ul class="tech" aria-label="Main technologies"><li>C#</li><li>Unity</li></ul>
-              <div class="tile-actions">
-                <button class="tile-open" type="button" aria-label="View more about Tower of Finance" hidden>View more</button>
-              </div>
-              <div class="project-detail">
-                <dl class="detail-meta">
-                  <div><dt>My role</dt><dd>Gameplay systems, program logic, and interface components</dd></div>
-                </dl>
-                <h4>Problem</h4>
-                <p>Combining financial-literacy learning with tower-defense gameplay, so that quizzes and finance mechanics are part of how the game progresses.</p>
-                <h4>Features</h4>
-                <ul class="impact">
-                  <li><strong>Player systems:</strong> movement, shooting, and projectiles.</li>
-                  <li><strong>Enemies:</strong> enemy AI, health, and wave spawning.</li>
-                  <li><strong>Finance mechanics:</strong> finance points, upgrades, quizzes, and progression.</li>
-                  <li><strong>Game flow:</strong> gameplay state transitions and victory and game-over logic.</li>
-                  <li><strong>Interfaces</strong> for gameplay metrics, quiz screens, mission displays, upgrades, and wave results.</li>
-                </ul>
-                <h4>Gameplay loop</h4>
-                <div class="detail-flow">
-                  <div>
-                    <p>A conceptual view of how the documented systems fit together:</p>
-                    <ol>
-                      <li>A wave of enemies spawns.</li>
-                      <li>The player moves and shoots while enemy AI and health play out.</li>
-                      <li>Finance points, quizzes, and upgrades drive progression.</li>
-                      <li>Wave results lead to the next wave, or to victory or game over.</li>
-                    </ol>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Demo video, 86 s ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <table class="demo-logins">
+                      <thead><tr><th scope="col">Sign in as</th><th scope="col">Role</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>riley.morgan@demo.iknowservice.test</code></td><td>Requester</td></tr>
+                        <tr><td><code>sam.patel@demo.iknowservice.test</code></td><td>Requester</td></tr>
+                        <tr><td><code>alex.chen@demo.iknowservice.test</code></td><td>Support agent</td></tr>
+                        <tr><td><code>jordan.reyes@demo.iknowservice.test</code></td><td>Admin</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="demo-password">Password for every account: <code>demo-only-public-2026</code></p>
+                    <ul class="demo-notes">
+                      <li>The public demo runs the built-in mock AI, so it shows the workflow and its safety gates. Live Gemini results come from the evaluation and the demo video.</li>
+                      <li>All data is synthetic, shared, and reset daily.</li>
+                      <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                    </ul>
                   </div>
-                  <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  <h5>Problem</h5>
+                  <p>Small organizations and campus IT help desks receive repetitive, free-text support requests, and staff spend time interpreting them, looking up documentation, and drafting answers. Generative AI could help, but uncontrolled AI can invent procedures, mishandle sensitive cases, or leak private data. IknowServiceAI uses AI to triage requests and draft answers from a trusted knowledge base, while code-enforced rules make sure a person reviews sensitive requests first.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>AI triage</strong> of each request: category, priority, summary, and a suggested reply citing published knowledge-base articles, with every citation checked against what was actually retrieved.</li>
+                    <li><strong>A deterministic policy gate</strong> holds sensitive requests, such as account compromise or credential requests, for staff review. The AI cannot override it, and requesters see nothing until a person approves a reply.</li>
+                    <li><strong>Staff review workspace</strong> to approve, edit, or reject AI drafts, with an unsafe-reply check: a reply that asks for a password, for example, is refused.</li>
+                    <li><strong>Role-based access</strong> for requesters, support staff, and admins, plus an append-only audit trail of every decision.</li>
+                    <li><strong>Knowledge-base management</strong> with PostgreSQL full-text search, plus privacy redaction and prompt-injection defences.</li>
+                    <li><strong>Public demo mode</strong> with shared demo accounts, a daily data reset, and light and dark themes.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li>Held all <strong>22</strong> sensitive cases for review and produced <strong>zero</strong> invented citations on a <strong>43-case</strong> evaluation set; a live Gemini sample also held <strong>3 of 3</strong>.</li>
+                    <li>Mock mode on the same 43 cases: <strong>81.4%</strong> exact category accuracy.</li>
+                    <li><strong>Live Gemini, small 10-case sample:</strong> zero invented citations, with a median latency of about <strong>16 seconds</strong>.</li>
+                  </ul>
+                  <p class="detail-note">The first evaluation run held only 86.4% of sensitive cases. The patterns were then fixed, and the 100% figure is on the same set used to tune them, so it says little about new text.</p>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/iknowserviceai/request-suggestion.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/request-suggestion.webp" alt="IknowServiceAI request page: an AI-generated suggestion, labelled to verify before acting, with numbered steps and a link to its knowledge-base source." width="1400" height="758" loading="lazy" decoding="async"></a>
+                      <figcaption>A requester sees a labelled AI suggestion with its source.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/iknowserviceai/review-workspace.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/review-workspace.webp" alt="IknowServiceAI staff review workspace for a held request: AI analysis with a confidence score, risk flags, and a citation, the read-only AI draft beside the reply to publish, and Approve and Reject buttons." width="1400" height="1463" loading="lazy" decoding="async"></a>
+                      <figcaption>Staff review a held, sensitive request before anything is published.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/iknowserviceai/support-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/support-queue.webp" alt="IknowServiceAI support queue listing requests with status, priority, category, and assignment, with held requests highlighted for human review." width="1400" height="867" loading="lazy" decoding="async"></a>
+                      <figcaption>The support queue, with held requests highlighted.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A user submits a request in the React UI.</li>
+                        <li>The FastAPI backend saves it, then redacts sensitive values such as emails, tokens, and keys.</li>
+                        <li>PostgreSQL full-text search retrieves published knowledge-base articles.</li>
+                        <li>The AI agent (Gemini or a built-in mock) proposes a category, priority, summary, and cited reply. Citations must match the retrieved, published articles.</li>
+                        <li>A deterministic policy gate holds any flagged request for staff, who approve, edit, or reject the draft.</li>
+                        <li>PostgreSQL (Neon) stores requests, replies, and the append-only audit trail.</li>
+                      </ol>
+                      <p>The model only proposes text. It has no tools, and application code validates and writes everything.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li>In CI: <strong>876</strong> backend and <strong>242</strong> frontend tests, plus end-to-end browser suites of <strong>34</strong> tests on the development stack and <strong>46</strong> on the production Docker image.</li>
+                    <li><strong>172</strong> axe accessibility checks with no findings, in light and dark themes, at desktop and 375 px mobile widths.</li>
+                    <li>Security and adversarial tests: prompt injection, invented citation IDs, model attempts to skip review, cross-account access, duplicate or stale reviews, and rate limiting.</li>
+                    <li>Mutation-style checks: safety controls were deliberately broken to confirm the tests catch it.</li>
+                    <li>A 43-case evaluation set of ordinary, ambiguous, sensitive, and prompt-injection cases, plus a capped live Gemini sample.</li>
+                    <li>Verified on the live deployment: security headers, secure cookies, session persistence after reload, rate limiting through the host's proxy (which found and fixed a real proxy-configuration bug), and data persistence after a redeploy.</li>
+                    <li>Every user journey also tested by hand in the browser, locally and on the live site.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>Python</li><li>JavaScript</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>React</li><li>Vite</li><li>React Router</li><li>Plain CSS design system</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy 2</li><li>Alembic</li><li>psycopg</li><li>Argon2id</li><li>JWT with rotating HttpOnly refresh cookies</li></ul></dd></div>
+                    <div><dt>AI</dt><dd><ul class="tech"><li>Gemini API (gemini-3.5-flash-lite)</li><li>Mock agent</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL full-text search</li><li>Neon</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>pytest</li><li>Vitest</li><li>React Testing Library</li><li>Playwright</li><li>axe</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>gitleaks</li><li>Dependabot</li><li>Render</li></ul></dd></div>
+                  </dl>
                 </div>
-                <h4>Testing</h4>
-                <p>Iterative testing and debugging of runtime behavior, script interactions, component references, and UI issues.</p>
-                <h4>My contributions</h4>
-                <p>I designed algorithms and program logic for game behavior, progression rules, user interactions, and financial-literacy features, and built interactive UI components.</p>
-                <h4>Tech</h4>
-                <ul class="tech" aria-label="Full tech stack"><li>C#</li><li>Unity</li></ul>
-              </div>
-            </article>
+              </article>
+              <article class="project-bar reveal" data-diagram="claimwillow">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>ClaimWillow</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: ClaimWillow" hidden></button>
+                  <p class="bar-pitch">Home insurance claims with explainable rule checks</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>Java</li><li>Spring Boot</li><li>React</li></ul>
+                  <div class="bar-links">
+                    <a class="bar-link" href="https://claimwillow.onrender.com" target="_blank" rel="noreferrer" aria-label="ClaimWillow live demo (opens in a new tab)" title="Live demo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="bar-link" href="https://github.com/ved-cmpt/ClaimWillow" target="_blank" rel="noreferrer" aria-label="ClaimWillow on GitHub (opens in a new tab)" title="GitHub"><svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                  </div>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">A home-contents insurance claims workflow with explainable rule checks, an audit trail, and automated testing.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Solo project: designed the architecture and full specification, directed AI-assisted implementation, reviewed and tested the code, and deployed it to production (Render + Neon).</dd></div>
+                    <div><dt>Dates</dt><dd>Oct – Nov 2026</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                  </dl>
+                  <div class="detail-actions">
+                    <a class="button" href="https://claimwillow.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
+                    <a class="button button--quiet" href="https://github.com/ved-cmpt/ClaimWillow" target="_blank" rel="noreferrer">GitHub ↗</a>
+                  </div>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/ClaimWillow/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a></p>
+                  <div class="demo-box">
+                    <h5>Try the demo</h5>
+                    <table class="demo-logins">
+                      <thead><tr><th scope="col">Username</th><th scope="col">Role</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>priya</code></td><td>Policyholder</td></tr>
+                        <tr><td><code>marcus</code></td><td>Policyholder</td></tr>
+                        <tr><td><code>dana</code></td><td>Claims adjuster</td></tr>
+                        <tr><td><code>sam</code></td><td>Claims adjuster</td></tr>
+                        <tr><td><code>admin</code></td><td>Administrator</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="demo-password">Password for every account: <code>demo1234</code></p>
+                    <ul class="demo-notes">
+                      <li>All data is synthetic, and the demo data may be reset at any time. It is not a real claims system.</li>
+                      <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                    </ul>
+                  </div>
+                  <h5>Problem</h5>
+                  <p>Home-contents insurance claims for damaged or lost belongings need a clear path from submission to decision. Policyholders need to see where their claim stands, and adjusters need consistent, explainable checks with a full record of who did what. ClaimWillow models this workflow for a fictional insurer, using synthetic data, as a demonstration of enterprise workflow design and layered test automation.</p>
+                  <h5>Key features</h5>
+                  <ul class="impact">
+                    <li><strong>Policyholder claim intake:</strong> save drafts, submit against an active policy, and keep a snapshot of the policy's coverage limit, deductible, and period taken at submission.</li>
+                    <li><strong>Six deterministic validation rules (R1–R6):</strong> required inputs, policy active on the incident date, estimate against the coverage limit, deductible, potential duplicates, and completeness. Each finding is stored and explained in plain language.</li>
+                    <li><strong>Adjuster queue and review lifecycle:</strong> assign, start review, request more information, policyholder response, approve or reject, and close. Illegal transitions are rejected.</li>
+                    <li><strong>Safe concurrent editing:</strong> optimistic locking returns HTTP 409 on conflicting updates.</li>
+                    <li><strong>An append-only audit timeline</strong> for every important action, plus private evidence uploads (PDF, PNG, or JPEG, with type and size checks and role-checked downloads).</li>
+                    <li><strong>Staff reporting</strong> with CSV export, and admin user management to enable or disable accounts.</li>
+                  </ul>
+                  <h5>Results</h5>
+                  <ul class="impact">
+                    <li>All <strong>10</strong> browser acceptance scenarios from the specification pass (<strong>96</strong> steps), and CI is green on main.</li>
+                    <li>Latest CI on main: <strong>75</strong> backend unit, <strong>60</strong> backend integration, and <strong>30</strong> frontend tests, all passing.</li>
+                    <li>A concurrency test confirms that only <strong>1 of 6</strong> simultaneous assignments succeeds; the others get a clear conflict response.</li>
+                    <li>Deployed and working at <strong>$0</strong> hosting cost on Render and Neon.</li>
+                  </ul>
+                  <h5>Screenshots</h5>
+                  <div class="detail-shots">
+                    <figure>
+                      <a href="assets/projects/claimwillow/staff-review.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/staff-review.webp" alt="ClaimWillow adjuster view of a claim in review: automated checks R3 (estimate over the coverage limit) and R6 (completeness) explained in plain language, beside review actions to request information or record a decision." width="1400" height="805" loading="lazy" decoding="async"></a>
+                      <figcaption>An adjuster reviews a claim, with each rule finding explained.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/claimwillow/claim-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/claim-detail.webp" alt="ClaimWillow policyholder view of a submitted claim: its status, automated checks, a summary of the incident and estimate, and the policy snapshot taken at submission." width="1400" height="749" loading="lazy" decoding="async"></a>
+                      <figcaption>The policyholder's view, with the policy snapshot taken at submission.</figcaption>
+                    </figure>
+                    <figure>
+                      <a href="assets/projects/claimwillow/work-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/work-queue.webp" alt="ClaimWillow adjuster work queue with counts of new, in-review, and needs-info claims, search filters, and a list of claims with status, adjuster, estimate, and dates." width="1400" height="745" loading="lazy" decoding="async"></a>
+                      <figcaption>The adjuster's work queue.</figcaption>
+                    </figure>
+                  </div>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <ol>
+                        <li>A policyholder, adjuster, or admin uses the React and TypeScript UI.</li>
+                        <li>The Spring Boot REST API authenticates with a server-side session and checks a CSRF token on every change.</li>
+                        <li>Claim services run the review state machine and rules R1–R6, and record audit events in the same transaction.</li>
+                        <li>JPA and Flyway map and migrate the data in PostgreSQL (Neon in production).</li>
+                      </ol>
+                      <p>One Docker container on Render serves both the UI and the API.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing &amp; quality</h5>
+                  <ul class="impact">
+                    <li>Backend unit tests (JUnit 5 and Mockito) for the rules, money calculations with BigDecimal, and state transitions.</li>
+                    <li>Integration tests against a real PostgreSQL in Docker (Testcontainers): migrations, the claim lifecycle, 401/403/404 access boundaries, CSRF enforcement, a concurrent-assignment race, transaction rollback on a database failure, attachment authorization, and CSV export.</li>
+                    <li>Frontend tests (Vitest and React Testing Library) for forms, validation messages, and role-specific actions.</li>
+                    <li><strong>10</strong> browser acceptance scenarios (Cucumber and Selenium in headless Chrome), with screenshots captured on failure.</li>
+                    <li>GitHub Actions CI on every pull request, with a protected main branch that requires CI to pass. The production Docker image was smoke-tested under a <strong>512 MB</strong> memory limit.</li>
+                    <li>Checked by hand locally and on the live site: logins for each role, policies, claims, and a submitted claim showing its rule findings and history.</li>
+                  </ul>
+                  <h5>Tech stack</h5>
+                  <dl class="tech-groups">
+                    <div><dt>Languages</dt><dd><ul class="tech"><li>Java 21</li><li>TypeScript</li></ul></dd></div>
+                    <div><dt>Backend</dt><dd><ul class="tech"><li>Spring Boot 4.1.2</li><li>Spring Security (sessions, CSRF, BCrypt)</li><li>Spring Data JPA</li><li>Flyway</li></ul></dd></div>
+                    <div><dt>Frontend</dt><dd><ul class="tech"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul></dd></div>
+                    <div><dt>Database</dt><dd><ul class="tech"><li>PostgreSQL 16</li><li>Neon</li></ul></dd></div>
+                    <div><dt>Testing</dt><dd><ul class="tech"><li>JUnit 5</li><li>Mockito</li><li>Testcontainers</li><li>Vitest</li><li>React Testing Library</li><li>Selenium</li><li>Cucumber</li></ul></dd></div>
+                    <div><dt>DevOps</dt><dd><ul class="tech"><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Dependabot</li><li>Maven</li><li>npm</li><li>Render</li></ul></dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="project-bar reveal" data-diagram="duck">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>Duck Duck Defer</h4>
+                    <p class="award-badge">Award-winning</p>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: Duck Duck Defer" hidden></button>
+                  <p class="bar-pitch">Android app for managing deferred university exams</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>Kotlin</li><li>Firebase</li><li>Gemini API</li></ul>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">An AI-integrated Android app that manages deferred university exams for students, faculty, and administrators.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Frontend Software Developer / Business Analyst</dd></div>
+                    <div><dt>Team</dt><dd>Five-member Agile/Scrum team</dd></div>
+                  </dl>
+                  <h5>Problem</h5>
+                  <p>Deferred exams relied on manual scheduling and scattered information, which led to booking conflicts, limited room capacity, communication delays, and repetitive administrative work. The goal was one system for students, faculty, administrators, and proctoring.</p>
+                  <h5>System features, built by the team</h5>
+                  <ul class="impact">
+                    <li><strong>Role-based dashboards</strong> with their own navigation, data, quick actions, and permissions.</li>
+                    <li><strong>Exam booking</strong> by date, room, and time slot, with seat tracking, conflict checks, and transactional seat updates.</li>
+                    <li><strong>Exam lifecycle:</strong> Booked, Fee Paid, Checked In, Exam Finished, Dropped Off, Faculty Received.</li>
+                    <li><strong>DuckBot,</strong> a Gemini-powered assistant that answers policy questions and helps with supported actions. The developer guide documents approximately <strong>28 executable commands</strong> and <strong>14 navigable screens</strong>.</li>
+                    <li><strong>Real-time messaging and notifications</strong> through Firestore listeners and Firebase Cloud Messaging.</li>
+                    <li><strong>QR check-in and proctoring,</strong> including assigned sessions and incident reporting.</li>
+                    <li><strong>Access control in the application design:</strong> Firebase Authentication, admin approval, server-side role checks, biometric login, and encrypted local credentials.</li>
+                    <li><strong>Gamification, accessibility settings,</strong> and a home-screen booking widget.</li>
+                  </ul>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <p><strong>MVVM data flow:</strong> Compose UI, ViewModel, Repository or Firebase services, Firestore or Cloud Functions, real-time state, updated UI.</p>
+                      <p class="detail-flow-title"><strong>DuckBot action pipeline:</strong></p>
+                      <ol>
+                        <li>A user types a request in the chat.</li>
+                        <li>The ViewModel adds role and policy context.</li>
+                        <li>The request goes to the Gemini API.</li>
+                        <li>Structured action markers are parsed from the response.</li>
+                        <li>The action registry checks what the role supports.</li>
+                        <li>A wizard collects any missing inputs.</li>
+                        <li>The secure action service calls Cloud Functions with authentication.</li>
+                        <li>Server-side code validates permissions and performs the operation.</li>
+                        <li>The result returns to the conversation.</li>
+                      </ol>
+                      <p>An AI-generated request is not treated as authorization: sensitive operations go through protected backend endpoints.</p>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing</h5>
+                  <p>JUnit, AndroidX Test with Espresso, Compose UI Test, and ArchUnit. The team tracked and fixed defects iteratively across notification navigation, booking forms, account management, and availability.</p>
+                  <h5>My contributions</h5>
+                  <p>I contributed to requirements-oriented development, role-based UI and workflows, modular application components, frontend, backend, and database integration, AI and Firebase integration, testing, debugging, and documentation.</p>
+                  <h5>Tech</h5>
+                  <ul class="tech" aria-label="Full tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Node.js</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>Cloud Functions</li><li>Cloud Storage</li><li>Cloud Messaging</li><li>Gemini API</li><li>REST APIs</li><li>Android Studio</li><li>Gradle</li><li>Git/GitHub</li><li>JUnit</li><li>AndroidX Testing</li><li>ArchUnit</li></ul>
+                </div>
+              </article>
+              <article class="project-bar reveal" data-diagram="movie">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>Movie Rental Database Management System</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: Movie Rental Database Management System" hidden></button>
+                  <p class="bar-pitch">Desktop app for rentals, inventory and reporting</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>C#</li><li>.NET</li><li>SQL</li></ul>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">A C#/.NET Windows Forms application backed by a relational SQL database for rentals, inventory, and reporting.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Database design, SQL queries, C#/.NET integration, and testing</dd></div>
+                  </dl>
+                  <h5>Problem</h5>
+                  <p>A rental business needs customers, titles, availability, rental history, and transactions to stay connected and consistent. Fragmented records create duplication, inaccuracies, and difficulty reporting on activity.</p>
+                  <h5>Features</h5>
+                  <ul class="impact">
+                    <li><strong>Customer and movie management</strong> with SQL CRUD operations and search.</li>
+                    <li><strong>Rental processing and transaction tracking,</strong> relating customers to rented movies and rental history.</li>
+                    <li><strong>Relational schema</strong> designed from an ER model, with primary keys, foreign keys, and referential integrity.</li>
+                    <li><strong>Advanced queries</strong> using joins, nested queries, aggregates, and GROUP BY.</li>
+                    <li><strong>Business reporting</strong> on sales-related information, rental activity, popular movies, and customer behavior.</li>
+                    <li><strong>Employee and customer user types,</strong> each with its own available operations.</li>
+                  </ul>
+                  <h5>Architecture flow</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <p>A conceptual view of three logical layers:</p>
+                      <ol>
+                        <li><strong>Presentation:</strong> Windows Forms screens, user input, and navigation.</li>
+                        <li><strong>Application logic:</strong> C# operations that connect user actions to the database and enforce workflow logic.</li>
+                        <li><strong>Data storage:</strong> the SQL schema, keys, constraints, queries, and persisted customer, movie, and rental information.</li>
+                      </ol>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing</h5>
+                  <p>Software testing, debugging, and defect resolution focused on application logic, query accuracy, transactions, integration between the C# forms and SQL, and database consistency.</p>
+                  <h5>My contributions</h5>
+                  <p>My work covered designing database schemas and ER diagrams, implementing SQL CRUD and reporting queries, building the Windows Forms connection to the database, supporting rental and inventory functions, and testing and debugging the application.</p>
+                  <h5>Tech</h5>
+                  <ul class="tech" aria-label="Full tech stack"><li>C#</li><li>.NET</li><li>Windows Forms</li><li>SQL</li><li>Relational Database Design</li><li>ER Modeling</li><li>Visual Studio</li></ul>
+                </div>
+              </article>
+            </section>
+            <section class="project-group" aria-labelledby="group-games">
+              <header class="project-group-head reveal">
+                <h3 id="group-games">Game Development</h3>
+                <p class="project-count">1 project</p>
+              </header>
+              <article class="project-bar reveal" data-diagram="tower">
+                <div class="bar-row">
+                  <div class="bar-title">
+                    <h4>Tower of Finance</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: Tower of Finance" hidden></button>
+                  <p class="bar-pitch">Tower-defense game that teaches financial literacy</p>
+                  <ul class="tech bar-tech" aria-label="Main technologies"><li>C#</li><li>Unity</li></ul>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="project-detail">
+                  <p class="detail-pitch">A Unity tower-defense game that combines gameplay with financial-literacy quizzes and progression.</p>
+                  <dl class="detail-meta">
+                    <div><dt>My role</dt><dd>Gameplay systems, program logic, and interface components</dd></div>
+                  </dl>
+                  <h5>Problem</h5>
+                  <p>Combining financial-literacy learning with tower-defense gameplay, so that quizzes and finance mechanics are part of how the game progresses.</p>
+                  <h5>Features</h5>
+                  <ul class="impact">
+                    <li><strong>Player systems:</strong> movement, shooting, and projectiles.</li>
+                    <li><strong>Enemies:</strong> enemy AI, health, and wave spawning.</li>
+                    <li><strong>Finance mechanics:</strong> finance points, upgrades, quizzes, and progression.</li>
+                    <li><strong>Game flow:</strong> gameplay state transitions and victory and game-over logic.</li>
+                    <li><strong>Interfaces</strong> for gameplay metrics, quiz screens, mission displays, upgrades, and wave results.</li>
+                  </ul>
+                  <h5>Gameplay loop</h5>
+                  <div class="detail-flow">
+                    <div>
+                      <p>A conceptual view of how the documented systems fit together:</p>
+                      <ol>
+                        <li>A wave of enemies spawns.</li>
+                        <li>The player moves and shoots while enemy AI and health play out.</li>
+                        <li>Finance points, quizzes, and upgrades drive progression.</li>
+                        <li>Wave results lead to the next wave, or to victory or game over.</li>
+                      </ol>
+                    </div>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Testing</h5>
+                  <p>Iterative testing and debugging of runtime behavior, script interactions, component references, and UI issues.</p>
+                  <h5>My contributions</h5>
+                  <p>I designed algorithms and program logic for game behavior, progression rules, user interactions, and financial-literacy features, and built interactive UI components.</p>
+                  <h5>Tech</h5>
+                  <ul class="tech" aria-label="Full tech stack"><li>C#</li><li>Unity</li></ul>
+                </div>
+              </article>
+            </section>
           </div>
           <p class="note reveal"><a href="https://github.com/ved-cmpt" target="_blank" rel="noreferrer">Visit my GitHub ↗</a></p>
           <nav class="view-pager" aria-label="Previous and next section">
@@ -968,18 +998,17 @@
     </main>
   </div>
 
-  <!-- Project details. script.js fills this from the tile that was opened. -->
+  <!-- Project details. script.js fills this from the project bar that was opened. -->
   <dialog class="project-modal" id="project-modal" aria-labelledby="project-modal-title">
     <div class="modal-scroll">
       <header class="modal-bar">
-        <h3 id="project-modal-title">Project details</h3>
+        <h4 id="project-modal-title">Project details</h4>
         <button class="modal-close" type="button" aria-label="Close project details">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
       <div class="modal-body">
         <p class="award-badge modal-badge" hidden>Award-winning</p>
-        <p class="modal-pitch"></p>
         <div class="modal-content"></div>
       </div>
     </div>

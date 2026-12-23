@@ -145,7 +145,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, h4, h5, p, ul, ol, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3, p { overflow-wrap: break-word; }
 h1, h2, h3 { font-weight: 600; }
@@ -284,35 +284,46 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .more-details li + li { margin-top: 10px; }
 .more-details strong { color: var(--text); }
 
-/* Project tiles: a compact grid that adds rows as projects are added */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; }
-html:not(.js) .project-grid { grid-template-columns: minmax(0, 1fr); }
-.project-tile { display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
-.tile-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.tile-top h3 { font-size: 1.16rem; line-height: 1.35; letter-spacing: -.008em; }
+/* Projects: slim bars grouped by category. The whole bar opens the dialog: .bar-open is a real button
+   stretched over the row, and the icon links sit above it. Tags drop away as the list gets narrower. */
+.project-list { display: grid; gap: 52px; container-type: inline-size; }
+.project-group { display: grid; gap: 12px; min-width: 0; }
+.project-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 6px; }
+.project-group-head h3 { font-size: 1.06rem; }
+.project-count { color: var(--muted); font-size: .84rem; }
+.project-bar { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.bar-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title tags links chevron" "pitch tags links chevron"; align-content: center; align-items: center; column-gap: 14px; row-gap: 2px; min-height: 74px; padding: 10px 20px; }
+.bar-title { grid-area: title; display: flex; align-items: center; gap: 4px 12px; min-width: 0; }
+.bar-title h4 { min-width: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
 .award-badge { flex: none; padding: 2px 11px; border: 1px solid var(--warm-line); border-radius: 999px; background: var(--warm-soft); color: var(--warm-text); font-size: .76rem; font-weight: 500; line-height: 1.6; }
 .award-badge::before { content: "★ "; }
-.tile-pitch { margin-top: 12px; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.bar-title .award-badge { padding: 0 9px; font-size: .72rem; }
+.bar-pitch { grid-area: pitch; min-width: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.js .bar-pitch { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .tech li { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-family: var(--mono); font-size: .74rem; line-height: 1.7; }
-/* "View more", plus small icon links to the live demo and GitHub where a project has them */
-.tile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
-.tile-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent-strong); text-decoration: none; }
-.tile-icon:hover { border-color: var(--accent); background: var(--accent-soft); }
-.tile-icon svg { width: 19px; height: 19px; }
+.bar-tech { grid-area: tags; flex-wrap: nowrap; margin-top: 0; white-space: nowrap; }
+.bar-links { grid-area: links; position: relative; z-index: 1; display: flex; gap: 2px; margin-inline: -4px; }
+.bar-link { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 50%; color: var(--accent-strong); text-decoration: none; }
+.bar-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.bar-link svg { width: 19px; height: 19px; }
+.bar-chevron { grid-area: chevron; width: 18px; height: 18px; color: var(--muted); }
+.project-bar:hover .bar-chevron { color: var(--accent-strong); }
+html:not(.js) .bar-chevron { display: none; }
+.bar-open { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 11px; background: transparent; cursor: pointer; }
+.bar-open[hidden] { display: none; }
+.bar-open:focus-visible { outline-offset: 2px; border-radius: 11px; }
 svg.icon-stroke { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 svg.icon-fill { fill: currentColor; }
-.tile-open { min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent-strong); font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; }
-.tile-open:hover { background: var(--accent); color: var(--on-accent); }
-.tile-open[hidden] { display: none; }
-.tech:has(+ .tile-actions) { margin-bottom: 22px; }
+@container (max-width: 759px) { .bar-tech li:nth-child(n + 3) { display: none; } }
+@container (max-width: 599px) { .bar-tech { display: none; } }
 .note { margin-top: 36px; font-size: .96rem; font-weight: 500; }
 
-/* Project details. With JavaScript they only show in the dialog; without it, in the tile. */
+/* Project details. With JavaScript they only show in the dialog; without it, under the bar. */
 .js .project-detail { display: none; }
-html:not(.js) .project-detail { margin-top: 28px; padding-top: 4px; border-top: 1px solid var(--line); }
-.project-detail h4 { margin-top: 30px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
-.project-detail h4 + p, .project-detail h4 + .impact, .project-detail h4 + .tech, .project-detail h4 + .tech-groups, .project-detail h4 + .detail-shots { margin-top: 10px; }
+html:not(.js) .project-detail { margin: 6px 20px 28px; padding-top: 4px; border-top: 1px solid var(--line); }
+.project-detail h5 { margin-top: 30px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+.project-detail h5 + p, .project-detail h5 + .impact, .project-detail h5 + .tech, .project-detail h5 + .tech-groups, .project-detail h5 + .detail-shots { margin-top: 10px; }
 .project-detail p, .project-detail ol { font-size: .95rem; line-height: 1.7; }
 .detail-meta { display: grid; gap: 12px; margin-top: 22px; padding: 16px 18px; border-radius: 10px; background: var(--accent-soft); }
 .detail-meta dt { color: var(--muted); font-family: var(--mono); font-size: .74rem; font-weight: 500; }
@@ -335,7 +346,7 @@ html:not(.js) .project-detail { margin-top: 28px; padding-top: 4px; border-top: 
 
 /* "Try the demo": the public demo accounts */
 .demo-box { margin-top: 26px; padding: 4px 22px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
-.project-detail .demo-box h4 { margin-top: 18px; }
+.project-detail .demo-box h5 { margin-top: 18px; }
 .demo-logins { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
 .demo-logins th { padding: 0 14px 8px 0; color: var(--muted); font-family: var(--mono); font-size: .74rem; font-weight: 500; text-align: left; }
 .demo-logins td { padding: 8px 14px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -367,14 +378,14 @@ html.modal-open body { padding-right: var(--scrollbar-offset); }
 .project-modal::backdrop { background: var(--scrim); }
 .modal-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .modal-bar { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 18px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.modal-bar h3 { font-size: clamp(1.15rem, calc(2.4 * var(--vw)), 1.35rem); line-height: 1.3; letter-spacing: -.01em; }
+.modal-bar h4 { font-weight: 600; font-size: clamp(1.15rem, calc(2.4 * var(--vw)), 1.35rem); line-height: 1.3; letter-spacing: -.01em; }
 .modal-close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--accent-strong); cursor: pointer; }
 .modal-close:hover { border-color: var(--accent); background: var(--accent-soft); }
 .modal-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .modal-body { padding: 24px 32px 40px; }
 .modal-badge { display: inline-block; margin-bottom: 12px; }
 .modal-badge[hidden] { display: none; }
-.modal-pitch { color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
+.project-detail .detail-pitch { color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
 .modal-content .project-detail { display: block; }
 .modal-content .detail-meta { margin-top: 20px; }
 @media (min-width: 640px) {
@@ -446,7 +457,8 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 /* Background: one labelled diagram per section or card, drawn by script.js from DIAGRAMS.
    Wide screens: fixed in a reserved space on the right that content never enters. On views with
    cards it follows the active card, which is highlighted so the link between them is clear.
-   Narrow screens: a simple chain above the section heading, or at the top of each card. */
+   Narrow screens: a simple chain above the section heading, or at the top of each card. Project
+   bars are too slim for one, so their diagram shows in the dialog only. */
 .diagram { display: none; pointer-events: none; }
 .diagram svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .diagram-line { fill: none; stroke: var(--accent); stroke-opacity: var(--diagram-opacity); stroke-width: 1.3; }
@@ -462,7 +474,7 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 @media (min-width: 1240px) {
   :root { --diagram-space: 270px; }
   .diagram--band, .diagram--card { display: none; }
-  [data-diagram].is-active:is(.role, .project-tile) { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
+  [data-diagram].is-active:is(.role, .project-bar) { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
   .diagram--side { position: fixed; z-index: 5; top: 76px; right: calc(18px + var(--scrollbar-offset)); display: block; width: 240px; height: min(calc(100vh - 110px), 440px); }
 }
 
@@ -495,14 +507,14 @@ html.modal-open .cursor-ring { visibility: hidden; }
   .reveal { transition: opacity 420ms ease var(--delay, 0ms), translate 420ms ease var(--delay, 0ms); }
   .section-head + .reveal { --delay: 60ms; }
   .role { transition: opacity 420ms ease var(--delay, 0ms), translate 420ms ease var(--delay, 0ms), border-color 180ms ease, box-shadow 180ms ease; }
-  .project-tile { transition: opacity 420ms ease, translate 240ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+  .project-bar { transition: opacity 420ms ease, translate 420ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 
   /* The current view fades out quickly before the next one fades up */
   main > section.is-leaving { opacity: 0; translate: 0 -8px; transition: opacity 140ms ease, translate 140ms ease; }
 
   /* The bar slides to the current section */
   .nav-indicator { transition: transform 320ms cubic-bezier(.3, .7, .3, 1), height 320ms ease, opacity 200ms ease; }
-  .button, .pager-link, .copy-button, .back-to-top, .theme-toggle, .site-nav a, .side-links a, .note a, .email-link, .contact-links a, .more-details summary, .tile-open, .tile-icon, .detail-links a, .detail-shots a, .modal-close, .notice-close, .skills-toggle, .skill-group h3 { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 200ms ease, visibility 200ms ease; }
+  .button, .pager-link, .copy-button, .back-to-top, .theme-toggle, .site-nav a, .side-links a, .note a, .email-link, .contact-links a, .more-details summary, .bar-link, .bar-chevron, .detail-links a, .detail-shots a, .modal-close, .notice-close, .skills-toggle, .skill-group h3 { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 200ms ease, visibility 200ms ease; }
   .more-details summary::after, .skill-group summary::after { transition: transform 200ms ease, margin-top 200ms ease; }
 
   /* "More details" and the skill groups open smoothly in browsers that support it, and instantly in others */
@@ -552,16 +564,13 @@ html.modal-open .cursor-ring { visibility: hidden; }
 html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, fill 320ms ease, stroke 320ms ease !important; }
 
 @media (hover: hover) {
-  .role:hover, .project-tile:hover { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-}
-/* Tiles lift slightly on hover */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-tile:hover { translate: 0 -3px; }
+  .role:hover, .project-bar:hover { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
 }
 @media print {
   .js .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .tile-open, .project-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
-  .js .project-detail { display: block; }
+  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .project-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
+  .js .project-detail { display: block; margin: 6px 20px 28px; }
+  .js .bar-pitch { white-space: normal; }
   html[data-view] main > section { display: block !important; padding-right: 0; }
 }
 
@@ -595,7 +604,14 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
   .column { width: min(calc(100% - 44px), 860px); }
   .section-head { margin-bottom: 40px; }
   .role { padding: 26px 22px; }
-  .project-tile { padding: 24px 22px; }
+  /* Bars: name, links, and chevron on the first line, then up to two lines of pitch */
+  .project-list { gap: 44px; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title links chevron" "pitch pitch pitch"; column-gap: 10px; row-gap: 4px; padding: 8px 14px 14px 16px; }
+  .bar-title { flex-wrap: wrap; min-height: 44px; }
+  .bar-tech { display: none; }
+  .bar-links { margin-inline: 0; }
+  .bar-pitch { font-size: .92rem; }
+  .js .bar-pitch { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
   .timeline { padding-left: 20px; }
   .timeline-date::before { left: -20px; }
   .timeline::before { left: 5px; }

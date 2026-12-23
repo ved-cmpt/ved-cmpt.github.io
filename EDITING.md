@@ -13,7 +13,7 @@ Local images are in `assets/`. The site deliberately has no résumé download, s
 After publishing, use **one local Git repository as your working copy**:
 
 1. Clone `ved-cmpt.github.io` to your computer.
-2. Open that cloned folder in Cursor.
+2. Open that cloned folder in your code editor.
 3. Make changes locally.
 4. Preview `index.html`.
 5. Commit and push.
@@ -41,9 +41,13 @@ Find `<!-- EXPERIENCE -->`. Inside `<ol class="timeline">`, copy one complete `<
 
 ## Add another project
 
-Find `<!-- PROJECTS`. Copy one complete `<article class="project-tile reveal"> ... </article>` block, paste it under the others, and replace the content. The grid adds rows by itself. Keep the tile short: name, a one-line pitch, and a few tech tags. Update the button's `aria-label` with the new name. Add `<p class="award-badge">Award-winning</p>` next to the `<h3>` only if it applies. Everything in `<div class="project-detail">` shows in the dialog when "View more" is pressed, and the dialog draws the diagram in the empty `diagram--modal` box. Give it a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Find `<!-- PROJECTS`. Projects are slim bars grouped by category, and each category is a `<section class="project-group">`. Copy one complete `<article class="project-bar reveal"> ... </article>` block, paste it in the right category, and replace the content. Then update the number in that category's `<p class="project-count">`.
 
-If the project has a live demo and a public repository, copy the whole Offshoot tile instead. It adds the two icon links next to "View more", and its details include the "Live demo ↗" and "GitHub ↗" buttons, a "Try the demo" box for public demo logins, screenshots, and a grouped tech stack. Put the screenshots in `assets/projects/<project>/` as WebP, at most about 1400 pixels wide, and give each one alt text and its `width` and `height`.
+Keep the bar short: the name in the `<h4>`, a one-line pitch of about 55 characters, and up to 3 tech tags. The full pitch goes in `<p class="detail-pitch">` at the top of the details. Update the button's `aria-label` ("View details: [project]"). Add `<p class="award-badge">Award-winning</p>` after the `<h4>` only if it applies. Everything in `<div class="project-detail">` shows in the dialog when the bar is clicked, with `<h5>` headings, and the dialog draws the diagram in the empty `diagram--modal` box. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+
+If the project has a live demo and a public repository, copy the whole Offshoot bar instead. It has the two icon links in `bar-links`, and its details include the "Live demo ↗" and "GitHub ↗" buttons, a "Try the demo" box for public demo logins, screenshots, and a grouped tech stack. Put the screenshots in `assets/projects/<project>/` as WebP, at most about 1400 pixels wide, and give each one alt text and its `width` and `height`.
+
+To add a category, copy a whole `project-group` section, and give its `<h3>` a new `id` that matches the section's `aria-labelledby`.
 
 ## Add another organization
 
@@ -128,13 +132,13 @@ Update the Google Fonts link in the `<head>` of `index.html`, then edit `--sans`
 
 ## Change a diagram
 
-Find `DIAGRAMS` in `script.js`. Sections are listed by their `id`, and cards by their `data-diagram` name. Most diagrams are a simple list of `steps`, each `[label, note]`. Use `|` in a note for a second line. Those always get a travelling amber dot. A custom diagram lists `nodes` (`[x, y, type, label, note]`) and `edges` (`[from, to]`) instead, in a 240 by 440 box. Add a number of seconds to an edge, such as `[0, 2, 7]`, to send a data dot along it, and `"warm"` after the seconds to make that dot amber. Add `"loop"` as the fifth value to curve an edge back to an earlier step, and give those nodes an x of at least 50 so the curve stays in the box. Labels must fit inside the box. `chain` is the short version shown on narrow screens. Use only facts from your résumé and your own project notes.
+Find `DIAGRAMS` in `script.js`. Sections are listed by their `id`, and cards by their `data-diagram` name. Most diagrams are a simple list of `steps`, each `[label, note]`. Use `|` in a note for a second line. Those always get a travelling amber dot. A custom diagram lists `nodes` (`[x, y, type, label, note]`) and `edges` (`[from, to]`) instead, in a 240 by 440 box. Add a number of seconds to an edge, such as `[0, 2, 7]`, to send a data dot along it, and `"warm"` after the seconds to make that dot amber. Add `"loop"` as the fifth value to curve an edge back to an earlier step, and give those nodes an x of at least 50 so the curve stays in the box. Labels must fit inside the box. `chain` is the short version shown on narrow screens. Project diagrams do not need one. Use only facts from your résumé and your own project notes.
 
 ## Preview and publish
 
-Preview by opening `index.html`, by running `python -m http.server 8000` in this folder and opening `http://localhost:8000`, or with the Live Server extension in Cursor.
+Preview by opening `index.html`, by running `python -m http.server 8000` in this folder and opening `http://localhost:8000`, or with a live preview extension in your code editor.
 
-Publish from Cursor's terminal:
+Publish from a terminal:
 
 ```bash
 git add .
