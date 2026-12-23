@@ -25,8 +25,10 @@ A personal website, not a marketing site. Spacious and calm, never congested. A 
 - The sliding nav bar must always match the current view.
 
 ## How each section presents information
-- Home: hero and stats only. The name is the largest text on the page, directly under three separate status pills ("Open to internships", "Open to co-ops", "Open to new grad roles"), then the positioning "AI & Software Development", intro, actions, and a compact stats strip (not large metric cards). The actions are "Explore my work" (primary, to Experience) and "Get in touch" (to Contact). In the stats, 7,700+ is raw World Bank records turned into 5,350 validated observations, and 161 is labelled "economies covered".
-- About: one large statement and a short paragraph, from the owner's current profile text.
+- Home: in five seconds a recruiter knows what the owner does and sees proof. In order: one small status line with an amber dot ("Open to internships, co-ops and new grad roles"), the name at a modest size, the headline (the largest text on the site; name and headline share the `<h1>`), a short intro, "See my projects" (primary) and "View my experience", four proof points (`.proof`), then "Start with these" (`.start-row`): three rows that open the dialogs of Offshoot, IknowServiceAI, and SafeSite through `data-project`. At 1536 by 730 the headline, intro, buttons, and proof points all show without scrolling, and the site notice does not cover them.
+- Home proof points are plain figures between thin rules, never boxes, and each links to its section. They must match the rest of the site: 8 live projects (seven web apps and a game), 6 current research roles (the cards under "Current research"), 792,651 survey records in one dataset, and first author of the paper accepted for SeGAH 2026. When a project or research role is added or ends, update the proof points, the intro, and "Finish it" in About.
+- Home's route map shows research and software as two branches that meet at "Tools people can use". Pointing at or focusing a proof point or row (`data-branch`) lights up its branch. It is the page's one special feature.
+- About: the statement (`.about-headline`), one paragraph, "Working on now" (three short items), "How I work" (three items side by side, separated by space and not boxes), and "With people". Keep every claim in step with the Projects, Experience, and Organizations sections.
 - Projects and Organizations share one component: a list of bars (`.bar-list`, `.bar-group`, `.bar-card`, `.bar-row`) that open one shared `<dialog>`. Organizations uses the slimmer version (`.bar-list--compact`, `.bar-row--role`): about 60 to 68px tall, with a 32px logo tile, the name, the role below, and the dates on the right. On phones the order is name and chevron, role, dates. Experience opens the same dialog from larger position cards.
 - Experience: a natural 1 to 2-line overview under the heading, then medium-sized position cards (`.job-list`, `.bar-card.job-card`, `.job-row`), so they read as real jobs and not as projects. Groups with a small `h3`, in this order: Current research (newest start date first), Teaching and tutoring, Independent studies, Completed research. Each appointment appears once: Decision Sciences covers teaching and research, and Organizational Purpose covers two phases.
 - Each Experience card shows, in this order: the MacEwan logo tile (44px) on the left; the role as the title and most prominent text (`.job-role`, an `h4`) with the dates on the right of the same line (`.job-dates`); the employer, plus the department or centre where there is one (`.job-org`); the research area or project (`.job-project`); a one-line summary; exactly two short highlights with key numbers in `<strong>`; then up to 4 tags and a "View details" cue with the arrow. For independent studies the role is "Independent Study", the project line starts with the course code, and the dates say "In progress".
@@ -50,7 +52,7 @@ A personal website, not a marketing site. Spacious and calm, never congested. A 
 
 ## Visual style
 - Font: Lexend from Google Fonts for all headings and body text. IBM Plex Mono is allowed for small labels only. No serif fonts anywhere.
-- Colours: a navy accent (`--accent`) and a small amber secondary (`--warm`) for badges, the status pills, bullets, and diagram dots.
+- Colours: a navy accent (`--accent`) and a small amber secondary (`--warm`) for badges, the status line, bullets, and diagram dots.
 - Text links must look like links: classic blue (`--link`), underlined, with a different hover colour (`--link-hover`), in both themes. This covers the sidebar links, Contact links, "Visit my GitHub", and the project dialog's `.detail-links` and `.demo-box` links. Buttons, icon links, and nav items are not text links.
 - All colours are CSS variables at the top of `styles.css`. Never hard-code a colour in a component, or it will break a theme.
 - If the main colours change, also update `THEME_COLORS` in `script.js`, the `theme-color` tags in `index.html`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, and `og-image.png`.
@@ -76,18 +78,16 @@ A personal website, not a marketing site. Spacious and calm, never congested. A 
 - Switching crossfades and redraws the diagram. Animation stays in CSS, with no JavaScript animation loop. It pauses when the tab is hidden or the diagram is off screen. Under reduced motion it shows a static diagram with no transition.
 
 ## Motion
-- Allowed: the quick view change, the `.reveal` fade-up, the sliding nav bar, hover transitions, the details dialog's quick fade-up, the skill group expand, the site notice's fade, the cursor ring, the theme transition, and the diagrams.
+- Allowed: the quick view change, the `.reveal` fade-up, the sliding nav bar, hover transitions, the details dialog's quick fade-up, the skill group expand, the site notice's fade, the theme transition, Home's branch highlight, and the diagrams.
 - `.reveal` may animate only `opacity` and `translate`, so it never shifts layout.
 - No bouncing, typing effects, or count-ups. Numbers must be readable immediately.
 - Everything must switch off under `prefers-reduced-motion: reduce`. Put CSS motion inside the `no-preference` media block, and check `reduceMotion` in `script.js`.
 - The page must stay fully readable without JavaScript: hide content only under the `.js` class or `data-view`.
 
-## Custom cursor
-- A small accent dot with a soft ring that trails it. The dot must follow the mouse instantly, so keep it as a real browser cursor image (`cursorImage` in `script.js`, applied through `--cursor-default` and `--cursor-link`).
-- The ring (`.cursor-ring`) is a decorative element with `pointer-events: none`, moved by `transform` in a `requestAnimationFrame` loop that stops once it has caught up. It grows over links, buttons, summaries, and labels, shrinks while the mouse is pressed, fades out over text and form fields, and hides when the mouse leaves the window, when a touch or pen is used, and while the details dialog is open (the dialog is in the browser's top layer, so only the dot shows there). Only its size, opacity, and fill animate, in CSS.
-- Keep the cursor image within 32 by 32 pixels, or browsers restrict it near the window edges.
-- Links, buttons, and summaries use the slightly larger dot. Over actual text the normal text cursor shows, and text fields use the native cursor.
-- Colours are read from `--accent` and `--page`, so it follows the theme. Never shown for touch or reduced-motion visitors. Browsers that do not support SVG cursors show the normal cursor.
+## Cursor
+- One small static arrow, about 20px tall: navy with a thin light outline in light mode, and light with a navy outline in dark mode. Links, buttons, and summaries show the same arrow in amber. The click point is exactly at the tip.
+- The arrows are SVG images in `--cursor-default` and `--cursor-link` at the top of `styles.css`, set per theme. Nothing follows the mouse or animates: do not bring back the dot or the ring.
+- Over actual text the normal text cursor shows (`script.js` adds `.over-text`), and form fields use the native cursor. Touch screens are not affected. Browsers without SVG cursors show the normal cursor.
 
 ## Accessibility
 - Preserve the skip link, visible keyboard focus, semantic headings, the theme toggle's label, and the Menu button's `aria-expanded` state and Escape key behaviour.
