@@ -697,7 +697,6 @@ const holdLayout = () => {
 const openProject = (bar, opener) => {
   modalOpener = opener;
   modal.querySelector("#project-modal-title").textContent = bar.querySelector("h4").textContent;
-  modal.querySelector(".modal-pitch").textContent = bar.querySelector(".bar-pitch").textContent;
   modalBadge.hidden = !bar.querySelector(".award-badge");
   modalContent.replaceChildren(bar.querySelector(".project-detail").cloneNode(true));
   const host = modalContent.querySelector(".diagram--modal");
