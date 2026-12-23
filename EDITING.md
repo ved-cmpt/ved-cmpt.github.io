@@ -4,7 +4,7 @@ The site uses only three code files:
 
 - `index.html` — all visible text and sections
 - `styles.css` — layout, spacing, colour, and typography
-- `script.js` — section views, theme toggle, mobile menu, sliding navigation bar, fade-up, custom cursor, site notice, section diagrams, project dialog, skills expand-all, and copy email button
+- `script.js` — section views, theme toggle, mobile menu, sliding navigation bar, fade-up, custom cursor, site notice, section diagrams, details dialog, skills expand-all, and copy email button
 
 Local images are in `assets/`. The site deliberately has no résumé download, so do not add a résumé file: anything in the repository can be opened by its URL. Fonts load from Google Fonts through a link in the `<head>` of `index.html`.
 
@@ -37,21 +37,21 @@ becomes:
 
 ## Add another experience
 
-Find `<!-- EXPERIENCE -->`. Inside `<ol class="timeline">`, copy one complete `<li class="timeline-item reveal"> ... </li>` block and paste it in order: current roles first by newest start date, then past roles by most recent end date. Keep the same shape: the dates in `timeline-date`, then in the card the logo tile, role, employer (`role-org`), research area if any (`role-project`), a short overview, 3 highlights with numbers in `<strong>`, tool tags, and extra detail inside `<details class="more-details">`. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give it a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Find `<!-- EXPERIENCE -->`. Experience uses the same bars and dialog as Projects. Copy one complete `<article class="bar-card reveal"> ... </article>` block and paste it in the right group. In the bar, the `<h4>` is the research or work topic, `bar-pitch` is the role with a few words about the work, and `bar-dates` holds the dates. Update the button's `aria-label` ("View details: [topic]"). Everything in `<div class="bar-detail">` shows in the dialog: a short overview, the role, place, and dates, 3 to 5 highlights with numbers in `<strong>`, tool tags, and any extra details. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
 
 ## Add another project
 
-Find `<!-- PROJECTS`. Projects are slim bars grouped by category, and each category is a `<section class="project-group">`. Copy one complete `<article class="project-bar reveal"> ... </article>` block, paste it in the right category, and replace the content. Then update the number in that category's `<p class="project-count">`.
+Find `<!-- PROJECTS`. Projects are slim bars grouped by category, and each category is a `<section class="bar-group">`. Copy one complete `<article class="bar-card reveal"> ... </article>` block, paste it in the right category, and replace the content. Then update the number in that category's `<p class="bar-count">`.
 
-Keep the bar short: the name in the `<h4>`, a one-line pitch of about 55 characters, and up to 3 tech tags. The full pitch goes in `<p class="detail-pitch">` at the top of the details. Update the button's `aria-label` ("View details: [project]"). Add `<p class="award-badge">Award-winning</p>` after the `<h4>` only if it applies. Everything in `<div class="project-detail">` shows in the dialog when the bar is clicked, with `<h5>` headings, and the dialog draws the diagram in the empty `diagram--modal` box. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Keep the bar short: the name in the `<h4>`, a one-line pitch of about 55 characters, and up to 3 tech tags. The full pitch goes in `<p class="detail-pitch">` at the top of the details. Update the button's `aria-label` ("View details: [project]"). Add `<p class="award-badge">Award-winning</p>` after the `<h4>` only if it applies. Everything in `<div class="bar-detail">` shows in the dialog when the bar is clicked, with `<h5>` headings, and the dialog draws the diagram in the empty `diagram--modal` box. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
 
 If the project has a live demo and a public repository, copy the whole Offshoot bar instead. It has the two icon links in `bar-links`, and its details include the "Live demo ↗" and "GitHub ↗" buttons, a "Try the demo" box for public demo logins, screenshots, and a grouped tech stack. Put the screenshots in `assets/projects/<project>/` as WebP, at most about 1400 pixels wide, and give each one alt text and its `width` and `height`.
 
-To add a category, copy a whole `project-group` section, and give its `<h3>` a new `id` that matches the section's `aria-labelledby`.
+To add a category, copy a whole `bar-group` section, and give its `<h3>` a new `id` that matches the section's `aria-labelledby`.
 
 ## Add another organization
 
-Find `<!-- ORGANIZATIONS -->`. Copy one complete `<article class="role reveal"> ... </article>` block, paste it under the others, and replace the content. Use a short overview, 3 highlights, and extra detail inside `<details class="more-details">`. Give it a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Find `<!-- ORGANIZATIONS -->` and follow the same steps as for an experience. The `<h4>` is the organization, and `bar-pitch` is the role.
 
 ## Add or move a skill
 
@@ -132,7 +132,7 @@ Update the Google Fonts link in the `<head>` of `index.html`, then edit `--sans`
 
 ## Change a diagram
 
-Find `DIAGRAMS` in `script.js`. Sections are listed by their `id`, and cards by their `data-diagram` name. Most diagrams are a simple list of `steps`, each `[label, note]`. Use `|` in a note for a second line. Those always get a travelling amber dot. A custom diagram lists `nodes` (`[x, y, type, label, note]`) and `edges` (`[from, to]`) instead, in a 240 by 440 box. Add a number of seconds to an edge, such as `[0, 2, 7]`, to send a data dot along it, and `"warm"` after the seconds to make that dot amber. Add `"loop"` as the fifth value to curve an edge back to an earlier step, and give those nodes an x of at least 50 so the curve stays in the box. Labels must fit inside the box. `chain` is the short version shown on narrow screens. Project diagrams do not need one. Use only facts from your résumé and your own project notes.
+Find `DIAGRAMS` in `script.js`. Sections are listed by their `id`, and cards by their `data-diagram` name. Most diagrams are a simple list of `steps`, each `[label, note]`. Use `|` in a note for a second line. Those always get a travelling amber dot. A custom diagram lists `nodes` (`[x, y, type, label, note]`) and `edges` (`[from, to]`) instead, in a 240 by 440 box. Add a number of seconds to an edge, such as `[0, 2, 7]`, to send a data dot along it, and `"warm"` after the seconds to make that dot amber. Add `"loop"` as the fifth value to curve an edge back to an earlier step, and give those nodes an x of at least 50 so the curve stays in the box. Labels must fit inside the box. `chain` is the short version shown on narrow screens. Bars do not need one. Use only facts from your résumé and your own project notes.
 
 ## Preview and publish
 
