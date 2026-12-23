@@ -4,10 +4,10 @@
 > Update the portfolio using the details below. Follow the layout, section formats, colours, motion, and accessibility rules in AGENTS.md. Do not invent information. Details: [paste details]
 
 ## Add an experience
-> Add this experience to the Experience timeline. Match the current role format and writing style (short overview, 3 highlights, tags, More details), and add a diagram for it to DIAGRAMS in script.js. Follow the accuracy rules in AGENTS.md. Do not change the design. Details: [paste details]
+> Add this experience to the right group in Experience as a compact bar. Match the current format and writing style (topic as the name, role below, dates, then a dialog with a short overview, 3 to 5 highlights, tags, and more details), and add a diagram for it to DIAGRAMS in script.js. Follow the accuracy rules in AGENTS.md. Do not change the design. Details: [paste details]
 
 ## Add a project
-> Add this project to Selected Work as a new bar in the right category, with a name, one-line pitch, and up to 3 tech tags, and update the category count. Put the role, problem, features, flow, testing, my contributions, and full tech list in its .project-detail for the dialog. Add a diagram for it to DIAGRAMS in script.js. Follow the accuracy rules in AGENTS.md. Do not invent a repository or demo link. Details: [paste details]
+> Add this project to Selected Work as a new bar in the right category, with a name, one-line pitch, and up to 3 tech tags, and update the category count. Put the role, problem, features, flow, testing, my contributions, and full tech list in its .bar-detail for the dialog. Add a diagram for it to DIAGRAMS in script.js. Follow the accuracy rules in AGENTS.md. Do not invent a repository or demo link. Details: [paste details]
 
 ## Add a section
 > Add a Certifications section between Education and Contact. Make it its own view as described in AGENTS.md: add a plain text sidebar link, a line in the view rules in styles.css, a pager, and a diagram in DIAGRAMS, and update the neighbouring pagers. Use the existing section, section-head, column, and reveal styles. Details: [paste details]

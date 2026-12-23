@@ -92,7 +92,7 @@ panel.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (!header.contains(event.target)) setMenu(false);
 });
-/* Esc closes the menu first, then the site notice. The project dialog handles its own Esc. */
+/* Esc closes the menu first, then the site notice. The details dialog handles its own Esc. */
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (panel.classList.contains("is-open")) {
@@ -367,7 +367,7 @@ document.fonts?.ready.then(moveIndicator);
    A simple flow lists its "steps" as [label, note]. Use "|" in a note for a second line.
    A custom diagram lists "nodes" as [x, y, type, label, note, side] and "edges" as [from, to, seconds, tone, shape].
    Add seconds to an edge to send a data dot along it, and "warm" to make that dot amber.
-   "chain" is the short version used on narrow screens. Projects do not need one.
+   "chain" is the short version used on narrow screens. Only sections need one, not bars.
    Coordinates are in a 240 by 440 box. CSS runs the animation, shows it static for reduced motion,
    and pauses it when the tab is hidden or the diagram is off screen. */
 const DIAGRAMS = {
@@ -407,30 +407,25 @@ const DIAGRAMS = {
   worldbank: {
     caption: "World Bank data pipeline",
     steps: [["World Bank API, source data"], ["Inspect raw records"], ["Standardize codes, labels"], ["Reshape wide to long"], ["Country-year observations"], ["Validate mappings"], ["Analysis-ready tables"]],
-    chain: ["World Bank API", "Standardize", "Validate", "Tables"],
   },
   tutor: {
     caption: "Student tutoring",
     steps: [["Student question"], ["Break into manageable steps"], ["Troubleshoot mistakes"], ["Adapt the explanation"], ["Constructive feedback"], ["Independent problem-solving"]],
-    chain: ["Question", "Steps", "Feedback", "Independence"],
   },
   recall: {
     caption: "Product recall workflow",
     nodes: [[36, 56, "source", "Recall records"], [150, 56, "source", "Papers"], [36, 112, "step", "Extract, consolidate"], [36, 160, "step", "Standardize attributes"], [36, 208, "step", "Company, event histories"], [36, 256, "step", "Recall-experience measures"], [36, 304, "step", "Validate values"], [36, 352, "step", "Summarize, visualize"], [36, 400, "store", "Figures, tables, manuscript"]],
     edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5], [5, 6, 7, "warm"], [6, 7], [7, 8, 6]],
-    chain: ["Records", "Standardize", "Measures", "Manuscript"],
   },
   nonprofit: {
     caption: "Nonprofit research workflow",
     nodes: [[36, 56, "source", "Papers"], [150, 56, "source", "Surveys"], [36, 112, "step", "Extract variables"], [36, 164, "step", "Structured literature table"], [36, 216, "step", "Clean, validate"], [36, 272, "step", "TF-IDF, K-Means"], [150, 272, "step", "Regression", "reliability"], [36, 330, "step", "Compare framework"], [36, 375, "step", "Tables, figures"], [36, 420, "store", "Citations, manuscript"]],
     edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5, 7], [4, 6, 8, "warm"], [5, 7], [6, 7], [7, 8, 6], [8, 9]],
-    chain: ["Papers, surveys", "Text analysis", "Statistics", "Manuscript"],
   },
   saaf: {
     caption: "SAAF design and research",
     nodes: [[50, 52, "source", "Research requirements"], [50, 104, "step", "Figma prototypes"], [50, 156, "step", "Features, scenarios"], [50, 208, "step", "Expert evaluation", "five HCI experts"], [50, 268, "step", "Analyze ratings, themes"], [50, 320, "step", "Revise recommendations"], [50, 380, "store", "Research paper", "SeGAH 2026, first author"]],
     edges: [[0, 1, 6], [1, 2], [2, 3, 7], [3, 4], [4, 5, 6], [5, 6, 7, "warm"], [5, 1, 11, null, "loop"]],
-    chain: ["Prototypes", "Experts", "Analysis", "SeGAH 2026"],
   },
 
   /* Projects */
@@ -493,18 +488,15 @@ const DIAGRAMS = {
   maia: {
     caption: "MacEwan AI Alliance",
     steps: [["Executive team"], ["Direction, priorities"], ["Plan community activities"], ["AI learning initiatives", "AI, ML, emerging technologies"], ["Knowledge sharing"], ["Inclusive AI community"]],
-    chain: ["Executives", "Planning", "Initiatives", "Community"],
   },
   events: {
     caption: "Data Analytics Club events",
     nodes: [[50, 56, "source", "Executives"], [140, 56, "source", "Participants"], [50, 124, "step", "Plan, coordinate"], [50, 188, "step", "Speakers, workshops"], [50, 252, "step", "Schedule, setup, resources"], [50, 316, "step", "Clear communication"], [50, 392, "store", "Event delivery", "continuous improvement"]],
     edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5], [5, 6, 7, "warm"], [6, 2, 12, null, "loop"]],
-    chain: ["Planning", "Sessions", "Setup", "Delivery"],
   },
   badminton: {
     caption: "Badminton club volunteering",
     steps: [["Prepare space, equipment"], ["Weekly activities"], ["Event logistics"], ["Coordinate with organizers"], ["Inclusive student community"]],
-    chain: ["Equipment", "Activities", "Logistics", "Community"],
   },
 };
 
@@ -562,7 +554,7 @@ const drawFullDiagram = ({ caption, steps, nodes, edges, flow }) => {
   return `<svg viewBox="0 0 240 440" preserveAspectRatio="xMidYMin meet"><text class="diagram-caption" x="0" y="14">${caption}</text>${lines}${items.join("")}${dots}</svg>`;
 };
 
-const drawChainDiagram = ({ chain }, align = "xMaxYMin") => {
+const drawChainDiagram = ({ chain }) => {
   const WIDTH = 300;
   const INSET = 14;
   const gap = (WIDTH - INSET * 2) / (chain.length - 1);
@@ -575,7 +567,7 @@ const drawChainDiagram = ({ chain }, align = "xMaxYMin") => {
     const textX = index === 0 ? 2 : index === last ? WIDTH - 2 : node[0];
     return appearing(index, `${drawNode(node)}<text class="diagram-label" x="${textX}" y="36" text-anchor="${anchor}">${node[3]}</text>`);
   });
-  return `<svg viewBox="0 0 ${WIDTH} 46" preserveAspectRatio="${align} meet">${lines}${items.join("")}${dots}</svg>`;
+  return `<svg viewBox="0 0 ${WIDTH} 46" preserveAspectRatio="xMaxYMin meet">${lines}${items.join("")}${dots}</svg>`;
 };
 
 const sideDiagram = document.querySelector(".diagram--side");
@@ -601,15 +593,9 @@ const showDiagram = (id) => {
   if (id === currentDiagram) return;
   currentDiagram = id;
   swapDiagram(sideDiagram, drawFullDiagram(DIAGRAMS[id]));
-  /* Views with cards draw their chains inside the cards instead */
+  /* Narrow screens: bars are too slim for a chain, so their diagram shows in the dialog only */
   swapDiagram(bandDiagram, viewIds.includes(id) ? drawChainDiagram(DIAGRAMS[id]) : "");
 };
-
-/* Narrow screens have no room on the right, so each card carries its own short diagram. Project bars
-   are too slim for one: theirs shows in the dialog. */
-document.querySelectorAll(`${CARD}:not(.project-bar)`).forEach((card) => {
-  card.insertAdjacentHTML("afterbegin", `<div class="diagram diagram--card" aria-hidden="true">${drawChainDiagram(DIAGRAMS[card.dataset.diagram], "xMinYMin")}</div>`);
-});
 
 /* The active card decides the diagram. Scrolling, hovering, clicking, and keyboard focus can each
    change it, and whichever happened last wins. */
@@ -618,7 +604,7 @@ let lastScrollY = 0;
 let lastScrollAt = 0;
 let lastFocusAt = -Infinity;
 
-/* Scrolling and hovering can pass several slim project bars in a moment, so a card must stay the
+/* Scrolling and hovering can pass several slim bars in a moment, so a card must stay the
    nearest one briefly before the diagram changes. Clicks and keyboard focus change it at once. */
 const SETTLE_MS = 110;
 let settlingCard = null;
@@ -630,7 +616,7 @@ const settleOnCard = (card) => {
   settlingCard = card === activeCard ? null : card;
   if (!settlingCard) return;
   /* After a scroll the mouse may be resting on a bar. That bar looks hovered, so the diagram matches it. */
-  settleTimer = setTimeout(() => setActiveCard(document.querySelector(".project-bar:hover") || settlingCard), SETTLE_MS);
+  settleTimer = setTimeout(() => setActiveCard(document.querySelector(".bar-card:hover") || settlingCard), SETTLE_MS);
 };
 
 const setActiveCard = (card) => {
@@ -695,10 +681,10 @@ const diagramObserver = new IntersectionObserver((entries) => {
 });
 document.querySelectorAll(".diagram").forEach((host) => diagramObserver.observe(host));
 
-/* Project details: clicking a bar copies its hidden details into one shared dialog. The browser's
+/* Details dialog: clicking a bar copies its hidden details into one shared dialog. The browser's
    modal dialog makes the rest of the page inert, and Tab is kept inside it. The X button, Esc, or a
    click outside closes it, and focus returns to the button that opened it. */
-const modal = document.querySelector("#project-modal");
+const modal = document.querySelector("#detail-modal");
 const modalContent = modal.querySelector(".modal-content");
 const modalScroll = modal.querySelector(".modal-scroll");
 const modalBadge = modal.querySelector(".modal-badge");
@@ -719,11 +705,11 @@ const holdLayout = () => {
   root.style.setProperty("--scrollbar-offset", `${window.innerWidth - document.body.getBoundingClientRect().width}px`);
 };
 
-const openProject = (bar, opener) => {
+const openDetails = (bar, opener) => {
   modalOpener = opener;
-  modal.querySelector("#project-modal-title").textContent = bar.querySelector("h4").textContent;
+  modal.querySelector("#detail-modal-title").textContent = bar.querySelector("h4").textContent;
   modalBadge.hidden = !bar.querySelector(".award-badge");
-  modalContent.replaceChildren(bar.querySelector(".project-detail").cloneNode(true));
+  modalContent.replaceChildren(bar.querySelector(".bar-detail").cloneNode(true));
   const host = modalContent.querySelector(".diagram--modal");
   host.innerHTML = drawFullDiagram(DIAGRAMS[bar.dataset.diagram]);
   host.firstElementChild.classList.add("is-entering");
@@ -734,7 +720,7 @@ const openProject = (bar, opener) => {
   modalScroll.scrollTop = 0;
 };
 
-const closeProject = () => {
+const closeDetails = () => {
   if (!modal.open || modal.classList.contains("is-closing")) return;
   if (reduceMotion) {
     modal.close();
@@ -746,20 +732,20 @@ const closeProject = () => {
 
 document.querySelectorAll(".bar-open").forEach((button) => {
   button.hidden = false;
-  button.addEventListener("click", () => openProject(button.closest(".project-bar"), button));
+  button.addEventListener("click", () => openDetails(button.closest(".bar-card"), button));
 });
-modal.querySelector(".modal-close").addEventListener("click", closeProject);
+modal.querySelector(".modal-close").addEventListener("click", closeDetails);
 /* Esc: play the closing fade first. A second Esc closes it straight away. */
 modal.addEventListener("cancel", (event) => {
   event.preventDefault();
-  closeProject();
+  closeDetails();
 });
 /* The backdrop counts as the dialog itself. Dragging a text selection out of the panel must not close it. */
 modal.addEventListener("pointerdown", (event) => {
   pressStartedOutside = event.target === modal;
 });
 modal.addEventListener("click", (event) => {
-  if (event.target === modal && pressStartedOutside) closeProject();
+  if (event.target === modal && pressStartedOutside) closeDetails();
 });
 modal.addEventListener("keydown", (event) => {
   if (event.key !== "Tab") return;

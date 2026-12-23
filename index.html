@@ -21,9 +21,9 @@
   <meta property="og:image:alt" content="Vedsai Vangapandu, AI and Software Developer">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 
   <!-- Runs before the first paint so the saved theme and the right view never flash -->
   <script>
@@ -139,158 +139,219 @@
         </div>
       </section>
 
-            <!-- EXPERIENCE -->
-      <section class="section" id="experience" aria-labelledby="experience-title">
+      <!-- EXPERIENCE -->
+      <section class="section section--compact" id="experience" aria-labelledby="experience-title">
         <div class="column">
           <header class="section-head reveal">
             <h2 id="experience-title">Experience</h2>
             <p class="section-sub">I build Python automation, machine learning, and data workflows in research roles, and also design HCI prototypes and tutor students in technical coursework.</p>
           </header>
-          <ol class="timeline">
-            <li class="timeline-item reveal">
-              <p class="timeline-date">Feb 2026 – Present</p>
-              <article class="role" data-diagram="worldbank">
-                <div class="role-head">
+          <div class="bar-list bar-list--compact">
+            <section class="bar-group" aria-labelledby="group-research">
+              <header class="bar-group-head reveal">
+                <h3 id="group-research">Current research</h3>
+              </header>
+              <article class="bar-card reveal" data-diagram="worldbank">
+                <div class="bar-row bar-row--role">
                   <span class="org-logo" aria-hidden="true"></span>
-                  <div class="role-heading">
-                    <h3 class="role-title">Research Assistant</h3>
-                    <p class="role-org">MacEwan University</p>
-                    <p class="role-project">World Bank Economic &amp; Governance Data Research</p>
+                  <div class="bar-title">
+                    <h4>World Bank Economic and Governance Data</h4>
                   </div>
+                  <button class="bar-open" type="button" aria-label="View details: World Bank Economic and Governance Data" hidden></button>
+                  <p class="bar-pitch">Research Assistant · Python data workflow</p>
+                  <p class="bar-dates">Feb 2026 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <p class="role-summary">I build Python workflows that turn fragmented international economic and governance data into organized, analysis-ready datasets for cross-country research.</p>
-                <ul class="impact">
-                  <li>Transformed <strong>7,700+ raw governance records</strong> into <strong>5,350 analysis-ready country-year observations</strong> across <strong>six governance dimensions</strong>.</li>
-                  <li>Separately restructured Global Economic Prospects data covering <strong>161 economies</strong> across <strong>five years (2023–2027)</strong> for cross-country GDP growth analysis.</li>
-                  <li>Checked mappings and structure with <strong>5,350+ spreadsheet lookups</strong>, alongside reviews in Python and OpenPyXL.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>World Bank API</li><li>OpenPyXL</li><li>Excel</li><li>Data validation</li></ul>
-                <details class="more-details">
-                  <summary>More details</summary>
-                  <ul>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I build Python workflows that turn fragmented international economic and governance data into organized, analysis-ready datasets for cross-country research.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Research Assistant</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Feb 2026 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Transformed <strong>7,700+ raw governance records</strong> into <strong>5,350 analysis-ready country-year observations</strong> across <strong>six governance dimensions</strong>.</li>
+                      <li>Separately restructured Global Economic Prospects data covering <strong>161 economies</strong> across <strong>five years (2023–2027)</strong> for cross-country GDP growth analysis.</li>
+                      <li>Checked mappings and structure with <strong>5,350+ spreadsheet lookups</strong>, alongside reviews in Python and OpenPyXL.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Tools and methods</h5>
+                  <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>World Bank API</li><li>OpenPyXL</li><li>Excel</li><li>Data validation</li></ul>
+                  <h5>More details</h5>
+                  <ul class="impact">
                     <li><strong>Data collection:</strong> retrieved development, economic, and governance data with Python and the World Bank Indicators API, supporting repeatable acquisition instead of one-off manual downloads.</li>
                     <li><strong>Governance dimensions:</strong> control of corruption, government effectiveness, political stability, regulatory quality, rule of law, and voice and accountability.</li>
                     <li><strong>Restructuring:</strong> standardized country codes, variable names, and country-year keys, reshaped wide layouts into long form, handled missing or inconsistent entries, and preserved essential metadata.</li>
                     <li><strong>Reliability:</strong> debugged scripts, resolved API integration and data-format issues, and maintained reusable data-processing approaches.</li>
                   </ul>
-                </details>
-              </article>
-            </li>
-            <li class="timeline-item reveal">
-              <p class="timeline-date">Jan 2026 – Present</p>
-              <article class="role" data-diagram="tutor">
-                <div class="role-head">
-                  <span class="org-logo" aria-hidden="true"></span>
-                  <div class="role-heading">
-                    <h3 class="role-title">Student Tutor</h3>
-                    <p class="role-org">kihêw waciston Indigenous Centre, MacEwan University</p>
-                  </div>
                 </div>
-                <p class="role-summary">I provide individualized academic support in technical and quantitative subjects, focusing on clear explanations and practical problem-solving.</p>
-                <ul class="impact">
-                  <li>Give <strong>one-on-one support</strong> in technical and quantitative coursework, breaking difficult concepts into manageable steps.</li>
-                  <li>Help students identify and troubleshoot mistakes while building their own problem-solving strategies.</li>
-                  <li>Adapt explanations to each student's knowledge level, give constructive feedback, and collaborate with university staff and other tutors.</li>
-                </ul>
-                <ul class="tags" aria-label="Skills used"><li>Technical communication</li><li>Problem-solving</li><li>Troubleshooting</li><li>Academic coaching</li></ul>
-                <details class="more-details">
-                  <summary>More details</summary>
-                  <ul>
-                    <li>Support analytical coursework and the use of digital learning tools.</li>
-                    <li>Help students organize tasks and learning materials.</li>
-                    <li>Balance tutoring responsibilities with multiple academic priorities.</li>
-                  </ul>
-                </details>
               </article>
-            </li>
-            <li class="timeline-item reveal">
-              <p class="timeline-date">Nov 2025 – Present</p>
-              <article class="role" data-diagram="recall">
-                <div class="role-head">
+              <article class="bar-card reveal" data-diagram="recall">
+                <div class="bar-row bar-row--role">
                   <span class="org-logo" aria-hidden="true"></span>
-                  <div class="role-heading">
-                    <h3 class="role-title">Research Assistant</h3>
-                    <p class="role-org">MacEwan University</p>
-                    <p class="role-project">Product Recall &amp; Consumer Safety Research</p>
+                  <div class="bar-title">
+                    <h4>Product Recall and Consumer Safety</h4>
                   </div>
+                  <button class="bar-open" type="button" aria-label="View details: Product Recall and Consumer Safety" hidden></button>
+                  <p class="bar-pitch">Research Assistant · Data and literature review</p>
+                  <p class="bar-dates">Nov 2025 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <p class="role-summary">I prepare large recall datasets and multidisciplinary literature to support evidence-based research on product safety and organizational learning.</p>
-                <ul class="impact">
-                  <li>Standardized <strong>9,793 U.S. CPSC recall records</strong> across <strong>82 variables</strong> using Python, Pandas, OpenPyXL, and Excel.</li>
-                  <li>Automated longitudinal calculations across approximately <strong>9,700 records</strong> and developed <strong>four reusable measures</strong> of company recall experience.</li>
-                  <li>Supported a structured review of <strong>442 studies (1975–2026)</strong> and co-developed a <strong>six-stage</strong> Product Recall Process Framework with the research team.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>Pandas</li><li>OpenPyXL</li><li>Excel</li><li>PyMuPDF</li><li>pdfplumber</li><li>Power BI</li><li>Tableau</li><li>Plotly</li></ul>
-                <details class="more-details">
-                  <summary>More details</summary>
-                  <ul>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I prepare large recall datasets and multidisciplinary literature to support evidence-based research on product safety and organizational learning.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Research Assistant</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Nov 2025 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Standardized <strong>9,793 U.S. CPSC recall records</strong> across <strong>82 variables</strong> using Python, Pandas, OpenPyXL, and Excel.</li>
+                      <li>Automated longitudinal calculations across approximately <strong>9,700 records</strong> and developed <strong>four reusable measures</strong> of company recall experience.</li>
+                      <li>Supported a structured review of <strong>442 studies (1975–2026)</strong> and co-developed a <strong>six-stage</strong> Product Recall Process Framework with the research team.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Tools and methods</h5>
+                  <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>Pandas</li><li>OpenPyXL</li><li>Excel</li><li>PyMuPDF</li><li>pdfplumber</li><li>Power BI</li><li>Tableau</li><li>Plotly</li></ul>
+                  <h5>More details</h5>
+                  <ul class="impact">
                     <li><strong>Recorded dimensions:</strong> company, defect, hazard, remedy, manufacturing country, recall party, complexity, and ambiguity.</li>
                     <li><strong>Recall-experience measures:</strong> cumulative, ten-year rolling weighted, square-root discounted, and squared discounted experience.</li>
                     <li><strong>Literature:</strong> organized findings from marketing, operations, supply chain management, finance, governance, public health, and crisis communication.</li>
                     <li><strong>Automation:</strong> built repeatable workflows for PDFs, citations, and research materials with PyMuPDF, pdfplumber, and other Python tools.</li>
                     <li><strong>Reporting:</strong> produced or supported visualizations in Power BI, Tableau, and Plotly, and supported manuscript preparation, reference management, and documentation.</li>
                   </ul>
-                </details>
-              </article>
-            </li>
-            <li class="timeline-item reveal">
-              <p class="timeline-date">Apr 2026 – Aug 2026</p>
-              <article class="role" data-diagram="nonprofit">
-                <div class="role-head">
-                  <span class="org-logo" aria-hidden="true"></span>
-                  <div class="role-heading">
-                    <h3 class="role-title">Research Assistant</h3>
-                    <p class="role-org">MacEwan University</p>
-                    <p class="role-project">Organizational Purpose &amp; Nonprofit Performance Research</p>
-                  </div>
                 </div>
-                <p class="role-summary">I helped investigate how organizational purpose relates to nonprofit performance, combining structured literature review, survey statistics, and Python text analysis.</p>
-                <ul class="impact">
-                  <li>Reviewed <strong>170+ academic studies</strong>, capturing approximately <strong>40 variables per source</strong> in a structured literature dataset.</li>
-                  <li>Applied regression and reliability analysis to survey data from <strong>22 nonprofit organizations</strong>, with <strong>TF-IDF</strong> and <strong>K-Means clustering</strong> for exploratory text analysis.</li>
-                  <li>Contributed to an <strong>eight-criterion</strong> purpose-effectiveness framework and an approximately <strong>12,000-word manuscript</strong>, validating <strong>150+ citations</strong>.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>TF-IDF</li><li>K-Means</li><li>Matplotlib</li><li>python-docx</li></ul>
-                <details class="more-details">
-                  <summary>More details</summary>
-                  <ul>
+              </article>
+            </section>
+            <section class="bar-group" aria-labelledby="group-teaching">
+              <header class="bar-group-head reveal">
+                <h3 id="group-teaching">Teaching and tutoring</h3>
+              </header>
+              <article class="bar-card reveal" data-diagram="tutor">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>kihêw waciston Indigenous Centre</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: kihêw waciston Indigenous Centre" hidden></button>
+                  <p class="bar-pitch">Student Tutor</p>
+                  <p class="bar-dates">Jan 2026 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I provide individualized academic support in technical and quantitative subjects, focusing on clear explanations and practical problem-solving.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Student Tutor</dd></div>
+                    <div><dt>Where</dt><dd>kihêw waciston Indigenous Centre, MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Jan 2026 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Give <strong>one-on-one support</strong> in technical and quantitative coursework, breaking difficult concepts into manageable steps.</li>
+                      <li>Help students identify and troubleshoot mistakes while building their own problem-solving strategies.</li>
+                      <li>Adapt explanations to each student's knowledge level, give constructive feedback, and collaborate with university staff and other tutors.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Tools and methods</h5>
+                  <ul class="tags" aria-label="Tools and methods"><li>Technical communication</li><li>Problem-solving</li><li>Troubleshooting</li><li>Academic coaching</li></ul>
+                  <h5>More details</h5>
+                  <ul class="impact">
+                    <li>Support analytical coursework and the use of digital learning tools.</li>
+                    <li>Help students organize tasks and learning materials.</li>
+                    <li>Balance tutoring responsibilities with multiple academic priorities.</li>
+                  </ul>
+                </div>
+              </article>
+            </section>
+            <section class="bar-group" aria-labelledby="group-completed">
+              <header class="bar-group-head reveal">
+                <h3 id="group-completed">Completed research</h3>
+              </header>
+              <article class="bar-card reveal" data-diagram="nonprofit">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>Organizational Purpose and Nonprofit Performance</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: Organizational Purpose and Nonprofit Performance" hidden></button>
+                  <p class="bar-pitch">Research Assistant · Text analysis and statistics</p>
+                  <p class="bar-dates">Apr 2026 – Aug 2026</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I helped investigate how organizational purpose relates to nonprofit performance, combining structured literature review, survey statistics, and Python text analysis.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Research Assistant</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Apr 2026 – Aug 2026</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Reviewed <strong>170+ academic studies</strong>, capturing approximately <strong>40 variables per source</strong> in a structured literature dataset.</li>
+                      <li>Applied regression and reliability analysis to survey data from <strong>22 nonprofit organizations</strong>, with <strong>TF-IDF</strong> and <strong>K-Means clustering</strong> for exploratory text analysis.</li>
+                      <li>Contributed to an <strong>eight-criterion</strong> purpose-effectiveness framework and an approximately <strong>12,000-word manuscript</strong>, validating <strong>150+ citations</strong>.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Tools and methods</h5>
+                  <ul class="tags" aria-label="Tools and methods"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>TF-IDF</li><li>K-Means</li><li>Matplotlib</li><li>python-docx</li></ul>
+                  <h5>More details</h5>
+                  <ul class="impact">
                     <li><strong>Framework:</strong> compared alternate eight- and nine-criterion thematic interpretations, using clustering output as a comparison with the developing framework rather than as an autonomous finding.</li>
                     <li><strong>Automation:</strong> created reproducible workflows for data extraction, cleaning, analysis, and research materials using Pandas, NumPy, OpenPyXL, Excel, Matplotlib, and python-docx.</li>
                     <li><strong>Research materials:</strong> supported the manuscript's tables, figures, datasets, and documentation.</li>
                   </ul>
-                </details>
-              </article>
-            </li>
-            <li class="timeline-item reveal">
-              <p class="timeline-date">Sep 2025 – Jul 2026</p>
-              <article class="role" data-diagram="saaf">
-                <div class="role-head">
-                  <span class="org-logo" aria-hidden="true"></span>
-                  <div class="role-heading">
-                    <h3 class="role-title">Research Assistant &amp; Product Designer</h3>
-                    <p class="role-org">MacEwan University</p>
-                    <p class="role-project">SAAF HCI Research</p>
-                  </div>
                 </div>
-                <p class="role-summary">I worked on SAAF, a research-focused persuasive application concept for environmental civic engagement in Saudi Arabia, across interface design and expert evaluation.</p>
-                <ul class="impact">
-                  <li>Built low- and high-fidelity interactive <strong>Figma prototypes</strong>, translating research objectives and user requirements into screen flows.</li>
-                  <li>Evaluated <strong>eight persuasive design features</strong> with <strong>five HCI experts</strong>, using scenario-based review, <strong>five-point Likert</strong> surveys, and qualitative feedback.</li>
-                  <li><strong>First-authored</strong> a research paper accepted for <strong>SeGAH 2026</strong>.</li>
-                </ul>
-                <ul class="tags" aria-label="Tools and methods"><li>Figma</li><li>Prototyping</li><li>Heuristic evaluation</li><li>Mixed methods</li><li>HCI</li></ul>
-                <details class="more-details">
-                  <summary>More details</summary>
-                  <ul>
+              </article>
+              <article class="bar-card reveal" data-diagram="saaf">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>SAAF Civic Engagement App</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: SAAF Civic Engagement App" hidden></button>
+                  <p class="bar-pitch">Research Assistant and Product Designer</p>
+                  <p class="bar-dates">Sep 2025 – Jul 2026</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I worked on SAAF, a research-focused persuasive application concept for environmental civic engagement in Saudi Arabia, across interface design and expert evaluation.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Research Assistant and Product Designer</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Sep 2025 – Jul 2026</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Built low- and high-fidelity interactive <strong>Figma prototypes</strong>, translating research objectives and user requirements into screen flows.</li>
+                      <li>Evaluated <strong>eight persuasive design features</strong> with <strong>five HCI experts</strong>, using scenario-based review, <strong>five-point Likert</strong> surveys, and qualitative feedback.</li>
+                      <li><strong>First-authored</strong> a research paper accepted for <strong>SeGAH 2026</strong>.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>Tools and methods</h5>
+                  <ul class="tags" aria-label="Tools and methods"><li>Figma</li><li>Prototyping</li><li>Heuristic evaluation</li><li>Mixed methods</li><li>HCI</li></ul>
+                  <h5>More details</h5>
+                  <ul class="impact">
                     <li><strong>Evaluation focus:</strong> persuasiveness, interface clarity, usability, privacy, transparency, and user trust.</li>
                     <li><strong>Analysis:</strong> descriptive statistics, one-sample t-tests, comparative analysis, and thematic analysis of qualitative feedback.</li>
                     <li><strong>Recommendations:</strong> translated expert feedback into UX recommendations on usability, navigation, transparency, and engagement, including privacy controls and transparent scoring.</li>
                     <li><strong>Paper:</strong> “Heuristic Evaluation of SAAF: A Persuasive System for Environmental Civic Engagement in Saudi Arabia.”</li>
                   </ul>
-                </details>
+                </div>
               </article>
-            </li>
-          </ol>
+            </section>
+          </div>
           <nav class="view-pager" aria-label="Previous and next section">
             <a class="pager-link pager-prev" href="#about" aria-label="Previous: About">← Previous</a>
             <a class="pager-link pager-next" href="#projects">Next: Projects →</a>
@@ -298,20 +359,20 @@
         </div>
       </section>
 
-      <!-- PROJECTS: slim bars grouped by category. Clicking a bar copies its .project-detail into the dialog at the end of this file. Without JavaScript the details simply show under the bar. Update the count beside a category heading when you add a project. -->
+      <!-- PROJECTS: slim bars grouped by category. Clicking a bar copies its .bar-detail into the dialog at the end of this file. Without JavaScript the details simply show under the bar. Update the count beside a category heading when you add a project. -->
       <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="column">
           <header class="section-head reveal">
             <h2 id="projects-title">Selected work</h2>
             <p class="section-sub">Software built from requirements through testing.</p>
           </header>
-          <div class="project-list">
-            <section class="project-group" aria-labelledby="group-software">
-              <header class="project-group-head reveal">
+          <div class="bar-list">
+            <section class="bar-group" aria-labelledby="group-software">
+              <header class="bar-group-head reveal">
                 <h3 id="group-software">Software Engineering</h3>
-                <p class="project-count">5 projects</p>
+                <p class="bar-count">5 projects</p>
               </header>
-              <article class="project-bar reveal" data-diagram="offshoot">
+              <article class="bar-card reveal" data-diagram="offshoot">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>Offshoot</h4>
@@ -325,7 +386,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">AI-assisted COBOL to C# modernization that proves every rewrite behaves identically.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the full implementation blueprint (requirements, architecture, data model, API contract, security rules, test plan), directed AI-assisted implementation across seven runs with strict acceptance criteria, made 55 recorded architecture decisions, found and fixed production bugs, and deployed it (Render + Neon).</dd></div>
@@ -436,7 +497,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="iknow">
+              <article class="bar-card reveal" data-diagram="iknow">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>IknowServiceAI</h4>
@@ -450,7 +511,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">An AI-assisted IT service desk where the AI drafts cited answers and people approve sensitive ones.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the product blueprint and requirements, designed the architecture, directed AI-assisted implementation, tested every user journey, and deployed it (Render + Neon).</dd></div>
@@ -550,7 +611,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="claimwillow">
+              <article class="bar-card reveal" data-diagram="claimwillow">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>ClaimWillow</h4>
@@ -564,7 +625,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">A home-contents insurance claims workflow with explainable rule checks, an audit trail, and automated testing.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: designed the architecture and full specification, directed AI-assisted implementation, reviewed and tested the code, and deployed it to production (Render + Neon).</dd></div>
@@ -660,7 +721,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="duck">
+              <article class="bar-card reveal" data-diagram="duck">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>Duck Duck Defer</h4>
@@ -671,7 +732,7 @@
                   <ul class="tech bar-tech" aria-label="Main technologies"><li>Kotlin</li><li>Firebase</li><li>Gemini API</li></ul>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">An AI-integrated Android app that manages deferred university exams for students, faculty, and administrators.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Frontend Software Developer / Business Analyst</dd></div>
@@ -718,7 +779,7 @@
                   <ul class="tech" aria-label="Full tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Node.js</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>Cloud Functions</li><li>Cloud Storage</li><li>Cloud Messaging</li><li>Gemini API</li><li>REST APIs</li><li>Android Studio</li><li>Gradle</li><li>Git/GitHub</li><li>JUnit</li><li>AndroidX Testing</li><li>ArchUnit</li></ul>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="movie">
+              <article class="bar-card reveal" data-diagram="movie">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>Movie Rental Database Management System</h4>
@@ -728,7 +789,7 @@
                   <ul class="tech bar-tech" aria-label="Main technologies"><li>C#</li><li>.NET</li><li>SQL</li></ul>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">A C#/.NET Windows Forms application backed by a relational SQL database for rentals, inventory, and reporting.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Database design, SQL queries, C#/.NET integration, and testing</dd></div>
@@ -765,12 +826,12 @@
                 </div>
               </article>
             </section>
-            <section class="project-group" aria-labelledby="group-hse">
-              <header class="project-group-head reveal">
+            <section class="bar-group" aria-labelledby="group-hse">
+              <header class="bar-group-head reveal">
                 <h3 id="group-hse">Health, Safety &amp; Environment (HSE)</h3>
-                <p class="project-count">2 projects</p>
+                <p class="bar-count">2 projects</p>
               </header>
-              <article class="project-bar reveal" data-diagram="safesite">
+              <article class="bar-card reveal" data-diagram="safesite">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>SafeSite</h4>
@@ -784,7 +845,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">Construction safety findings, followed from report to independently verified closure.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the product specification, designed the architecture, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Neon).</dd></div>
@@ -869,7 +930,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="safetypulse">
+              <article class="bar-card reveal" data-diagram="safetypulse">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>SafetyPulse</h4>
@@ -883,7 +944,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">An HSE program workspace that links procedures, committee decisions and actions to the evidence behind them.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the product specification, designed the architecture, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Neon).</dd></div>
@@ -971,12 +1032,12 @@
                 </div>
               </article>
             </section>
-            <section class="project-group" aria-labelledby="group-construction">
-              <header class="project-group-head reveal">
+            <section class="bar-group" aria-labelledby="group-construction">
+              <header class="bar-group-head reveal">
                 <h3 id="group-construction">Construction</h3>
-                <p class="project-count">2 projects</p>
+                <p class="bar-count">2 projects</p>
               </header>
-              <article class="project-bar reveal" data-diagram="siteroof">
+              <article class="bar-card reveal" data-diagram="siteroof">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>SiteRoof</h4>
@@ -990,7 +1051,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">Construction operations in one place: projects, work orders, site progress and material approvals.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the project specification, designed the architecture and data model, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Azure SQL).</dd></div>
@@ -1074,7 +1135,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="docroof">
+              <article class="bar-card reveal" data-diagram="docroof">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>DocRoof</h4>
@@ -1088,7 +1149,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">Construction document control where every drawing, RFI and revision stays traceable.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the project specification, designed the architecture and data model, directed AI-assisted implementation, tested the workflows, and deployed it (Render + Azure SQL).</dd></div>
@@ -1174,12 +1235,12 @@
                 </div>
               </article>
             </section>
-            <section class="project-group" aria-labelledby="group-games">
-              <header class="project-group-head reveal">
+            <section class="bar-group" aria-labelledby="group-games">
+              <header class="bar-group-head reveal">
                 <h3 id="group-games">Game Development</h3>
-                <p class="project-count">2 projects</p>
+                <p class="bar-count">2 projects</p>
               </header>
-              <article class="project-bar reveal" data-diagram="ghoat">
+              <article class="bar-card reveal" data-diagram="ghoat">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>GHOAT</h4>
@@ -1193,7 +1254,7 @@
                   </div>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">A 2D stealth-action heist platformer about a goat robbing banks to save the family farm.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Built the dialogue system, guard AI, redesigned interface, audio, gamepad support, art, and game feel.</dd></div>
@@ -1288,7 +1349,7 @@
                   </dl>
                 </div>
               </article>
-              <article class="project-bar reveal" data-diagram="tower">
+              <article class="bar-card reveal" data-diagram="tower">
                 <div class="bar-row">
                   <div class="bar-title">
                     <h4>Tower of Finance</h4>
@@ -1298,7 +1359,7 @@
                   <ul class="tech bar-tech" aria-label="Main technologies"><li>C#</li><li>Unity</li></ul>
                   <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <div class="project-detail">
+                <div class="bar-detail">
                   <p class="detail-pitch">A Unity tower-defense game that combines gameplay with financial-literacy quizzes and progression.</p>
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Gameplay systems, program logic, and interface components</dd></div>
@@ -1380,82 +1441,125 @@
         </div>
       </section>
 
-            <!-- ORGANIZATIONS -->
-      <section class="section" id="organizations" aria-labelledby="organizations-title">
+      <!-- ORGANIZATIONS -->
+      <section class="section section--compact" id="organizations" aria-labelledby="organizations-title">
         <div class="column">
           <header class="section-head reveal">
             <h2 id="organizations-title">Organizations</h2>
           </header>
-          <div class="roles">
-            <article class="role reveal" data-diagram="maia">
-              <div class="role-head">
-                <span class="org-logo" aria-hidden="true"></span>
-                <div class="role-heading">
-                  <h3 class="role-title">Vice President</h3>
-                  <p class="role-org">MacEwan AI Alliance (MAIA), MacEwan University</p>
+          <div class="bar-list bar-list--compact">
+            <section class="bar-group" aria-labelledby="group-leadership">
+              <header class="bar-group-head reveal">
+                <h3 id="group-leadership">Leadership</h3>
+              </header>
+              <article class="bar-card reveal" data-diagram="maia">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>MacEwan AI Alliance (MAIA)</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: MacEwan AI Alliance (MAIA)" hidden></button>
+                  <p class="bar-pitch">Vice President</p>
+                  <p class="bar-dates">Sep 2026 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <p class="role-dates">Sep 2026 – Present</p>
-              </div>
-              <p class="role-summary">I work with the club's executive leadership to support student initiatives in artificial intelligence, machine learning, and emerging technologies.</p>
-              <ul class="impact">
-                <li>Work with other executives on the direction and priorities of student-led AI initiatives.</li>
-                <li>Contribute to planning and coordinating community activities focused on learning about and exploring AI.</li>
-                <li>Promote student engagement, accessible technical learning, and knowledge sharing in an inclusive AI-focused community.</li>
-              </ul>
-              <details class="more-details">
-                <summary>More details</summary>
-                <ul>
-                  <li>Support cross-functional cooperation and communication among club leadership and participants.</li>
-                  <li>Help align proposed initiatives with the group's educational mission.</li>
-                </ul>
-              </details>
-            </article>
-            <article class="role reveal" data-diagram="events">
-              <div class="role-head">
-                <span class="org-logo" aria-hidden="true"></span>
-                <div class="role-heading">
-                  <h3 class="role-title">Director of Events</h3>
-                  <p class="role-org">MacEwan Data Analytics Club, MacEwan University</p>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I work with the club's executive leadership to support student initiatives in artificial intelligence, machine learning, and emerging technologies.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Vice President</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Sep 2026 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Work with other executives on the direction and priorities of student-led AI initiatives.</li>
+                      <li>Contribute to planning and coordinating community activities focused on learning about and exploring AI.</li>
+                      <li>Promote student engagement, accessible technical learning, and knowledge sharing in an inclusive AI-focused community.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>More details</h5>
+                  <ul class="impact">
+                    <li>Support cross-functional cooperation and communication among club leadership and participants.</li>
+                    <li>Help align proposed initiatives with the group's educational mission.</li>
+                  </ul>
                 </div>
-                <p class="role-dates">Oct 2025 – Present</p>
-              </div>
-              <p class="role-summary">I help coordinate club activities that support learning, collaboration, and student engagement in data and analytics.</p>
-              <ul class="impact">
-                <li>Coordinate planning and logistics for club events, supporting speaker sessions, technical workshops, and project activities.</li>
-                <li>Work with executives, students, and external participants on schedules, technical setup, materials, and resources.</li>
-                <li>Handle event-delivery challenges and shifting priorities, using Agile-inspired coordination where helpful.</li>
-              </ul>
-              <details class="more-details">
-                <summary>More details</summary>
-                <ul>
-                  <li>Support clear communication before and during activities.</li>
-                  <li>Contribute to collaborative planning, knowledge sharing, and continuous improvement within the club.</li>
-                </ul>
-              </details>
-            </article>
-            <article class="role reveal" data-diagram="badminton">
-              <div class="role-head">
-                <span class="org-logo" aria-hidden="true"></span>
-                <div class="role-heading">
-                  <h3 class="role-title">Student Volunteer</h3>
-                  <p class="role-org">MacEwan International Badminton Club</p>
+              </article>
+              <article class="bar-card reveal" data-diagram="events">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>MacEwan Data Analytics Club</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: MacEwan Data Analytics Club" hidden></button>
+                  <p class="bar-pitch">Director of Events</p>
+                  <p class="bar-dates">Oct 2025 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </div>
-                <p class="role-dates">Jan 2026 – Present</p>
-              </div>
-              <p class="role-summary">I help support recreational student activities and contribute to a welcoming campus community.</p>
-              <ul class="impact">
-                <li>Help prepare spaces and equipment for recurring club activities.</li>
-                <li>Support weekly operations, event logistics, and coordination among club participants.</li>
-                <li>Work with volunteers and organizers to keep events running smoothly and adapt to small operational problems.</li>
-              </ul>
-              <details class="more-details">
-                <summary>More details</summary>
-                <ul>
-                  <li>Support participation and student engagement.</li>
-                  <li>Help maintain an organized and inclusive experience for members.</li>
-                </ul>
-              </details>
-            </article>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I help coordinate club activities that support learning, collaboration, and student engagement in data and analytics.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Director of Events</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Oct 2025 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Coordinate planning and logistics for club events, supporting speaker sessions, technical workshops, and project activities.</li>
+                      <li>Work with executives, students, and external participants on schedules, technical setup, materials, and resources.</li>
+                      <li>Handle event-delivery challenges and shifting priorities, using Agile-inspired coordination where helpful.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>More details</h5>
+                  <ul class="impact">
+                    <li>Support clear communication before and during activities.</li>
+                    <li>Contribute to collaborative planning, knowledge sharing, and continuous improvement within the club.</li>
+                  </ul>
+                </div>
+              </article>
+            </section>
+            <section class="bar-group" aria-labelledby="group-volunteering">
+              <header class="bar-group-head reveal">
+                <h3 id="group-volunteering">Volunteering</h3>
+              </header>
+              <article class="bar-card reveal" data-diagram="badminton">
+                <div class="bar-row bar-row--role">
+                  <span class="org-logo" aria-hidden="true"></span>
+                  <div class="bar-title">
+                    <h4>MacEwan International Badminton Club</h4>
+                  </div>
+                  <button class="bar-open" type="button" aria-label="View details: MacEwan International Badminton Club" hidden></button>
+                  <p class="bar-pitch">Student Volunteer</p>
+                  <p class="bar-dates">Jan 2026 – Present</p>
+                  <svg class="bar-chevron icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="bar-detail">
+                  <p class="detail-pitch">I help support recreational student activities and contribute to a welcoming campus community.</p>
+                  <dl class="detail-meta detail-meta--row">
+                    <div><dt>Role</dt><dd>Student Volunteer</dd></div>
+                    <div><dt>Where</dt><dd>MacEwan University</dd></div>
+                    <div><dt>Dates</dt><dd>Jan 2026 – Present</dd></div>
+                  </dl>
+                  <h5>Highlights</h5>
+                  <div class="detail-flow">
+                    <ul class="impact">
+                      <li>Help prepare spaces and equipment for recurring club activities.</li>
+                      <li>Support weekly operations, event logistics, and coordination among club participants.</li>
+                      <li>Work with volunteers and organizers to keep events running smoothly and adapt to small operational problems.</li>
+                    </ul>
+                    <div class="diagram diagram--modal" aria-hidden="true"></div>
+                  </div>
+                  <h5>More details</h5>
+                  <ul class="impact">
+                    <li>Support participation and student engagement.</li>
+                    <li>Help maintain an organized and inclusive experience for members.</li>
+                  </ul>
+                </div>
+              </article>
+            </section>
           </div>
           <nav class="view-pager" aria-label="Previous and next section">
             <a class="pager-link pager-prev" href="#skills" aria-label="Previous: Skills">← Previous</a>
@@ -1516,12 +1620,12 @@
     </main>
   </div>
 
-  <!-- Project details. script.js fills this from the project bar that was opened. -->
-  <dialog class="project-modal" id="project-modal" aria-labelledby="project-modal-title">
+  <!-- Details dialog. script.js fills this from the bar that was opened. -->
+  <dialog class="detail-modal" id="detail-modal" aria-labelledby="detail-modal-title">
     <div class="modal-scroll">
       <header class="modal-bar">
-        <h4 id="project-modal-title">Project details</h4>
-        <button class="modal-close" type="button" aria-label="Close project details">
+        <h4 id="detail-modal-title">Details</h4>
+        <button class="modal-close" type="button" aria-label="Close details">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
