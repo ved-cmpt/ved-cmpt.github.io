@@ -328,15 +328,15 @@
                 <div class="project-detail">
                   <p class="detail-pitch">AI-assisted COBOL to C# modernization that proves every rewrite behaves identically.</p>
                   <dl class="detail-meta">
-                    <div><dt>My role</dt><dd>Solo project: wrote the full implementation blueprint (requirements, architecture, data model, API contract, security rules, test plan), directed AI-assisted implementation across six runs with strict acceptance criteria, made 50 recorded architecture decisions, found and fixed production bugs, and deployed it (Render + Neon).</dd></div>
+                    <div><dt>My role</dt><dd>Solo project: wrote the full implementation blueprint (requirements, architecture, data model, API contract, security rules, test plan), directed AI-assisted implementation across seven runs with strict acceptance criteria, made 55 recorded architecture decisions, found and fixed production bugs, and deployed it (Render + Neon).</dd></div>
                     <div><dt>Dates</dt><dd>Nov 2026</dd></div>
-                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.1.0), with a public website and live demo</dd></div>
                   </dl>
                   <div class="detail-actions">
                     <a class="button" href="https://offshoot-go2y.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
                     <a class="button button--quiet" href="https://github.com/ved-cmpt/offshoot" target="_blank" rel="noreferrer">GitHub ↗</a>
                   </div>
-                  <p class="detail-links"><a href="https://github.com/ved-cmpt/offshoot/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/offshoot/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/offshoot/releases/tag/v1.1.0" target="_blank" rel="noreferrer">Release v1.1.0 ↗</a><a href="https://github.com/ved-cmpt/offshoot/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
                   <div class="demo-box">
                     <h5>Try the demo</h5>
                     <table class="demo-logins">
@@ -373,21 +373,21 @@
                     <li>Shadow mode compared <strong>20</strong> requests with <strong>0</strong> mismatches before promotion to the C# module.</li>
                     <li>Rule extraction in the mock pipeline: <strong>95.65%</strong> precision and <strong>88.00%</strong> recall, with both planted hallucinations caught.</li>
                     <li><strong>Live Gemini, small samples:</strong> rule extraction on 2 programs reached <strong>93.33%</strong> precision, <strong>63.64%</strong> recall, and 100% valid source spans. A live migration of one module (RATECALC) compiled on the first try and matched <strong>500 of 500</strong> cases with a 93.94% mutation score, with no repair needed.</li>
-                    <li>The prompt-injection comment was never obeyed, and the model made <strong>0</strong> approvals. Production smoke tests on the live site: <strong>14 of 14</strong> passed.</li>
+                    <li>The prompt-injection comment was never obeyed, and the model made <strong>0</strong> approvals. Production smoke tests on the live site: <strong>16 of 16</strong> passed.</li>
                   </ul>
                   <p class="detail-note">All results come from a synthetic COBOL billing system. Real-world users and cost savings were not measured.</p>
                   <h5>Screenshots</h5>
                   <div class="detail-shots">
                     <figure>
-                      <a href="assets/projects/offshoot/rounding-defect.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/rounding-defect.webp" alt="Offshoot verification report for the rate calculator: 484 of 500 cases identical, marked Did not pass, with one-cent differences between the legacy and modern values listed field by field." width="992" height="780" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/offshoot/rounding-defect.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/rounding-defect.webp" alt="Offshoot module page for the rate calculator, RATECALC: 484 of 500 cases identical, marked Did not pass, with a grid showing the 16 mismatches in red and the equivalence gate failed." width="1280" height="900" loading="lazy" decoding="async"></a>
                       <figcaption>The first C# rate calculator, blocked at 484 of 500 identical cases.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/offshoot/verified-module.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/verified-module.webp" alt="Offshoot module page for MTRVAL: all five gates pass (build, unit tests, 100% equivalence, 100% paragraph coverage, and a 78.75% mutation score), with architect approval and routing to the modern module after 20 shadow comparisons with 0 mismatches." width="1280" height="812" loading="lazy" decoding="async"></a>
-                      <figcaption>A verified module: every gate passed, then shadow mode and promotion.</figcaption>
+                      <a href="assets/projects/offshoot/verified-module.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/verified-module.webp" alt="Offshoot module page for MTRVAL: 500 of 500 cases identical, 100% paragraph coverage, a 78.75% mutation score, and an Approved label, above the COBOL, the C#, and the gate checklist." width="1280" height="900" loading="lazy" decoding="async"></a>
+                      <figcaption>A verified module: every gate passed, then approved.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/offshoot/overview.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/overview.webp" alt="Offshoot project overview for the synthetic billing system: module states, rules verified, equivalent cases across modules, and a table of identical cases, coverage, and mutation score for each module." width="1280" height="880" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/offshoot/overview.webp" target="_blank" rel="noreferrer"><img src="assets/projects/offshoot/overview.webp" alt="Offshoot project overview for the synthetic billing system: modules, rules verified, equivalent cases, AI usage, the state of each module, and a coverage and mutation score chart." width="1280" height="900" loading="lazy" decoding="async"></a>
                       <figcaption>The project overview, read from stored runs.</figcaption>
                     </figure>
                   </div>
@@ -408,7 +408,7 @@
                   </div>
                   <h5>Testing &amp; quality</h5>
                   <ul class="impact">
-                    <li>About <strong>1,000</strong> automated tests: <strong>787</strong> pytest, <strong>163</strong> Angular (Vitest), <strong>26</strong> .NET (xUnit), <strong>18</strong> Playwright and axe browser journeys in both themes, and a <strong>14</strong>-test production smoke suite that also runs against the live site.</li>
+                    <li>More than <strong>1,000</strong> automated tests: <strong>788</strong> pytest, <strong>209</strong> Angular (Vitest), <strong>26</strong> .NET (xUnit), <strong>32</strong> Playwright and axe browser tests in both themes, and a <strong>16</strong>-test production smoke suite that also runs against the live site.</li>
                     <li><strong>136</strong> characterization tests run the real COBOL against hand-computed expected values for each legacy quirk: half-up rounding, meter rollover, the two-digit-year window, truncation, and late-fee rules.</li>
                     <li>The same seed produces a byte-identical equivalence report, and a test checks it.</li>
                     <li>Sandbox attack tests: <strong>9 of 9</strong> hostile code samples fail the build, infinite loops hit the timeout, and a 4 GB allocation hits the memory limit.</li>
@@ -455,13 +455,13 @@
                   <dl class="detail-meta">
                     <div><dt>My role</dt><dd>Solo project: wrote the product blueprint and requirements, designed the architecture, directed AI-assisted implementation, tested every user journey, and deployed it (Render + Neon).</dd></div>
                     <div><dt>Dates</dt><dd>Sep – Oct 2026</dd></div>
-                    <div><dt>Status</dt><dd>Released (v1.0.0), with a live public demo</dd></div>
+                    <div><dt>Status</dt><dd>Released (v1.1.0), with a public website and live demo</dd></div>
                   </dl>
                   <div class="detail-actions">
                     <a class="button" href="https://iknowserviceai.onrender.com" target="_blank" rel="noreferrer">Live demo ↗</a>
                     <a class="button button--quiet" href="https://github.com/ved-cmpt/iknowserviceai" target="_blank" rel="noreferrer">GitHub ↗</a>
                   </div>
-                  <p class="detail-links"><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Demo video, 86 s ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Release v1.0.0 ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
+                  <p class="detail-links"><a href="https://github.com/ved-cmpt/iknowserviceai/blob/main/assets/demo/iknowserviceai-demo.mp4" target="_blank" rel="noreferrer">Demo video, 103 s ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/releases/tag/v1.1.0" target="_blank" rel="noreferrer">Release v1.1.0 ↗</a><a href="https://github.com/ved-cmpt/iknowserviceai/blob/main/docs/EVALUATION.md" target="_blank" rel="noreferrer">Evaluation ↗</a></p>
                   <div class="demo-box">
                     <h5>Try the demo</h5>
                     <table class="demo-logins">
@@ -501,15 +501,15 @@
                   <h5>Screenshots</h5>
                   <div class="detail-shots">
                     <figure>
-                      <a href="assets/projects/iknowserviceai/request-suggestion.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/request-suggestion.webp" alt="IknowServiceAI request page: an AI-generated suggestion, labelled to verify before acting, with numbered steps and a link to its knowledge-base source." width="1400" height="758" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/iknowserviceai/request-suggestion.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/request-suggestion.webp" alt="IknowServiceAI request page: an AI-generated suggestion, labelled to verify before acting, with numbered steps and a link to its knowledge-base source, beside the request details and timeline." width="1400" height="1234" loading="lazy" decoding="async"></a>
                       <figcaption>A requester sees a labelled AI suggestion with its source.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/iknowserviceai/review-workspace.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/review-workspace.webp" alt="IknowServiceAI staff review workspace for a held request: AI analysis with a confidence score, risk flags, and a citation, the read-only AI draft beside the reply to publish, and Approve and Reject buttons." width="1400" height="1463" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/iknowserviceai/review-workspace.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/review-workspace.webp" alt="IknowServiceAI staff review workspace for a held request: AI analysis with a confidence score, risk flags, and a citation, the read-only AI draft beside the reply to publish, the changes between them, and Approve and Reject buttons." width="1400" height="1631" loading="lazy" decoding="async"></a>
                       <figcaption>Staff review a held, sensitive request before anything is published.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/iknowserviceai/support-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/support-queue.webp" alt="IknowServiceAI support queue listing requests with status, priority, category, and assignment, with held requests highlighted for human review." width="1400" height="867" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/iknowserviceai/support-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/iknowserviceai/support-queue.webp" alt="IknowServiceAI support queue listing requests with status, priority, category, and assignment, with held requests marked for human review." width="1400" height="875" loading="lazy" decoding="async"></a>
                       <figcaption>The support queue, with held requests highlighted.</figcaption>
                     </figure>
                   </div>
@@ -530,8 +530,8 @@
                   </div>
                   <h5>Testing &amp; quality</h5>
                   <ul class="impact">
-                    <li>In CI: <strong>876</strong> backend and <strong>242</strong> frontend tests, plus end-to-end browser suites of <strong>34</strong> tests on the development stack and <strong>46</strong> on the production Docker image.</li>
-                    <li><strong>172</strong> axe accessibility checks with no findings, in light and dark themes, at desktop and 375 px mobile widths.</li>
+                    <li>For v1.1.0: <strong>906</strong> backend and <strong>300</strong> frontend tests, plus end-to-end browser suites of <strong>67</strong> tests on the development stack and <strong>81</strong> on the production Docker image.</li>
+                    <li><strong>190</strong> axe accessibility checks with no findings, in light and dark themes, at four widths from 375 to 1440 px.</li>
                     <li>Security and adversarial tests: prompt injection, invented citation IDs, model attempts to skip review, cross-account access, duplicate or stale reviews, and rate limiting.</li>
                     <li>Mutation-style checks: safety controls were deliberately broken to confirm the tests catch it.</li>
                     <li>A 43-case evaluation set of ordinary, ambiguous, sensitive, and prompt-injection cases, plus a capped live Gemini sample.</li>
@@ -591,7 +591,7 @@
                     <p class="demo-password">Password for every account: <code>demo1234</code></p>
                     <ul class="demo-notes">
                       <li>All data is synthetic, and the demo data may be reset at any time. It is not a real claims system.</li>
-                      <li>It runs on free hosting, so the first load after idle can take up to about a minute.</li>
+                      <li>It runs on free hosting, so the first load after idle can take a minute or two.</li>
                     </ul>
                   </div>
                   <h5>Problem</h5>
@@ -608,22 +608,22 @@
                   <h5>Results</h5>
                   <ul class="impact">
                     <li>All <strong>10</strong> browser acceptance scenarios from the specification pass (<strong>96</strong> steps), and CI is green on main.</li>
-                    <li>Latest CI on main: <strong>75</strong> backend unit, <strong>60</strong> backend integration, and <strong>30</strong> frontend tests, all passing.</li>
+                    <li><strong>75</strong> backend unit, <strong>60</strong> backend integration, and <strong>43</strong> frontend tests, all passing.</li>
                     <li>A concurrency test confirms that only <strong>1 of 6</strong> simultaneous assignments succeeds; the others get a clear conflict response.</li>
                     <li>Deployed and working at <strong>$0</strong> hosting cost on Render and Neon.</li>
                   </ul>
                   <h5>Screenshots</h5>
                   <div class="detail-shots">
                     <figure>
-                      <a href="assets/projects/claimwillow/staff-review.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/staff-review.webp" alt="ClaimWillow adjuster view of a claim in review: automated checks R3 (estimate over the coverage limit) and R6 (completeness) explained in plain language, beside review actions to request information or record a decision." width="1400" height="805" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/claimwillow/staff-review.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/staff-review.webp" alt="ClaimWillow adjuster view of a claim in review: the claim details, an automated check (R3) explaining that the estimate exceeds the coverage limit, and review actions to request information or record a decision." width="1400" height="795" loading="lazy" decoding="async"></a>
                       <figcaption>An adjuster reviews a claim, with each rule finding explained.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/claimwillow/claim-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/claim-detail.webp" alt="ClaimWillow policyholder view of a submitted claim: its status, automated checks, a summary of the incident and estimate, and the policy snapshot taken at submission." width="1400" height="749" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/claimwillow/claim-detail.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/claim-detail.webp" alt="ClaimWillow policyholder view of a claim in review: its status, incident and estimate, automated checks, and the policy snapshot taken at submission." width="1400" height="795" loading="lazy" decoding="async"></a>
                       <figcaption>The policyholder's view, with the policy snapshot taken at submission.</figcaption>
                     </figure>
                     <figure>
-                      <a href="assets/projects/claimwillow/work-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/work-queue.webp" alt="ClaimWillow adjuster work queue with counts of new, in-review, and needs-info claims, search filters, and a list of claims with status, adjuster, estimate, and dates." width="1400" height="745" loading="lazy" decoding="async"></a>
+                      <a href="assets/projects/claimwillow/work-queue.webp" target="_blank" rel="noreferrer"><img src="assets/projects/claimwillow/work-queue.webp" alt="ClaimWillow adjuster work queue with counts of new, in-review, and needs-info claims, search filters, and a list of claims with status, adjuster, estimate, and dates." width="1400" height="795" loading="lazy" decoding="async"></a>
                       <figcaption>The adjuster's work queue.</figcaption>
                     </figure>
                   </div>
