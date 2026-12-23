@@ -125,7 +125,7 @@
   --section-pad: clamp(80px, 12vh, 128px);
   --diagram-space: 0px;
   --scrollbar-offset: 0px;
-  /* Use this instead of vw for sizes: script.js holds it steady while the project dialog is open */
+  /* Use this instead of vw for sizes: script.js holds it steady while the details dialog is open */
   --vw: 1vw;
   --sans: Lexend, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -247,25 +247,10 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .lead { max-width: 62ch; margin-top: 24px; font-size: 1.08rem; line-height: 1.8; }
 .copy { max-width: 62ch; margin-top: 18px; color: var(--muted); line-height: 1.8; }
 
-/* Experience and Organizations cards */
-.roles { display: grid; gap: 32px; }
-.role { padding: 36px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow); }
-
-/* Experience timeline: a thin line on the left, with a dot and the dates above each card */
-.timeline { position: relative; display: grid; gap: 34px; padding-left: 26px; }
-.timeline::before { content: ""; position: absolute; top: 12px; bottom: 0; left: 5px; width: 1px; background: var(--line); }
-.timeline-date { position: relative; margin-bottom: 10px; color: var(--text); font-size: .86rem; font-weight: 600; line-height: 1.6; }
-.timeline-date::before { content: ""; position: absolute; top: .42em; left: -26px; width: 11px; height: 11px; border: 2px solid var(--accent); border-radius: 50%; background: var(--page); }
-
-.role-head { display: flex; align-items: flex-start; gap: 16px; }
-.role-heading { flex: 1; min-width: 0; }
 /* Official MacEwan logo as a small rounded-square tile. The theme variables choose the file. */
-.org-logo { flex: none; width: 46px; height: 46px; margin-top: 2px; border: 1px solid var(--line); border-radius: 11px; background: var(--org-logo-plate) var(--org-logo) center / var(--org-logo-size) no-repeat; }
-.role-title { font-size: clamp(1.25rem, calc(2.3 * var(--vw)), 1.4rem); line-height: 1.3; letter-spacing: -.012em; }
-.role-org { margin-top: 5px; color: var(--accent); font-weight: 600; font-size: 1rem; line-height: 1.45; }
-.role-project { margin-top: 3px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
-.role-dates { flex: none; padding-top: 4px; color: var(--text); font-size: .88rem; font-weight: 600; white-space: nowrap; }
-.role-summary { margin-top: 20px; color: var(--muted); font-size: .98rem; }
+.org-logo { flex: none; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--org-logo-plate) var(--org-logo) center / var(--org-logo-size) no-repeat; }
+
+/* Bulleted lists and tool tags in the details */
 .impact { margin-top: 18px; }
 .impact li { position: relative; padding-left: 22px; font-size: .98rem; }
 .impact li + li { margin-top: 10px; }
@@ -273,62 +258,67 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .tags li { padding: 4px 12px; border: 1px solid var(--tag-line); border-radius: 6px; background: var(--tag-bg); color: var(--tag-text); font-family: var(--mono); font-size: .82rem; font-weight: 500; line-height: 1.5; }
 
-/* "More details" expand button */
-.more-details { margin-top: 24px; }
-.more-details summary { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--accent-strong); font-size: .9rem; font-weight: 500; cursor: pointer; list-style: none; }
-.more-details summary::-webkit-details-marker { display: none; }
-.more-details summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-.more-details[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
-.more-details summary:hover { border-color: var(--accent); background: var(--accent-soft); }
-.more-details ul { margin-top: 18px; padding-left: 20px; list-style: disc; color: var(--muted); font-size: .94rem; }
-.more-details li + li { margin-top: 10px; }
-.more-details strong { color: var(--text); }
-
-/* Projects: slim bars grouped by category. The whole bar opens the dialog: .bar-open is a real button
-   stretched over the row, and the icon links sit above it. Tags drop away as the list gets narrower. */
-.project-list { display: grid; gap: 52px; container-type: inline-size; }
-.project-group { display: grid; gap: 12px; min-width: 0; }
-.project-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 6px; }
-.project-group-head h3 { font-size: 1.06rem; }
-.project-count { color: var(--muted); font-size: .84rem; }
-.project-bar { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
-.bar-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title tags links chevron" "pitch tags links chevron"; align-content: center; align-items: center; column-gap: 12px; row-gap: 2px; min-height: 74px; padding: 10px 20px; }
+/* Bars: one component for Experience, Projects, and Organizations. The whole bar opens the dialog:
+   .bar-open is a real button stretched over the row, and the icon links sit above it. The tag and
+   link columns have fixed widths, so they line up from bar to bar. Tags drop away as the list gets
+   narrower, before any text has to wrap, and text is never cut off. */
+.bar-list { display: grid; gap: 64px; container-type: inline-size; }
+.bar-group { display: grid; gap: 16px; min-width: 0; }
+.bar-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 4px; }
+.bar-group-head h3 { font-size: 1.06rem; }
+.bar-count { color: var(--muted); font-size: .84rem; }
+.bar-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.bar-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--tags-width) 90px 18px; grid-template-areas: "title tags links chevron" "pitch tags links chevron"; align-content: center; align-items: center; column-gap: 12px; row-gap: 3px; min-height: 84px; padding: 15px 20px 15px 22px; --tags-width: 0px; }
 .bar-title { grid-area: title; display: flex; align-items: center; gap: 4px 12px; min-width: 0; }
 .bar-title h4 { min-width: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
 .award-badge { flex: none; padding: 2px 11px; border: 1px solid var(--warm-line); border-radius: 999px; background: var(--warm-soft); color: var(--warm-text); font-size: .76rem; font-weight: 500; line-height: 1.6; }
 .award-badge::before { content: "★ "; }
 .bar-title .award-badge { padding: 0 9px; font-size: .72rem; }
-.bar-pitch { grid-area: pitch; min-width: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
-.js .bar-pitch { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-pitch { grid-area: pitch; min-width: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .tech li { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-family: var(--mono); font-size: .74rem; line-height: 1.7; }
-.bar-tech { grid-area: tags; flex-wrap: nowrap; margin-top: 0; white-space: nowrap; }
-.bar-links { grid-area: links; position: relative; z-index: 1; display: flex; gap: 2px; margin-inline: -6px; }
+.bar-tech { grid-area: tags; flex-wrap: nowrap; gap: 6px; margin-top: 0; white-space: nowrap; }
+.bar-links { grid-area: links; position: relative; z-index: 1; display: flex; gap: 2px; }
 .bar-link { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 50%; color: var(--accent-strong); text-decoration: none; }
 .bar-link:hover { border-color: var(--accent); background: var(--accent-soft); }
 .bar-link svg { width: 19px; height: 19px; }
 .bar-chevron { grid-area: chevron; width: 18px; height: 18px; color: var(--muted); }
-.project-bar:hover .bar-chevron { color: var(--accent-strong); }
+.bar-card:hover .bar-chevron { color: var(--accent-strong); }
 html:not(.js) .bar-chevron { display: none; }
 .bar-open { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 11px; background: transparent; cursor: pointer; }
 .bar-open[hidden] { display: none; }
 .bar-open:focus-visible { outline-offset: 2px; border-radius: 11px; }
 svg.icon-stroke { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 svg.icon-fill { fill: currentColor; }
-@container (max-width: 759px) { .bar-tech li:nth-child(n + 3) { display: none; } }
-@container (max-width: 599px) { .bar-tech { display: none; } }
+
+@container (min-width: 761px) { .bar-row { --tags-width: 181px; } .bar-tech li:nth-child(n + 3) { display: none; } }
+@container (min-width: 858px) { .bar-row { --tags-width: 278px; } .bar-tech li:nth-child(n + 3) { display: block; } }
+@container (max-width: 760px) { .bar-tech { display: none; } }
+
+/* Experience and Organizations: slimmer bars with the logo on the left and the dates on the right */
+.section--compact { padding-top: clamp(56px, 9vh, 88px); }
+.section--compact .section-head { margin-bottom: 30px; }
+.section--compact .section-head::before { margin-bottom: 14px; }
+.section--compact .section-sub { margin-top: 8px; font-size: 1rem; line-height: 1.6; }
+.bar-list--compact { gap: 30px; }
+.bar-list--compact .bar-group { gap: 10px; }
+.bar-list--compact .bar-group-head { margin-bottom: 0; }
+.bar-row--role { grid-template-columns: 32px minmax(0, 1fr) auto 18px; grid-template-areas: "logo title dates chevron" "logo pitch dates chevron"; row-gap: 1px; min-height: 64px; padding: 8px 20px; }
+.bar-row--role .org-logo { grid-area: logo; }
+.bar-dates { grid-area: dates; font-size: .84rem; font-weight: 500; white-space: nowrap; }
 .note { margin-top: 36px; font-size: .96rem; font-weight: 500; }
 
-/* Project details. With JavaScript they only show in the dialog; without it, under the bar. */
-.js .project-detail { display: none; }
-html:not(.js) .project-detail { margin: 6px 20px 28px; padding-top: 4px; border-top: 1px solid var(--line); }
-.project-detail h5 { margin-top: 30px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
-.project-detail h5 + p, .project-detail h5 + .impact, .project-detail h5 + .tech, .project-detail h5 + .tech-groups, .project-detail h5 + .detail-shots { margin-top: 10px; }
-.project-detail p, .project-detail ol { font-size: .95rem; line-height: 1.7; }
+/* Details. With JavaScript they only show in the dialog; without it, under the bar. */
+.js .bar-detail { display: none; }
+html:not(.js) .bar-detail { margin: 6px 20px 28px; padding-top: 4px; border-top: 1px solid var(--line); }
+.bar-detail h5 { margin-top: 30px; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+.bar-detail h5 + p, .bar-detail h5 + .impact, .bar-detail h5 + .tech, .bar-detail h5 + .tech-groups, .bar-detail h5 + .detail-shots, .bar-detail h5 + .tags { margin-top: 10px; }
+.bar-detail p, .bar-detail ol { font-size: .95rem; line-height: 1.7; }
 .detail-meta { display: grid; gap: 12px; margin-top: 22px; padding: 16px 18px; border-radius: 10px; background: var(--accent-soft); }
 .detail-meta dt { color: var(--muted); font-family: var(--mono); font-size: .74rem; font-weight: 500; }
 .detail-meta dd { margin-top: 2px; font-size: .95rem; font-weight: 500; line-height: 1.5; }
 .detail-flow { display: grid; gap: 24px; margin-top: 12px; }
+.detail-flow > .impact { margin-top: 0; }
 .detail-flow p + p, .detail-flow ol + p { margin-top: 12px; }
 .detail-flow ol { margin-top: 10px; padding-left: 22px; list-style: decimal; }
 .detail-flow li + li { margin-top: 6px; }
@@ -338,20 +328,20 @@ html:not(.js) .project-detail { margin: 6px 20px 28px; padding-top: 4px; border-
 /* Live demo and GitHub buttons, then smaller text links */
 .detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .detail-actions .button { min-height: 46px; padding: 0 20px; font-size: .95rem; }
-.project-detail .detail-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; font-size: .92rem; font-weight: 500; }
+.bar-detail .detail-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; font-size: .92rem; font-weight: 500; }
 .detail-links a { display: inline-flex; align-items: center; min-height: 32px; }
-.project-detail .detail-note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
-.project-detail .detail-subhead { margin-top: 22px; font-weight: 600; }
+.bar-detail .detail-note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
+.bar-detail .detail-subhead { margin-top: 22px; font-weight: 600; }
 .detail-subhead + .impact { margin-top: 10px; }
 
 /* "Try the demo": the public demo accounts */
 .demo-box { margin-top: 26px; padding: 4px 22px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
-.project-detail .demo-box h5 { margin-top: 18px; }
+.bar-detail .demo-box h5 { margin-top: 18px; }
 .demo-logins { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
 .demo-logins th { padding: 0 14px 8px 0; color: var(--muted); font-family: var(--mono); font-size: .74rem; font-weight: 500; text-align: left; }
 .demo-logins td { padding: 8px 14px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .demo-box code { font-family: var(--mono); font-size: .86rem; overflow-wrap: anywhere; }
-.project-detail .demo-password { margin-top: 14px; font-weight: 500; }
+.bar-detail .demo-password { margin-top: 14px; font-weight: 500; }
 .demo-notes { margin-top: 10px; padding-left: 18px; list-style: disc; color: var(--muted); font-size: .88rem; line-height: 1.6; }
 .demo-notes li + li { margin-top: 4px; }
 
@@ -369,13 +359,13 @@ html:not(.js) .project-detail { margin: 6px 20px 28px; padding-top: 4px; border-
 .tech-groups dt { padding-top: 2px; color: var(--muted); font-family: var(--mono); font-size: .76rem; font-weight: 500; }
 .tech-groups .tech { margin-top: 0; }
 
-/* Project dialog: a tall rounded panel. Its inner part scrolls so the corners stay clean. */
+/* Details dialog: a tall rounded panel. Its inner part scrolls so the corners stay clean. */
 /* While it is open the scrollbar space is released so the dimmed overlay reaches the window edge.
    --scrollbar-offset (set by script.js) holds everything exactly where it was. */
 html.modal-open { overflow: hidden; scrollbar-gutter: auto; }
 html.modal-open body { padding-right: var(--scrollbar-offset); }
-.project-modal { width: min(680px, calc(100vw - 32px)); height: min(860px, 88vh); height: min(860px, 88svh); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--menu-shadow); }
-.project-modal::backdrop { background: var(--scrim); }
+.detail-modal { width: min(680px, calc(100vw - 32px)); height: min(860px, 88vh); height: min(860px, 88svh); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--menu-shadow); }
+.detail-modal::backdrop { background: var(--scrim); }
 .modal-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .modal-bar { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 18px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .modal-bar h4 { font-weight: 600; font-size: clamp(1.15rem, calc(2.4 * var(--vw)), 1.35rem); line-height: 1.3; letter-spacing: -.01em; }
@@ -385,11 +375,12 @@ html.modal-open body { padding-right: var(--scrollbar-offset); }
 .modal-body { padding: 24px 32px 40px; }
 .modal-badge { display: inline-block; margin-bottom: 12px; }
 .modal-badge[hidden] { display: none; }
-.project-detail .detail-pitch { color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
-.modal-content .project-detail { display: block; }
+.bar-detail .detail-pitch { color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
+.modal-content .bar-detail { display: block; }
 .modal-content .detail-meta { margin-top: 20px; }
 @media (min-width: 640px) {
   .modal-content .detail-flow { grid-template-columns: minmax(0, 1fr) 240px; }
+  .detail-meta--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; }
 }
 
 /* Skills: grouped chips. Each group is a native <details>, most technical first, and the first few
@@ -457,8 +448,8 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 /* Background: one labelled diagram per section or card, drawn by script.js from DIAGRAMS.
    Wide screens: fixed in a reserved space on the right that content never enters. On views with
    cards it follows the active card, which is highlighted so the link between them is clear.
-   Narrow screens: a simple chain above the section heading, or at the top of each card. Project
-   bars are too slim for one, so their diagram shows in the dialog only. */
+   Narrow screens: a simple chain above the section heading. Bars are too slim for one, so their
+   diagram shows in the dialog only. */
 .diagram { display: none; pointer-events: none; }
 .diagram svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .diagram-line { fill: none; stroke: var(--accent); stroke-opacity: var(--diagram-opacity); stroke-width: 1.3; }
@@ -470,11 +461,10 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 .diagram-note { fill: var(--muted); font-family: var(--mono); font-size: 9.5px; }
 .diagram-caption { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
 .diagram--band { position: absolute; z-index: 1; top: 16px; right: 72px; display: block; width: min(calc(100% - 140px), 400px); height: 46px; }
-.diagram--card { position: relative; display: block; height: 46px; margin-bottom: 24px; }
 @media (min-width: 1240px) {
   :root { --diagram-space: 270px; }
-  .diagram--band, .diagram--card { display: none; }
-  [data-diagram].is-active:is(.role, .project-bar) { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
+  .diagram--band { display: none; }
+  .bar-card.is-active { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
   .diagram--side { position: fixed; z-index: 5; top: 76px; right: calc(18px + var(--scrollbar-offset)); display: block; width: 240px; height: min(calc(100vh - 110px), 440px); }
 }
 
@@ -486,7 +476,7 @@ html:not(.js) .site-notice { margin: 24px clamp(22px, calc(4 * var(--vw)), 64px)
 html.has-custom-cursor { cursor: var(--cursor-default), auto; }
 html.has-custom-cursor :is(a, button, summary, label) { cursor: var(--cursor-link), pointer; }
 html.has-custom-cursor.over-text { cursor: text; }
-html.has-custom-cursor .project-modal::backdrop { cursor: var(--cursor-default), auto; }
+html.has-custom-cursor .detail-modal::backdrop { cursor: var(--cursor-default), auto; }
 html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto; }
 .cursor-ring { position: fixed; z-index: 999; top: 0; left: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none; opacity: 0; }
 .cursor-ring.is-visible { opacity: 1; }
@@ -506,21 +496,20 @@ html.modal-open .cursor-ring { visibility: hidden; }
   .js .reveal:not(.is-visible) { opacity: 0; translate: 0 14px; }
   .reveal { transition: opacity 420ms ease var(--delay, 0ms), translate 420ms ease var(--delay, 0ms); }
   .section-head + .reveal { --delay: 60ms; }
-  .role { transition: opacity 420ms ease var(--delay, 0ms), translate 420ms ease var(--delay, 0ms), border-color 180ms ease, box-shadow 180ms ease; }
-  .project-bar { transition: opacity 420ms ease, translate 420ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+  .bar-card { transition: opacity 420ms ease, translate 420ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 
   /* The current view fades out quickly before the next one fades up */
   main > section.is-leaving { opacity: 0; translate: 0 -8px; transition: opacity 140ms ease, translate 140ms ease; }
 
   /* The bar slides to the current section */
   .nav-indicator { transition: transform 320ms cubic-bezier(.3, .7, .3, 1), height 320ms ease, opacity 200ms ease; }
-  .button, .pager-link, .copy-button, .back-to-top, .theme-toggle, .site-nav a, .side-links a, .note a, .email-link, .contact-links a, .more-details summary, .bar-link, .bar-chevron, .detail-links a, .detail-shots a, .modal-close, .notice-close, .skills-toggle, .skill-group h3 { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 200ms ease, visibility 200ms ease; }
-  .more-details summary::after, .skill-group summary::after { transition: transform 200ms ease, margin-top 200ms ease; }
+  .button, .pager-link, .copy-button, .back-to-top, .theme-toggle, .site-nav a, .side-links a, .note a, .email-link, .contact-links a, .bar-link, .bar-chevron, .detail-links a, .detail-shots a, .modal-close, .notice-close, .skills-toggle, .skill-group h3 { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 200ms ease, visibility 200ms ease; }
+  .skill-group summary::after { transition: transform 200ms ease, margin-top 200ms ease; }
 
-  /* "More details" and the skill groups open smoothly in browsers that support it, and instantly in others */
-  .more-details, .skill-group { interpolate-size: allow-keywords; }
-  :is(.more-details, .skill-group)::details-content { height: 0; overflow: clip; transition: height 260ms ease, content-visibility 260ms allow-discrete; }
-  :is(.more-details, .skill-group)[open]::details-content { height: auto; }
+  /* The skill groups open smoothly in browsers that support it, and instantly in others */
+  .skill-group { interpolate-size: allow-keywords; }
+  .skill-group::details-content { height: 0; overflow: clip; transition: height 260ms ease, content-visibility 260ms allow-discrete; }
+  .skill-group[open]::details-content { height: auto; }
 
   /* The site notice fades up into the corner, and fades out when closed */
   .js .site-notice { transition: opacity 280ms ease, translate 280ms ease, visibility 280ms ease; }
@@ -529,11 +518,11 @@ html.modal-open .cursor-ring { visibility: hidden; }
   .cursor-ring { transition: opacity 200ms ease; }
   .cursor-ring span { transition: scale 220ms cubic-bezier(.3, .7, .3, 1), opacity 200ms ease, background-color 200ms ease; }
 
-  /* Project dialog opens and closes with a quick fade-up */
-  .project-modal[open] { animation: modal-in 220ms cubic-bezier(.2, .7, .3, 1); }
-  .project-modal[open]::backdrop { animation: scrim-in 220ms ease; }
-  .project-modal.is-closing { animation: modal-out 160ms ease forwards; }
-  .project-modal.is-closing::backdrop { animation: scrim-out 160ms ease forwards; }
+  /* The details dialog opens and closes with a quick fade-up */
+  .detail-modal[open] { animation: modal-in 220ms cubic-bezier(.2, .7, .3, 1); }
+  .detail-modal[open]::backdrop { animation: scrim-in 220ms ease; }
+  .detail-modal.is-closing { animation: modal-out 160ms ease forwards; }
+  .detail-modal.is-closing::backdrop { animation: scrim-out 160ms ease forwards; }
   @keyframes modal-in { from { opacity: 0; translate: 0 16px; } }
   @keyframes modal-out { to { opacity: 0; translate: 0 10px; } }
   @keyframes scrim-in { from { opacity: 0; } }
@@ -564,13 +553,12 @@ html.modal-open .cursor-ring { visibility: hidden; }
 html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, fill 320ms ease, stroke 320ms ease !important; }
 
 @media (hover: hover) {
-  .role:hover, .project-bar:hover { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
+  .bar-card:hover { border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
 }
 @media print {
   .js .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .project-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
-  .js .project-detail { display: block; margin: 6px 20px 28px; }
-  .js .bar-pitch { white-space: normal; }
+  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .detail-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
+  .js .bar-detail { display: block; margin: 6px 20px 28px; }
   html[data-view] main > section { display: block !important; padding-right: 0; }
 }
 
@@ -603,18 +591,18 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
 
   .column { width: min(calc(100% - 44px), 860px); }
   .section-head { margin-bottom: 40px; }
-  .role { padding: 26px 22px; }
-  /* Bars: name, links, and chevron on the first line, then up to two lines of pitch */
-  .project-list { gap: 44px; }
-  .bar-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title links chevron" "pitch pitch pitch"; column-gap: 10px; row-gap: 4px; padding: 8px 14px 14px 16px; }
+  /* Bars: name, links, and chevron on the first line, then the pitch */
+  .bar-list { gap: 48px; }
+  .bar-group { gap: 14px; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto 18px; grid-template-areas: "title links chevron" "pitch pitch pitch"; column-gap: 10px; row-gap: 4px; padding: 10px 16px 16px 18px; }
   .bar-title { flex-wrap: wrap; min-height: 44px; }
-  .bar-tech { display: none; }
-  .bar-links { margin-inline: 0; }
   .bar-pitch { font-size: .92rem; }
-  .js .bar-pitch { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
-  .timeline { padding-left: 20px; }
-  .timeline-date::before { left: -20px; }
-  .timeline::before { left: 5px; }
+  /* Experience and Organizations: name and chevron, then the role, then the dates */
+  .bar-list--compact { gap: 34px; }
+  .bar-row--role { grid-template-columns: 32px minmax(0, 1fr) 18px; grid-template-areas: "logo title chevron" "logo pitch pitch" "logo dates dates"; align-items: start; column-gap: 12px; padding: 14px 16px; }
+  .bar-row--role .org-logo { margin-top: 2px; }
+  .bar-row--role .bar-title { min-height: 0; }
+  .bar-row--role .bar-chevron { margin-top: 3px; }
   .diagram--band { right: 22px; width: calc(100% - 44px); }
   .back-to-top { right: calc(14px + var(--scrollbar-offset)); bottom: 14px; justify-content: center; min-width: 44px; padding: 0 10px; font-size: 1rem; }
   .back-to-top-label { display: none; }
@@ -622,7 +610,7 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
   .js .site-notice { right: calc(12px + var(--scrollbar-offset)); bottom: 12px; left: 12px; width: auto; }
   html:not(.js) .site-notice { margin: 20px 22px 0; }
   html.notice-open .back-to-top { bottom: calc(24px + var(--notice-height, 0px)); }
-  .contact-links a, .more-details summary, .note a { min-height: 44px; }
+  .contact-links a, .note a { min-height: 44px; }
   .note a { display: inline-flex; align-items: center; }
   .copy-button { min-height: 44px; }
   .view-pager { padding-top: 56px; }
@@ -636,9 +624,6 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
 }
 @media (max-width: 560px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .role-head { flex-wrap: wrap; }
-  .role-heading { flex-basis: calc(100% - 62px); }
-  .role-dates { width: 100%; padding: 0 0 0 62px; }
   .modal-bar { padding-left: 22px; padding-right: 14px; }
   .modal-body { padding: 20px 22px 32px; }
   .course-rows > div { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }
