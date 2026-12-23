@@ -37,7 +37,7 @@ becomes:
 
 ## Add another experience
 
-Find `<!-- EXPERIENCE -->`. Experience uses the same bars and dialog as Projects. Copy one complete `<article class="bar-card reveal"> ... </article>` block and paste it in the right group. In the bar, the `<h4>` is the research or work topic, `bar-pitch` is the role with a few words about the work, and `bar-dates` holds the dates. Update the button's `aria-label` ("View details: [topic]"). Everything in `<div class="bar-detail">` shows in the dialog: a short overview, the role, place, and dates, 3 to 5 highlights with numbers in `<strong>`, tool tags, and any extra details. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Find `<!-- EXPERIENCE -->`. Each position is a card that opens the same dialog as Projects. Copy one complete `<article class="bar-card job-card reveal"> ... </article>` block and paste it in the right group. In the card, fill in the role (`job-role`), dates (`job-dates`), employer (`job-org`), research area or project (`job-project`), a one-line summary, two short highlights with numbers in `<strong>`, and up to 4 tags. Keep the summary and each highlight to about 60 characters. Update the button's `aria-label` ("View details: [role], [project]"). Everything in `<div class="bar-detail">` shows in the dialog: a short overview, the role, place, and dates, 3 to 5 highlights, tool tags, and any extra details. Use the same dates in both places. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give the card a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
 
 ## Add another project
 
@@ -51,7 +51,7 @@ To add a category, copy a whole `bar-group` section, and give its `<h3>` a new `
 
 ## Add another organization
 
-Find `<!-- ORGANIZATIONS -->` and follow the same steps as for an experience. The `<h4>` is the organization, and `bar-pitch` is the role.
+Find `<!-- ORGANIZATIONS -->`. Organizations uses slim bars. Copy one complete `<article class="bar-card reveal"> ... </article>` block and paste it in the right group. The `<h4>` is the organization, `bar-pitch` is the role, and `bar-dates` holds the dates. The details, `aria-label`, and diagram work the same way as for an experience.
 
 ## Add or move a skill
 

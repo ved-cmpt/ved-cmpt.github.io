@@ -258,7 +258,7 @@ h1 { font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.8rem); line-height: 1.12; l
 .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .tags li { padding: 4px 12px; border: 1px solid var(--tag-line); border-radius: 6px; background: var(--tag-bg); color: var(--tag-text); font-family: var(--mono); font-size: .82rem; font-weight: 500; line-height: 1.5; }
 
-/* Bars: one component for Experience, Projects, and Organizations. The whole bar opens the dialog:
+/* Bars: one component for Projects and Organizations. Experience cards share its dialog button. The whole bar opens the dialog:
    .bar-open is a real button stretched over the row, and the icon links sit above it. The tag and
    link columns have fixed widths, so they line up from bar to bar. Tags drop away as the list gets
    narrower, before any text has to wrap, and text is never cut off. */
@@ -295,7 +295,8 @@ svg.icon-fill { fill: currentColor; }
 @container (min-width: 858px) { .bar-row { --tags-width: 278px; } .bar-tech li:nth-child(n + 3) { display: block; } }
 @container (max-width: 760px) { .bar-tech { display: none; } }
 
-/* Experience and Organizations: slimmer bars with the logo on the left and the dates on the right */
+/* Experience and Organizations: a tighter heading. Organizations uses slimmer bars, with the logo on
+   the left and the dates on the right. */
 .section--compact { padding-top: clamp(56px, 9vh, 88px); }
 .section--compact .section-head { margin-bottom: 30px; }
 .section--compact .section-head::before { margin-bottom: 14px; }
@@ -306,6 +307,27 @@ svg.icon-fill { fill: currentColor; }
 .bar-row--role { grid-template-columns: 32px minmax(0, 1fr) auto 18px; grid-template-areas: "logo title dates chevron" "logo pitch dates chevron"; row-gap: 1px; min-height: 64px; padding: 8px 20px; }
 .bar-row--role .org-logo { grid-area: logo; }
 .bar-dates { grid-area: dates; font-size: .84rem; font-weight: 500; white-space: nowrap; }
+/* Experience: medium-sized position cards. The role is the title, and the whole card opens the dialog. */
+.job-list { gap: 40px; }
+.job-list .bar-group { gap: 20px; }
+.job-list .bar-group-head { margin-bottom: -6px; }
+.job-row { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: baseline; column-gap: 16px; padding: 15px 20px 14px; }
+.job-row > * { grid-column: 2 / -1; }
+.job-row .org-logo { grid-column: 1; grid-row: 1 / span 3; align-self: start; width: 44px; height: 44px; margin-top: 3px; border-radius: 10px; }
+.job-row .job-role { grid-column: 2; font-size: 1.16rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.job-row .job-dates { grid-column: 3; font-size: .88rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.job-org { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.job-project { margin-top: 2px; color: var(--accent); font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.job-summary { margin-top: 5px; font-size: .92rem; line-height: 1.5; }
+.job-points { margin-top: 3px; font-size: .92rem; line-height: 1.5; }
+.job-points li { position: relative; padding-left: 18px; }
+.job-points li::before { content: ""; position: absolute; top: .6em; left: 1px; width: 6px; height: 6px; border-radius: 1px; background: var(--warm); }
+.job-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 9px; }
+.job-foot .tech { gap: 6px; margin-top: 0; }
+.job-cue { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--accent-strong); font-size: .84rem; font-weight: 500; line-height: 1.5; }
+.job-cue .bar-chevron { width: 15px; height: 15px; }
+html:not(.js) .job-cue { display: none; }
+
 .note { margin-top: 36px; font-size: .96rem; font-weight: 500; }
 
 /* Details. With JavaScript they only show in the dialog; without it, under the bar. */
@@ -557,7 +579,7 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
 }
 @media print {
   .js .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .detail-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
+  .back-to-top, .diagram, .theme-toggle, .view-pager, .chip-icon, .bar-open, .bar-chevron, .job-cue, .detail-modal, .site-notice, .cursor-ring, .skills-bar { display: none !important; }
   .js .bar-detail { display: block; margin: 6px 20px 28px; }
   html[data-view] main > section { display: block !important; padding-right: 0; }
 }
@@ -597,7 +619,17 @@ html.theme-fade, html.theme-fade * { transition: background-color 320ms ease, co
   .bar-row { grid-template-columns: minmax(0, 1fr) auto 18px; grid-template-areas: "title links chevron" "pitch pitch pitch"; column-gap: 10px; row-gap: 4px; padding: 10px 16px 16px 18px; }
   .bar-title { flex-wrap: wrap; min-height: 44px; }
   .bar-pitch { font-size: .92rem; }
-  /* Experience and Organizations: name and chevron, then the role, then the dates */
+  /* Experience: the dates go under the role, and the rest uses the full width of the card */
+  .job-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 16px; }
+  .job-row > * { grid-column: 1 / -1; }
+  .job-row .org-logo { grid-row: 1 / span 2; }
+  .job-row .job-dates { grid-column: 2; }
+  .job-org { margin-top: 8px; }
+  .job-project { margin-top: 4px; }
+  .job-summary, .job-points { margin-top: 8px; }
+  .job-points li + li { margin-top: 4px; }
+  .job-foot { margin-top: 14px; }
+  /* Organizations: name and chevron, then the role, then the dates */
   .bar-list--compact { gap: 34px; }
   .bar-row--role { grid-template-columns: 32px minmax(0, 1fr) 18px; grid-template-areas: "logo title chevron" "logo pitch pitch" "logo dates dates"; align-items: start; column-gap: 12px; padding: 14px 16px; }
   .bar-row--role .org-logo { margin-top: 2px; }

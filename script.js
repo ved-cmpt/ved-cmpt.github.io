@@ -405,7 +405,7 @@ const DIAGRAMS = {
 
   /* Experience */
   disposal: {
-    caption: "Planned study",
+    caption: "Medication disposal study",
     steps: [["Baseline survey"], ["Awareness campaign", "ENVIRx program"], ["Follow-up survey"], ["Statistics, machine learning"], ["Map, dashboard"], ["Two-page brief", "pharmacies, City of Edmonton"]],
   },
   degrowth: {
@@ -445,7 +445,7 @@ const DIAGRAMS = {
   },
   music: {
     caption: "Game development",
-    nodes: [[50, 60, "source", "Individual prototype"], [50, 160, "step", "Playable 2.5D game", "Unity, TypeScript"], [50, 270, "step", "Learning activities", "next stage"], [50, 384, "store", "Refined interaction", "next stage"]],
+    nodes: [[50, 60, "source", "Individual prototype"], [50, 160, "step", "Playable 2.5D game", "Unity, TypeScript"], [50, 270, "step", "Learning activities", "in progress"], [50, 384, "store", "Refined interaction", "in progress"]],
     edges: [[0, 1, 6], [1, 2, 7], [2, 3, 7, "warm"], [3, 1, 11, null, "loop"]],
   },
   saaf: {
@@ -731,9 +731,10 @@ const holdLayout = () => {
   root.style.setProperty("--scrollbar-offset", `${window.innerWidth - document.body.getBoundingClientRect().width}px`);
 };
 
+/* The title is the project or research area. Experience cards lead with the role, which repeats. */
 const openDetails = (bar, opener) => {
   modalOpener = opener;
-  modal.querySelector("#detail-modal-title").textContent = bar.querySelector("h4").textContent;
+  modal.querySelector("#detail-modal-title").textContent = (bar.querySelector(".job-project") || bar.querySelector("h4")).textContent;
   modalBadge.hidden = !bar.querySelector(".award-badge");
   modalContent.replaceChildren(bar.querySelector(".bar-detail").cloneNode(true));
   const host = modalContent.querySelector(".diagram--modal");
