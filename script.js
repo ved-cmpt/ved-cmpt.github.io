@@ -363,7 +363,7 @@ window.addEventListener("resize", () => {
 });
 document.fonts?.ready.then(moveIndicator);
 
-/* Background: a small labelled diagram for each section and card, based on Vedsai's résumé and supplied details, on the right only.
+/* Background: a small labelled diagram for each section and card, on the right only.
    A simple flow lists its "steps" as [label, note]. Use "|" in a note for a second line.
    A custom diagram lists "nodes" as [x, y, type, label, note, side] and "edges" as [from, to, seconds, tone, shape].
    Add seconds to an edge to send a data dot along it, and "warm" to make that dot amber.
@@ -393,7 +393,7 @@ const DIAGRAMS = {
   },
   education: {
     caption: "Degree",
-    nodes: [[26, 60, "source", "Cybersecurity", "minor"], [150, 60, "source", "Marketing", "minor"], [88, 170, "step", "Computer Science"], [88, 280, "step", "coursework"], [88, 390, "store", "BSc, expected Dec 2027"]],
+    nodes: [[26, 56, "source", "Cybersecurity Studies", "minor"], [150, 100, "source", "Marketing", "minor"], [88, 180, "step", "Computer Science"], [88, 280, "step", "coursework"], [88, 390, "store", "BSc, expected Dec 2027"]],
     edges: [[0, 2, 7], [1, 2], [2, 3, 6, "warm"], [3, 4, 7]],
     chain: ["coursework", "minors", "BSc, Dec 2027"],
   },
@@ -404,23 +404,49 @@ const DIAGRAMS = {
   },
 
   /* Experience */
+  disposal: {
+    caption: "Medication disposal study",
+    steps: [["Baseline survey"], ["Awareness campaign", "ENVIRx program"], ["Follow-up survey"], ["Statistics, machine learning"], ["Map, dashboard"], ["Two-page brief", "pharmacies, City of Edmonton"]],
+  },
+  degrowth: {
+    caption: "Evidence review",
+    steps: [["32+ publications"], ["Standardize details", "themes, sources, availability"], ["Cross-check citations"], ["Quality check", "seven papers"], ["Organized evidence", "Excel"]],
+  },
+  purpose: {
+    caption: "One appointment, two phases",
+    nodes: [[18, 60, "source", "Phase 1", "purpose"], [18, 140, "step", "170+ papers"], [18, 220, "step", "TF-IDF, K-means"], [18, 300, "step", "Regression"], [18, 384, "store", "Framework"], [138, 60, "source", "Phase 2", "housing"], [138, 140, "step", "30+ sources"], [138, 220, "step", "Land-use data"], [138, 300, "step", "Check methods"], [138, 384, "store", "Suggestions"]],
+    edges: [[0, 1, 7], [1, 2], [2, 3, 6], [3, 4], [5, 6], [6, 7, 7, "warm"], [7, 8], [8, 9, 6]],
+  },
   worldbank: {
     caption: "World Bank data pipeline",
-    steps: [["World Bank API, source data"], ["Inspect raw records"], ["Standardize codes, labels"], ["Reshape wide to long"], ["Country-year observations"], ["Validate mappings"], ["Analysis-ready tables"]],
+    steps: [["World Bank API", "7,700+ raw records"], ["Standardize codes, labels"], ["Reshape wide to long"], ["Validate mappings"], ["Validated observations", "5,350"]],
+  },
+  recall: {
+    caption: "Recall and survey data",
+    nodes: [[18, 60, "source", "CPSC recalls", "9,793 records"], [18, 150, "step", "Standardize", "82 variables"], [18, 240, "step", "Four measures"], [138, 60, "source", "GEM surveys", "five years"], [138, 150, "step", "Map variables"], [138, 240, "step", "Check cells"], [78, 320, "step", "Validate, document"], [78, 400, "store", "Research datasets"]],
+    edges: [[0, 1, 7], [1, 2], [2, 6, 8], [3, 4, 6], [4, 5], [5, 6, 7, "warm"], [6, 7, 6]],
+  },
+  oasis: {
+    caption: "Skills and abilities workflow",
+    steps: [["OaSIS data", "900 occupations"], ["Map to taxonomy", "four levels"], ["Resolve data issues"], ["Spearman correlation", "false discovery rate"], ["Cross-validated models"], ["Relationship map, charts"]],
+  },
+  decision: {
+    caption: "Teaching and research",
+    nodes: [[18, 60, "source", "Teaching", "MGTS 352"], [18, 145, "step", "Materials"], [18, 230, "step", "RACE groups"], [18, 315, "step", "Bookings"], [18, 400, "store", "Final exam"], [138, 60, "source", "Research"], [138, 185, "step", "Immersive", "learning"], [138, 310, "store", "Proposal", "early stage"]],
+    edges: [[0, 1, 7], [1, 2], [2, 3, 6], [3, 4], [5, 6, 8], [6, 7, 7, "warm"]],
   },
   tutor: {
     caption: "Student tutoring",
     steps: [["Student question"], ["Break into manageable steps"], ["Troubleshoot mistakes"], ["Adapt the explanation"], ["Constructive feedback"], ["Independent problem-solving"]],
   },
-  recall: {
-    caption: "Product recall workflow",
-    nodes: [[36, 56, "source", "Recall records"], [150, 56, "source", "Papers"], [36, 112, "step", "Extract, consolidate"], [36, 160, "step", "Standardize attributes"], [36, 208, "step", "Company, event histories"], [36, 256, "step", "Recall-experience measures"], [36, 304, "step", "Validate values"], [36, 352, "step", "Summarize, visualize"], [36, 400, "store", "Figures, tables, manuscript"]],
-    edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5], [5, 6, 7, "warm"], [6, 7], [7, 8, 6]],
+  uav: {
+    caption: "UAV literature review",
+    steps: [["Research papers"], ["Compare aircraft", "multirotor, fixed-wing, hybrid"], ["Sensors, communications", "levels of autonomy"], ["Weekly presentations"], ["Chapter drafts", "LaTeX"]],
   },
-  nonprofit: {
-    caption: "Nonprofit research workflow",
-    nodes: [[36, 56, "source", "Papers"], [150, 56, "source", "Surveys"], [36, 112, "step", "Extract variables"], [36, 164, "step", "Structured literature table"], [36, 216, "step", "Clean, validate"], [36, 272, "step", "TF-IDF, K-Means"], [150, 272, "step", "Regression", "reliability"], [36, 330, "step", "Compare framework"], [36, 375, "step", "Tables, figures"], [36, 420, "store", "Citations, manuscript"]],
-    edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5, 7], [4, 6, 8, "warm"], [5, 7], [6, 7], [7, 8, 6], [8, 9]],
+  music: {
+    caption: "Game development",
+    nodes: [[50, 60, "source", "Individual prototype"], [50, 160, "step", "Playable 2.5D game", "Unity, TypeScript"], [50, 270, "step", "Learning activities", "in progress"], [50, 384, "store", "Refined interaction", "in progress"]],
+    edges: [[0, 1, 6], [1, 2, 7], [2, 3, 7, "warm"], [3, 1, 11, null, "loop"]],
   },
   saaf: {
     caption: "SAAF design and research",
@@ -480,23 +506,23 @@ const DIAGRAMS = {
   },
   tower: {
     caption: "Gameplay loop",
-    nodes: [[50, 56, "source", "Wave spawns"], [50, 106, "step", "Move, shoot"], [50, 156, "step", "Enemy AI, health"], [50, 206, "step", "Finance points"], [50, 256, "step", "Quizzes"], [50, 306, "step", "Upgrades"], [50, 356, "step", "Wave results"], [50, 410, "store", "Victory or game over"]],
-    edges: [[0, 1, 6], [1, 2], [2, 3, 7], [3, 4], [4, 5, 6], [5, 6], [6, 7, 7, "warm"], [6, 0, 12, null, "loop"]],
+    nodes: [[50, 56, "source", "Five-question quiz"], [50, 122, "step", "Explanations"], [50, 182, "step", "Earn points", "20 per correct answer"], [50, 248, "step", "Upgrades"], [50, 308, "step", "First-person combat", "wave or district boss"], [50, 398, "store", "Treasury defended", "five districts"]],
+    edges: [[0, 1, 6], [1, 2], [2, 3, 7], [3, 4, 6], [4, 5, 7, "warm"], [4, 0, 12, null, "loop"]],
   },
 
   /* Organizations */
   maia: {
     caption: "MacEwan AI Alliance",
-    steps: [["Executive team"], ["Direction, priorities"], ["Plan community activities"], ["AI learning initiatives", "AI, ML, emerging technologies"], ["Knowledge sharing"], ["Inclusive AI community"]],
+    steps: [["Executive team"], ["Plan learning activities"], ["Introduce AI tools"], ["Students share knowledge", "all experience levels"]],
   },
   events: {
     caption: "Data Analytics Club events",
-    nodes: [[50, 56, "source", "Executives"], [140, 56, "source", "Participants"], [50, 124, "step", "Plan, coordinate"], [50, 188, "step", "Speakers, workshops"], [50, 252, "step", "Schedule, setup, resources"], [50, 316, "step", "Clear communication"], [50, 392, "store", "Event delivery", "continuous improvement"]],
-    edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5], [5, 6, 7, "warm"], [6, 2, 12, null, "loop"]],
+    nodes: [[50, 56, "source", "Speakers"], [150, 56, "source", "Executives"], [50, 140, "step", "Plan sessions"], [50, 220, "step", "Schedules, equipment"], [50, 300, "step", "Technical setup"], [50, 390, "store", "Workshops, events"]],
+    edges: [[0, 2, 7], [1, 2, 9], [2, 3], [3, 4, 6], [4, 5, 7, "warm"]],
   },
   badminton: {
-    caption: "Badminton club volunteering",
-    steps: [["Prepare space, equipment"], ["Weekly activities"], ["Event logistics"], ["Coordinate with organizers"], ["Inclusive student community"]],
+    caption: "Weekly badminton sessions",
+    steps: [["Prepare equipment"], ["Welcome participants"], ["Work with organizers"], ["Thursday session"]],
   },
 };
 
@@ -705,9 +731,10 @@ const holdLayout = () => {
   root.style.setProperty("--scrollbar-offset", `${window.innerWidth - document.body.getBoundingClientRect().width}px`);
 };
 
+/* The title is the project or research area. Experience cards lead with the role, which repeats. */
 const openDetails = (bar, opener) => {
   modalOpener = opener;
-  modal.querySelector("#detail-modal-title").textContent = bar.querySelector("h4").textContent;
+  modal.querySelector("#detail-modal-title").textContent = (bar.querySelector(".job-project") || bar.querySelector("h4")).textContent;
   modalBadge.hidden = !bar.querySelector(".award-badge");
   modalContent.replaceChildren(bar.querySelector(".bar-detail").cloneNode(true));
   const host = modalContent.querySelector(".diagram--modal");

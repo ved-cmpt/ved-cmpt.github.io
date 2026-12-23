@@ -1,4 +1,4 @@
-# Vedsai Vangapandu — Portfolio
+# Portfolio website
 
 A personal, readability-first portfolio for job applications. Each section is its own view, with light and dark themes, a sidebar on desktop, and a top bar with a menu on mobile.
 

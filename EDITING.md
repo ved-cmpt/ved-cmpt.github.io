@@ -37,13 +37,13 @@ becomes:
 
 ## Add another experience
 
-Find `<!-- EXPERIENCE -->`. Experience uses the same bars and dialog as Projects. Copy one complete `<article class="bar-card reveal"> ... </article>` block and paste it in the right group. In the bar, the `<h4>` is the research or work topic, `bar-pitch` is the role with a few words about the work, and `bar-dates` holds the dates. Update the button's `aria-label` ("View details: [topic]"). Everything in `<div class="bar-detail">` shows in the dialog: a short overview, the role, place, and dates, 3 to 5 highlights with numbers in `<strong>`, tool tags, and any extra details. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Find `<!-- EXPERIENCE -->`. Each position is a card that opens the same dialog as Projects. Copy one complete `<article class="bar-card job-card reveal"> ... </article>` block and paste it in the right group. In the card, fill in the role (`job-role`), dates (`job-dates`), employer (`job-org`), research area or project (`job-project`), a one-line summary, two short highlights with numbers in `<strong>`, and up to 4 tags. Keep the summary and each highlight to about 60 characters. Update the button's `aria-label` ("View details: [role], [project]"). Everything in `<div class="bar-detail">` shows in the dialog: a short overview, the role, place, and dates, 3 to 5 highlights, tool tags, and any extra details. Use the same dates in both places. Delete the `<span class="org-logo">` if the role is not at MacEwan. Give the card a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
 
 ## Add another project
 
 Find `<!-- PROJECTS`. Projects are slim bars grouped by category, and each category is a `<section class="bar-group">`. Copy one complete `<article class="bar-card reveal"> ... </article>` block, paste it in the right category, and replace the content. Then update the number in that category's `<p class="bar-count">`.
 
-Keep the bar short: the name in the `<h4>`, a one-line pitch of about 55 characters, and up to 3 tech tags. The full pitch goes in `<p class="detail-pitch">` at the top of the details. Update the button's `aria-label` ("View details: [project]"). Add `<p class="award-badge">Award-winning</p>` after the `<h4>` only if it applies. Everything in `<div class="bar-detail">` shows in the dialog when the bar is clicked, with `<h5>` headings, and the dialog draws the diagram in the empty `diagram--modal` box. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
+Keep the bar short: the name in the `<h4>`, a one-line pitch of about 55 characters, and up to 3 tech tags. The full pitch goes in `<p class="detail-pitch">` at the top of the details. Update the button's `aria-label` ("View details: [project]"). Add `<p class="award-badge">Award-winning</p>` after the `<h4>` only if it applies. Do not add dates to a project. Everything in `<div class="bar-detail">` shows in the dialog when the bar is clicked, with `<h5>` headings, and the dialog draws the diagram in the empty `diagram--modal` box. Give the bar a new `data-diagram` name and add a matching entry to `DIAGRAMS` in `script.js`.
 
 If the project has a live demo and a public repository, copy the whole Offshoot bar instead. It has the two icon links in `bar-links`, and its details include the "Live demo ↗" and "GitHub ↗" buttons, a "Try the demo" box for public demo logins, screenshots, and a grouped tech stack. Put the screenshots in `assets/projects/<project>/` as WebP, at most about 1400 pixels wide, and give each one alt text and its `width` and `height`.
 
@@ -51,7 +51,7 @@ To add a category, copy a whole `bar-group` section, and give its `<h3>` a new `
 
 ## Add another organization
 
-Find `<!-- ORGANIZATIONS -->` and follow the same steps as for an experience. The `<h4>` is the organization, and `bar-pitch` is the role.
+Find `<!-- ORGANIZATIONS -->`. Organizations uses slim bars. Copy one complete `<article class="bar-card reveal"> ... </article>` block and paste it in the right group. The `<h4>` is the organization, `bar-pitch` is the role, and `bar-dates` holds the dates. The details, `aria-label`, and diagram work the same way as for an experience.
 
 ## Add or move a skill
 
@@ -71,7 +71,7 @@ Find `<ul class="status-badges">` and edit, add, or remove a `<li class="status-
 
 ## Change a stat
 
-Find `<dl class="stats">` and edit the text in the `<dd>`. Stats should match the Experience section and your résumé. Keep the governance figures (7,700+ to 5,350) and the Global Economic Prospects figure (161 economies) as separate claims.
+Find `<dl class="stats">` and edit the text in the `<dd>`. Stats should match the Experience section and your résumé. The 7,700+ World Bank records became 5,350 validated observations, and 161 is the number of economies covered.
 
 ## Change the MacEwan logo
 
