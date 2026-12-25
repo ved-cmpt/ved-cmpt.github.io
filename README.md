@@ -9,9 +9,6 @@ A personal, readability-first portfolio for job applications. Each section is it
 - `assets/` — official MacEwan University logo files, unmodified from macewan.ca, and project screenshots in `assets/projects/`
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icon (a code mark)
 - `og-image.png` — preview image for links shared on LinkedIn and elsewhere
-- `EDITING.md` — manual editing instructions
-- `PROMPTS.md` — ready-to-use prompts
-- `AGENTS.md` — rules for coding agents
 - `.nojekyll` — GitHub Pages compatibility
 
 ## Preview
@@ -21,7 +18,7 @@ Open `index.html` in a browser, or serve the folder locally so it behaves like G
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Once dismissed, the "site may be outdated" notice stays closed for the rest of that tab's visit; open a new tab to see it again.
+Then open `http://localhost:8000`. Once dismissed, the site notice stays closed for the rest of that tab's visit; open a new tab to see it again.
 
 ## Publish
 Upload all files to the root of `ved-cmpt.github.io`, then configure GitHub Pages to deploy from the `main` branch and root folder.
